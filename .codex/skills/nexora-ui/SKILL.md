@@ -14,3 +14,19 @@ description: Implement or review Nexora React UI, App Shell, responsive layouts,
 5. Test the affected component and required viewports; reserve the full visual matrix for phase gates.
 
 Never replace persistence with mocks to make a page render.
+
+## Bilriva v2 — UI/UX workflow
+
+For Bilriva v2 UI/UX tasks, read
+`.codex/orchestration/bilriva-ui-ux-workflow.md`
+before planning or implementation.
+
+Also read the applicable Bilriva integration documents
+referenced by that workflow.
+
+Preserve the existing task router, official mockup
+requirements, financial invariants, accessibility
+checks and quality gates.
+
+The Bilriva workflow remains Proposed until explicitly
+approved. Reading it does not authorize code changes.

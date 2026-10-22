@@ -41,6 +41,7 @@ Read the relevant sources before starting UI work:
 
 Additional Bilriva guidance:
 
+- .agents/skills/ui-ux-pro-max/BILRIVA-INTEGRATION.md
 - .agents/skills/design-taste-frontend/BILRIVA-INTEGRATION.md
 - .agents/skills/design-motion-principles/BILRIVA-INTEGRATION.md
 - docs/ux/references/awesome-claude-design/README.md

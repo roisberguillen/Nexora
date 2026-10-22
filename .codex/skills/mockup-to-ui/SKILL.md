@@ -18,3 +18,21 @@ Usare quando una modifica deriva dal mockup ufficiale in `design/mockup/stitch/`
 - Nessun HTML del prototipo incluso direttamente nella build.
 - Nessun colore duplicato se esiste un token.
 - Nessun componente finanziario privo di formattazione `it-IT`.
+
+## Bilriva v2 — Workflow UI/UX
+
+Per i task UI/UX relativi a Bilriva v2, leggere
+`.codex/orchestration/bilriva-ui-ux-workflow.md`
+prima di pianificare o implementare modifiche.
+
+Leggere anche i documenti di integrazione Bilriva
+richiamati dal workflow.
+
+Preservare il router NEXORA, il mockup ufficiale,
+i vincoli finanziari, l'accessibilità e i quality gate.
+
+Il workflow Bilriva resta in stato Proposed fino
+all'approvazione esplicita.
+
+La lettura del workflow non autorizza modifiche
+al codice applicativo.
