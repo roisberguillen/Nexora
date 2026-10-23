@@ -31,8 +31,11 @@ richiamati dal workflow.
 Preservare il router NEXORA, il mockup ufficiale,
 i vincoli finanziari, l'accessibilità e i quality gate.
 
-Il workflow Bilriva resta in stato Proposed fino
-all'approvazione esplicita.
+Il workflow Bilriva è approvato dal 2026-10-23
+esclusivamente per attività documentali. Specifiche, brief,
+proposte e audit sono consentiti; l'implementazione applicativa,
+il rilascio, il push e il merge restano non autorizzati senza
+un'approvazione esplicita separata.
 
-La lettura del workflow non autorizza modifiche
-al codice applicativo.
+La lettura o l'uso del workflow non autorizza modifiche al codice
+applicativo.

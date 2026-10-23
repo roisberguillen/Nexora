@@ -28,5 +28,9 @@ Preserve the existing task router, official mockup
 requirements, financial invariants, accessibility
 checks and quality gates.
 
-The Bilriva workflow remains Proposed until explicitly
-approved. Reading it does not authorize code changes.
+The Bilriva workflow is Approved — Documentation Only from
+2026-10-23. Requirements analysis, Spec Kit specifications,
+documentary UI/UX briefs and audits are permitted; application
+implementation, release, push and merge remain unauthorized
+without separate explicit approval. Reading or using the workflow
+does not authorize code changes.

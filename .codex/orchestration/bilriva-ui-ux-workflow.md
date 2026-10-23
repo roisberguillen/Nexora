@@ -1,8 +1,17 @@
 # Bilriva v2 — UI/UX Orchestration Workflow
 
-Status: Proposed
+Status: Approved — Documentation Only
 Scope: Bilriva v2 UI/UX redesign
 Type: Project-specific orchestration contract
+
+Approval record:
+
+- Date: 2026-10-23
+- Scope: Bilriva v2 requirements analysis, Spec Kit specifications, document-based UI/UX research, briefs, design proposals and accessibility/motion audits.
+- Authority: explicit project-owner approval recorded for this workflow.
+- Application implementation: not authorized.
+- Product release: not authorized.
+- Push and merge: not authorized automatically.
 
 ## 1. Purpose
 
@@ -11,7 +20,9 @@ Awesome Claude Design and Design Motion Principles
 without replacing existing NEXORA implementation
 agents, quality gates or architecture.
 
-This document does not authorize application-code changes.
+This document authorizes only the documentation activities listed in the approval record. It does
+not authorize application-code changes, implementation planning as an execution mandate, product
+release, push or merge.
 
 ## 2. Authority and precedence
 
@@ -119,14 +130,22 @@ Output: task classification and protected boundaries.
 
 ### Gate B — Specification
 
+Status: Authorized for documentation.
+
 1. Use Spec Kit to define scope and requirements.
 2. Identify approved and unresolved design decisions.
 3. Record acceptance criteria.
 4. Obtain approval before implementation.
 
-Output: approved specification.
+Codex may execute applicable Spec Kit activities, prepare or update specification drafts, define
+functional requirements and acceptance criteria, and identify open decisions. Creating a
+specification does not approve it.
+
+Output: reviewable specification draft or approved specification when separately approved.
 
 ### Gate C — Design research
+
+Status: Authorized for documentation.
 
 1. Consult UI UX Pro Max for relevant patterns.
 2. Consult Awesome Claude Design selectively.
@@ -138,14 +157,23 @@ Output: reviewable design recommendations.
 
 ### Gate D — Implementation planning
 
-1. Use Spec Kit to plan and break down tasks.
-2. Identify components, tokens and responsive states.
-3. Identify regression and accessibility tests.
-4. Request explicit authorization for code changes.
+Status: Not authorized as execution planning.
 
-Output: approved implementation plan.
+1. For explicitly requested feasibility analysis, use Spec Kit to inspect planning implications without generating executable tasks.
+2. Identify components, tokens and responsive states only as document-level considerations.
+3. Identify potential regression and accessibility tests without scheduling implementation work.
+4. Record that any code change requires separate explicit authorization.
+
+Only explicitly requested preliminary feasibility analysis is permitted. Do not automatically
+generate executable tasks, application changes or release plans.
+
+Output: document-only feasibility notes when explicitly requested.
 
 ### Gate E — Implementation
+
+Status: BLOCKED.
+
+Requires a later, separate and explicit authorization.
 
 Implementation is performed only through existing
 NEXORA roles such as nexora-ui and mockup-to-ui.
@@ -158,6 +186,8 @@ changes to source code or design tokens.
 
 ### Gate F — Review
 
+Status: Authorized for document-only materials.
+
 1. Perform Design Motion Principles Audit when relevant.
 2. Run ui-reviewer and ux-reviewer.
 3. Run qa-engineer and applicable quality gates.
@@ -165,15 +195,22 @@ changes to source code or design tokens.
 5. Check financial and offline behavior when affected.
 6. Resolve findings before approval.
 
+Document reviews of authorized materials are allowed. Do not declare a visual application review
+or implementation audit complete when no implementation has been authorized.
+
 Output: documented review evidence.
 
 ### Gate G — Final validation
 
+Status: Authorized for documents only.
+
 1. Run applicable targeted tests.
-2. Run required repository validation.
+2. Run required repository validation for the authorized documents.
 3. Run Spec Kit consistency checks where applicable.
 4. Prepare the required UI/UX review record.
 5. Report changed files and remaining risks.
+
+Do not declare final product validation passed without real application tests.
 
 Commit, push and merge require explicit authorization
 for this controlled Bilriva redesign.
@@ -218,8 +255,9 @@ Rollback must be limited to the authorized scope.
 
 ## 9. Adoption status
 
-This workflow becomes operational only after
-review, validation and explicit approval.
+This workflow is approved for documentation-only operation from 2026-10-23.
+It may govern requirements analysis, Spec Kit specifications, document-based design research,
+briefs, proposals and accessibility or motion audits. Gate E remains blocked, and application
+implementation, product release, push and merge require separate explicit authorization.
 
-Creating this document does not modify
-existing AGENTS.md or Codex routing policies.
+This approval does not modify existing AGENTS.md or Codex routing policies.
