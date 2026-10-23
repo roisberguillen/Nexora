@@ -194,12 +194,54 @@ function normalizeText(task, files = []) {
   return `${task} ${files.join(" ")}`.toLocaleLowerCase("en");
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function removeClearlyNegatedTerms(task, scopeTerms = [], actionTerms = []) {
+  let result = String(task).toLocaleLowerCase("en");
+  const negation = String.raw`(?:senza|non|without|not|do not|don't)`;
+  const actions = actionTerms
+    .map((term) => escapeRegExp(String(term).toLocaleLowerCase("en")))
+    .sort((a, b) => b.length - a.length)
+    .join("|");
+
+  if (!actions) return result;
+
+  for (const term of [...scopeTerms].sort((a, b) => b.length - a.length)) {
+    const escapedTerm = escapeRegExp(String(term).toLocaleLowerCase("en"));
+    const pattern = new RegExp(
+      String.raw`(?<![\p{L}\p{N}_-])${negation}\s+` +
+        String.raw`(?:${actions})(?![\p{L}\p{N}_-])\s+` +
+        String.raw`(?:(?:il|lo|la|i|gli|le|l'|the)\s+)?` +
+        String.raw`(?<![\p{L}\p{N}_-])${escapedTerm}` +
+        String.raw`(?![\p{L}\p{N}_-])`,
+      "giu",
+    );
+    result = result.replace(pattern, " ");
+  }
+
+  return result;
+}
+
 function containsAny(text, terms = []) {
-  return terms.some((term) => text.includes(term.toLocaleLowerCase("en")));
+  return terms.some((term) => {
+    const escapedTerm = escapeRegExp(String(term).toLocaleLowerCase("en"));
+    const pattern = new RegExp(
+      String.raw`(?<![\p{L}\p{N}_-])${escapedTerm}(?![\p{L}\p{N}_-])`,
+      "iu",
+    );
+    return pattern.test(text);
+  });
 }
 
 function selectRoute(policy, task, files) {
-  const text = normalizeText(task, files);
+  const normalizedTask = removeClearlyNegatedTerms(
+    task,
+    policy.negative_scope_terms,
+    policy.negative_action_terms,
+  );
+  const text = normalizeText(normalizedTask, files);
   const priority = [
     "encryption",
     "local_hub",
@@ -239,21 +281,21 @@ export function classifyTask(policy, input) {
   const task = String(input.task ?? "").trim();
   if (task.length === 0) throw new Error("A non-empty task is required.");
   const files = input.files ?? [];
-  const text = normalizeText(task, files);
+  const riskText = normalizeText(task, files);
   const routeName = selectRoute(policy, task, files);
   const route = policy.routes[routeName];
   let profile = route.profile;
   let dataRisk = "low";
 
-  if (containsAny(text, policy.risk_rules.data_loss_terms)) {
+  if (containsAny(riskText, policy.risk_rules.data_loss_terms)) {
     profile = "CRITICAL";
     dataRisk = "high";
-  } else if (containsAny(text, policy.risk_rules.critical_terms)) {
+  } else if (containsAny(riskText, policy.risk_rules.critical_terms)) {
     profile = "CRITICAL";
     dataRisk = "medium";
-  } else if (containsAny(text, policy.risk_rules.advanced_terms)) {
+  } else if (containsAny(riskText, policy.risk_rules.advanced_terms)) {
     profile = PROFILE_RANK[profile] < PROFILE_RANK.ADVANCED ? "ADVANCED" : profile;
-    dataRisk = /migration|backup|restore|recovery|sqlite/.test(text) ? "medium" : "low";
+    dataRisk = /migration|backup|restore|recovery|sqlite/.test(riskText) ? "medium" : "low";
   }
 
   if (Number(input.failedAttempts ?? 0) >= policy.escalation_rules.failed_attempts) {

@@ -19,6 +19,10 @@ import {
 
 const root = path.resolve(import.meta.dirname, "..");
 
+async function classify(task, files = []) {
+  return classifyTask(await loadPolicy(root), { task, files });
+}
+
 test("routing policy is valid JSON-compatible YAML", async () => {
   const source = await readFile(
     path.join(root, ".codex/orchestration/routing-policy.yaml"),
@@ -42,6 +46,140 @@ test("classifies representative tasks and does not promise model switching", asy
     assert.equal(result.switchNecessary, false);
     assert.match(formatClassification(result), /Switch necessario: no/);
   }
+});
+
+test("classifies Italian Home visual hierarchy as UI layout", async () => {
+  const result = await classify("Analizza la gerarchia visiva della Home Bilriva");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ECONOMY");
+});
+
+test("classifies English visual hierarchy as UI layout", async () => {
+  const result = await classify("Analyze the visual hierarchy of Bilriva Home");
+  assert.equal(result.category, "ui_layout");
+});
+
+test("classifies a UI UX specification as UI layout", async () => {
+  const result = await classify("Prepara una specifica UI/UX per la Home Bilriva");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ECONOMY");
+});
+
+test("route ignores clearly negated Italian synchronization scope but keeps risk", async () => {
+  const result = await classify("Analizza UI/UX senza modificare sincronizzazione");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("route ignores clearly negated English synchronization scope but keeps risk", async () => {
+  const result = await classify("Analyze UI/UX without touching synchronization");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("route ignores clearly negated backup scope but keeps advanced risk", async () => {
+  const result = await classify("Analyze UI/UX without changing backup");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ADVANCED");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("ambiguous no backup is not neutralized", async () => {
+  const result = await classify("Analyze UI/UX, no backup");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ADVANCED");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("ambiguous non sincronizzazione remains critical", async () => {
+  const result = await classify("Analizza UI/UX, non sincronizzazione");
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("positive synchronization remains critical", async () => {
+  const result = await classify("Analyze UI/UX and verify synchronization");
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("positive Italian synchronization remains critical", async () => {
+  const result = await classify("Verifica operativa sincronizzazione italiana");
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("positive Local Hub remains critical", async () => {
+  const result = await classify("Verifica una regressione nel Local Hub");
+  assert.equal(result.category, "local_hub");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("positive pairing preserves Local Hub route after negated scope", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare Local Hub, ma correggi un problema di pairing",
+  );
+  assert.equal(result.category, "local_hub");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("positive synchronization outside negated scope remains critical", async () => {
+  const result = await classify(
+    "Senza modificare synchronization, verifica synchronization replay",
+  );
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("conflict recovery remains a critical synchronization task", async () => {
+  const result = await classify("Esegui conflict recovery");
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("data loss terms are never neutralized", async () => {
+  const result = await classify("Analyze UI/UX, do not delete data");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "high");
+});
+
+test("file-derived Tauri risk is never neutralized", async () => {
+  const result = await classify("Analyze UI/UX without modifying Local Hub", [
+    "apps/web/src-tauri/src/lib.rs",
+  ]);
+  assert.equal(result.category, "tauri_desktop");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("sync is not matched inside syncing", async () => {
+  const result = await classify("Analyze UI/UX with syncing behavior");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ECONOMY");
+});
+
+test("sync-service is treated conservatively as an identifier", async () => {
+  const result = await classify("Analyze UI/UX with sync-service behavior");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ECONOMY");
+});
+
+test("partial action without a scope term does not neutralize anything", async () => {
+  const result = await classify("Analyze UI/UX without modifying");
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ECONOMY");
+});
+
+test("English without modifying and without touching forms are supported", async () => {
+  const first = await classify("Analyze UI/UX without modifying synchronization");
+  const second = await classify("Analyze UI/UX without touching synchronization");
+  assert.equal(first.category, "ui_layout");
+  assert.equal(second.category, "ui_layout");
+  assert.equal(first.profile, "CRITICAL");
+  assert.equal(second.profile, "CRITICAL");
 });
 
 test("escalates after two failed attempts and detects manual profile gap", async () => {

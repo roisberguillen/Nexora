@@ -20,7 +20,12 @@
       "targeted_tests": ["component test for affected surface", "responsive check at affected viewport"], "full_tests_required": false, "max_attempts": 2,
       "escalation_conditions": ["shared shell changes", "accessibility regression", "more than one feature surface"],
       "forbidden_actions": ["change approved colors", "change approved fonts", "use legacy mockup"],
-      "keywords": ["css", "spacing", "padding", "margin", "alignment", "layout"]
+      "keywords": [
+        "css", "spacing", "padding", "margin", "alignment", "layout",
+        "ui/ux", "ui ux", "visual hierarchy", "gerarchia visiva",
+        "ux audit", "ui audit", "ux review", "ui review",
+        "specifica ui", "specifica ux", "analisi ui", "analisi ux"
+      ]
     },
     "ui_component": {
       "profile": "STANDARD", "reasoning_level": "medium", "initial_file_limit": 15, "subagent_limit": 1,
@@ -111,7 +116,11 @@
       "targeted_tests": ["operation-log replay", "conflict tests", "idempotency tests", "offline recovery tests"], "full_tests_required": true, "max_attempts": 2,
       "escalation_conditions": ["conflict policy undefined", "data loss possible", "protocol compatibility changes"],
       "forbidden_actions": ["last-write-wins without specification", "silent conflict deletion", "copy open databases"],
-      "keywords": ["synchronization", "sync", "operation log", "conflict", "replication"]
+      "keywords": [
+        "synchronization", "sincronizzazione",
+        "sync", "operation log", "conflict", "conflitto",
+        "replication", "replicazione"
+      ]
     },
     "security_review": {
       "profile": "CRITICAL", "reasoning_level": "maximum_available", "initial_file_limit": 32, "subagent_limit": 2,
@@ -130,9 +139,23 @@
   },
   "risk_rules": {
     "data_loss_terms": ["delete data", "drop table", "reset database", "corruption", "real user database"],
-    "critical_terms": ["encryption", "key", "authentication", "pairing", "synchronization", "conflict", "local hub"],
+    "critical_terms": [
+      "encryption", "key", "authentication", "pairing",
+      "synchronization", "sincronizzazione",
+      "conflict", "conflitto", "local hub", "replicazione"
+    ],
     "advanced_terms": ["migration", "sqlite", "tauri", "backup", "restore", "multiple packages", "startup", "recovery"]
   },
+  "negative_scope_terms": [
+    "synchronization", "sincronizzazione", "sync",
+    "local hub", "hub locale", "backup"
+  ],
+  "negative_action_terms": [
+    "modificare", "modifica", "alterare", "altera",
+    "toccare", "tocca", "cambiare", "cambia",
+    "modify", "modifying", "alter", "altering",
+    "touch", "touching", "change", "changing"
+  ],
   "escalation_rules": {
     "failed_attempts": 2,
     "unexpected_package_growth": true,
