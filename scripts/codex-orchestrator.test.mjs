@@ -182,6 +182,118 @@ test("English without modifying and without touching forms are supported", async
   assert.equal(second.profile, "CRITICAL");
 });
 
+test("neutralizes a coordinated Italian exclusion list", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione, Local Hub e backup",
+  );
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("neutralizes the exact Bilriva Home exclusion list", async () => {
+  const result = await classify(
+    "Prepara la specifica UI/UX della Home Bilriva v2 senza modificare sincronizzazione, Local Hub, backup, database o ledger.",
+  );
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("neutralizes a coordinated English exclusion list", async () => {
+  const result = await classify(
+    "Analyze UI/UX without changing synchronization, Local Hub and backup",
+  );
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "medium");
+});
+
+test("keeps Local Hub when a pairing operation follows the exclusion", async () => {
+  const result = await classify("Analizza UI/UX senza modificare Local Hub, ma correggi pairing");
+  assert.equal(result.category, "local_hub");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("keeps synchronization when conflict verification follows the exclusion", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione e verifica i conflitti",
+  );
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("keeps Local Hub when a correction follows a coordinated exclusion", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione, Local Hub e backup; correggi Local Hub",
+  );
+  assert.equal(result.category, "local_hub");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("keeps a repeated positive synchronization instruction", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione, poi verifica synchronization",
+  );
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("does not neutralize an incomplete or ambiguous list", async () => {
+  const incomplete = await classify("Analizza UI/UX senza modificare sincronizzazione e");
+  const ambiguous = await classify("Analizza UI/UX, no backup");
+  assert.equal(incomplete.category, "synchronization");
+  assert.equal(incomplete.profile, "CRITICAL");
+  assert.equal(ambiguous.category, "ui_layout");
+  assert.equal(ambiguous.profile, "ADVANCED");
+});
+
+test("keeps real Local Hub operations critical", async () => {
+  const result = await classify("Correggi un errore nel Local Hub");
+  assert.equal(result.category, "local_hub");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("keeps real synchronization operations critical", async () => {
+  const result = await classify("Verifica e correggi i conflitti di sincronizzazione");
+  assert.equal(result.category, "synchronization");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("preserves data-loss risk from the original task", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione, Local Hub e backup, ma do not delete data",
+  );
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+  assert.equal(result.dataRisk, "high");
+});
+
+test("preserves src-tauri path risk while neutralizing a UI exclusion", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione, Local Hub e backup",
+    ["apps/web/src-tauri/src/lib.rs"],
+  );
+  assert.equal(result.category, "tauri_desktop");
+  assert.equal(result.profile, "CRITICAL");
+});
+
+test("does not neutralize sync inside compound identifiers", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sync-service, syncing o syncState",
+  );
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "ECONOMY");
+});
+
+test("stops a list at an unapproved scope term", async () => {
+  const result = await classify(
+    "Analizza UI/UX senza modificare sincronizzazione, Local Hub e database",
+  );
+  assert.equal(result.category, "ui_layout");
+  assert.equal(result.profile, "CRITICAL");
+});
+
 test("escalates after two failed attempts and detects manual profile gap", async () => {
   const policy = await loadPolicy(root);
   const result = classifyTask(policy, {

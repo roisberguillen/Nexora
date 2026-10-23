@@ -198,30 +198,42 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function boundaryTermPattern(term) {
+  return (
+    String.raw`(?<![\p{L}\p{N}_-])` +
+    escapeRegExp(String(term).toLocaleLowerCase("en")) +
+    String.raw`(?![\p{L}\p{N}_-])`
+  );
+}
+
 function removeClearlyNegatedTerms(task, scopeTerms = [], actionTerms = []) {
-  let result = String(task).toLocaleLowerCase("en");
+  const result = String(task).toLocaleLowerCase("en");
   const negation = String.raw`(?:senza|non|without|not|do not|don't)`;
   const actions = actionTerms
-    .map((term) => escapeRegExp(String(term).toLocaleLowerCase("en")))
+    .map(boundaryTermPattern)
     .sort((a, b) => b.length - a.length)
     .join("|");
+  const scopes = [...scopeTerms]
+    .sort((a, b) => String(b).length - String(a).length)
+    .map(boundaryTermPattern)
+    .join("|");
 
-  if (!actions) return result;
+  if (!actions || !scopes) return result;
 
-  for (const term of [...scopeTerms].sort((a, b) => b.length - a.length)) {
-    const escapedTerm = escapeRegExp(String(term).toLocaleLowerCase("en"));
-    const pattern = new RegExp(
-      String.raw`(?<![\p{L}\p{N}_-])${negation}\s+` +
-        String.raw`(?:${actions})(?![\p{L}\p{N}_-])\s+` +
-        String.raw`(?:(?:il|lo|la|i|gli|le|l'|the)\s+)?` +
-        String.raw`(?<![\p{L}\p{N}_-])${escapedTerm}` +
-        String.raw`(?![\p{L}\p{N}_-])`,
-      "giu",
-    );
-    result = result.replace(pattern, " ");
-  }
+  const article = String.raw`(?:(?:il|lo|la|i|gli|le|l'|the)\s+)?`;
+  const separator = String.raw`(?:\s*,\s*|\s+(?:e|o|and|or)\s+)`;
+  const newOperation = String.raw`(?:verifica|verify|correggi|correggere|fix|check|controlla|controllare|risolvi|risolvere|resolve|repair|modifica|modify|alter|change)`;
+  const coordinatedScopes =
+    article + String.raw`(?:${scopes})` + String.raw`(?:${separator}${article}(?:${scopes}))*`;
+  const pattern = new RegExp(
+    String.raw`(?<![\p{L}\p{N}_-])${negation}\s+` +
+      String.raw`(?:${actions})\s+${coordinatedScopes}` +
+      String.raw`(?!(?:\s*,\s*|\s+(?:e|o|and|or)\s+)(?:${newOperation})\b)` +
+      String.raw`(?!(?:\s*,\s*|\s+(?:e|o|and|or)\s*)$)`,
+    "giu",
+  );
 
-  return result;
+  return result.replace(pattern, " ");
 }
 
 function containsAny(text, terms = []) {
