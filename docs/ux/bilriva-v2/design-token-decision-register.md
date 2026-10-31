@@ -5,8 +5,8 @@
 - Progetto: Bilriva v2, evoluzione identitaria di NEXORA.
 - Perimetro: Design System globale Bilriva v2.
 - Adozione: progressiva, con Home come prima superficie.
-- Stato delle decisioni registrate: `APPROVED — CONCEPTUAL ARCHITECTURE`.
-- Fonte dell'approvazione: `Explicit user approval — Passo 227`.
+- Stato delle decisioni registrate: decisioni concettuali approvate e proposte non approvate, come indicato nella matrice.
+- Fonti dell'approvazione: `Explicit user approval — Passo 227` per DS-TOK-001–005; `Explicit user approval — Passo 235` per DS-TOK-006–008.
 - Data: non registrata; non viene inventata.
 - Reviewer: non registrati; non vengono inventati.
 - Limite: approvazione concettuale soltanto; non autorizza implementazione, migrazione o modifica dei token esistenti.
@@ -22,6 +22,9 @@ Questo registro è documentale. Non costituisce un nuovo Gate, non modifica la C
 | DS-TOK-003 | Confine CSS/UI/TypeScript/dominio | Separazione rigorosa dei contratti | `APPROVED — CONCEPTUAL ARCHITECTURE` | Il dominio non dipende da CSS, DOM o Browser API | Import, view model, grafici, invarianti |
 | DS-TOK-004 | Naming semantico | Naming gerarchico `<domain>.<role>.<variant-or-state>` | `APPROVED — CONCEPTUAL ARCHITECTURE` | Alias tracciabili; nessuna rinomina tecnica automatica | Grammatica completa, collisioni, deprecazioni |
 | DS-TOK-005 | Tassonomia token | `Component → Semantic → Primitive` | `APPROVED — CONCEPTUAL ARCHITECTURE` | Niente cicli; finanza, stati e grafici distinti | Dependency graph, component token, contrasto |
+| DS-TOK-006 | Contratto Light/Dark | Ruoli semantici condivisi con valori risolti per tema | `APPROVED — CONCEPTUAL ARCHITECTURE` | CSS-first; nessuna duplicazione autonoma degli HEX in TypeScript | Custom properties, parità semantica, componenti reali, offline/PWA |
+| DS-TOK-007 | Precedenza del tema | Preferenza esplicita, poi sistema, poi fallback `light` | `APPROVED — CONCEPTUAL ARCHITECTURE` | Nessuna autorità concorrente; chiave di storage preservata | Light/Dark/System, reload, primo rendering, offline |
+| DS-TOK-008 | Compatibilità legacy `nexoraTokens` | Adozione progressiva senza sostituzione immediata | `APPROVED — CONCEPTUAL ARCHITECTURE` | Export, test e superfici legacy preservati; mapping documentato | Consumer, mapping, regressioni, PWA/offline |
 
 ## DS-TOK-001 — Single Source of Truth
 
@@ -284,13 +287,103 @@ La tassonomia governa i futuri componenti P1–P9. Dipende da DS-TOK-010, DS-TOK
 
 Non introduce valori concreti, token CSS/TypeScript, motion token o palette aggiuntive.
 
+## DS-TOK-006 — Contratto Light/Dark
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 235`.
+
+### Decision statement
+
+Bilriva v2 utilizza ruoli semantici condivisi tra Light e Dark. I valori visuali runtime sono
+risolti attraverso custom properties CSS secondo il contratto CSS-first approvato: il ruolo
+semantico mantiene la stessa identità nei due temi e cambiano i valori assegnati, non il
+significato del token.
+
+### Vincoli approvati
+
+- CSS è proprietario dei valori visuali runtime.
+- Il modello è `Primitive → Semantic → Component` e i component token dipendono dai semantic token.
+- Non sono ammesse duplicazioni autonome degli HEX in TypeScript.
+- Alias espliciti e tracciabili; override locali soltanto come eccezioni documentate.
+- Grafici, SVG, dialog e overlay devono seguire coerentemente il tema.
+- Eventuali adattatori JavaScript devono rispettare CSS-first.
+- La risoluzione del tema è indipendente dalla rete.
+- La palette Home approvata resta vincolante per il proprio perimetro e non viene estesa
+  automaticamente alle altre schermate.
+
+### Verifiche future
+
+Risoluzione effettiva delle custom properties, parità semantica Light/Dark, grafici e SVG,
+dialog/popover/overlay, focus, contrasto sui componenti reali, superfici legacy e offline/PWA.
+Queste verifiche non sono dichiarate eseguite.
+
+## DS-TOK-007 — Precedenza e risoluzione del tema
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 235`.
+
+### Decision statement
+
+La risoluzione del tema segue questo ordine: preferenza esplicita `light` o `dark` dell'utente;
+quando l'utente seleziona `system`, `prefers-color-scheme`; in assenza di una preferenza valida
+o leggibile, fallback deterministico `light`. Se `system` è selezionato ma il segnale di sistema
+non è disponibile, il fallback è `light`.
+
+### Vincoli approvati
+
+- Una scelta esplicita non viene sovrascritta dal sistema operativo.
+- `system` non introduce una terza palette autonoma.
+- La chiave di storage esistente è preservata; non si introducono nuove chiavi senza decisione specifica.
+- Si evitano autorità concorrenti; i listener JavaScript non sono imposti se non necessari.
+- La modalità `system` può seguire `prefers-color-scheme` tramite media query CSS, senza
+  richiedere automaticamente un listener JavaScript aggiuntivo.
+- Componenti condivisi, overlay e grafici restano coerenti e il tema è indipendente dalla rete.
+
+### Verifiche future
+
+Light/Dark/System, reload e persistenza, storage assente, valore storage invalido, storage non
+accessibile in lettura, cambio del tema OS, primo
+rendering e flash, overlay, grafici e avvio offline. Queste verifiche non sono dichiarate eseguite.
+
+## DS-TOK-008 — Compatibilità legacy `nexoraTokens`
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 235`.
+
+### Decision statement
+
+`nexoraTokens` deve essere preservato durante l'adozione progressiva del Design System Bilriva v2.
+La migrazione mantiene compatibilità degli export pubblici, dei test legacy e delle superfici non
+ancora migrate; non è autorizzata la sostituzione immediata del sistema NEXORA.
+
+### Vincoli approvati
+
+- Inizialmente si preservano nome, forma ed export di `nexoraTokens` e i test legacy.
+- I mapping sono graduali e documentati; alias soltanto con equivalenza semantica dimostrata.
+- `ADAPT` è usato per trasformazioni controllate, `SPLIT` quando un token legacy rappresenta più
+  ruoli e `REVIEW` quando la semantica non è accertata.
+- Si conservano temporaneamente gli override legacy necessari e si evitano due sistemi visuali
+  indipendenti permanenti.
+- Non si duplicano nuovi HEX in TypeScript, né si rinominano automaticamente package, route,
+  storage key o identificatori tecnici.
+- Nessuna deprecazione senza inventario consumer, mapping e verifiche di compatibilità.
+- PWA, offline-first e dominio finanziario restano protetti.
+
+### Verifiche future
+
+Consumer indiretti ed esterni, Matrice completa degli hardcoded con identificazione e
+classificazione dei valori cromatici legacy prima di una futura migrazione,
+mapping legacy → semantic token, export e test,
+regressioni delle superfici migrate/non migrate, parità Light/Dark, PWA/offline, grafici e
+componenti condivisi. Nessuna migrazione o deprecazione è autorizzata in questo passo.
+
 ## Decisioni non ancora approvate
 
 | ID | Decisione | Stato |
 |---|---|---|
-| DS-TOK-006 | Contratto Light/Dark | `PROPOSED — NOT APPROVED` |
-| DS-TOK-007 | Precedenza del tema | `PROPOSED — NOT APPROVED` |
-| DS-TOK-008 | Compatibilità legacy `nexoraTokens` | `PROPOSED — NOT APPROVED` |
 | DS-TOK-009 | Gestione dei valori hardcoded | `PROPOSED — NOT APPROVED` |
 | DS-TOK-010 | Token di componente | `PROPOSED — NOT APPROVED` |
 | DS-TOK-011 | Governance dei nuovi token | `PROPOSED — NOT APPROVED` |
@@ -301,7 +394,7 @@ Non introduce valori concreti, token CSS/TypeScript, motion token o palette aggi
 
 ## Matrice delle dipendenze
 
-| Decisione approvata | Decisioni future | Dipendenza |
+| Decisione approvata | Dipendenze e decisioni collegate | Dipendenza |
 |---|---|---|
 | DS-TOK-001 | DS-TOK-013 | Ownership e controllo del drift |
 | DS-TOK-002 | DS-TOK-008 | Compatibilità legacy |
@@ -309,6 +402,9 @@ Non introduce valori concreti, token CSS/TypeScript, motion token o palette aggi
 | DS-TOK-004 | DS-TOK-009, DS-TOK-012 | Hardcoded, naming e deprecazione |
 | DS-TOK-005 | DS-TOK-010, DS-TOK-011 | Component token e governance |
 | DS-TOK-001, DS-TOK-003 | DS-TOK-006, DS-TOK-007 | Light/Dark e precedenza del tema |
+| DS-TOK-006 | DS-TOK-009, DS-TOK-010, DS-TOK-014 | Ruoli approvati e componenti futuri |
+| DS-TOK-007 | DS-TOK-006 | Risoluzione coerente dei temi |
+| DS-TOK-008 | DS-TOK-009, DS-TOK-010, DS-TOK-012, DS-TOK-013 | Compatibilità e migrazione progressiva |
 | DS-TOK-005 | DS-TOK-014 | Contrasto e semantiche |
 
 Queste sono dipendenze progettuali e non approvazioni implicite.
@@ -323,11 +419,11 @@ Queste sono dipendenze progettuali e non approvazioni implicite.
 - Route, package e identificatori tecnici NEXORA non vengono rinominati.
 - Nessun planning, task, implementazione o nuovo Gate è autorizzato.
 - Nessuna verifica runtime è dichiarata superata.
-- Il file resta non tracciato finché non verrà autorizzato staging/commit.
+- Il file resta non staged e non commit-tato finché non verrà autorizzato un'operazione Git separata.
 - Il registro non rappresenta un nuovo Gate approvato.
 
 ## Governance del registro
 
-Questo documento registra decisioni concettuali già approvate dall'utente nel Passo 227. Non modifica la baseline e non autorizza la loro implementazione.
+Questo documento registra decisioni concettuali già approvate dall'utente nei Passi 227 e 235. Non modifica la baseline e non autorizza la loro implementazione.
 
 La creazione del file è stata autorizzata esclusivamente per questo passaggio. Non sono stati creati indici, checklist, review o documenti accessori.
