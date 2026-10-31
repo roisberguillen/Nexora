@@ -5,8 +5,8 @@
 - Progetto: Bilriva v2, evoluzione identitaria di NEXORA.
 - Perimetro: Design System globale Bilriva v2.
 - Adozione: progressiva, con Home come prima superficie.
-- Stato delle decisioni registrate: 11 decisioni concettuali approvate e 4 proposte non approvate, come indicato nella matrice.
-- Fonti dell'approvazione: `Explicit user approval — Passo 227` per DS-TOK-001–005; `Explicit user approval — Passo 235` per DS-TOK-006–008; `Explicit user approval — Passo 241` per DS-TOK-009–011.
+- Stato delle decisioni registrate: `15 / 15 APPROVED — CONCEPTUAL ARCHITECTURE`.
+- Fonti dell'approvazione: `Explicit user approval — Passo 227` per DS-TOK-001–005; `Explicit user approval — Passo 235` per DS-TOK-006–008; `Explicit user approval — Passo 241` per DS-TOK-009–011; `Explicit user approval — Passo 247` per DS-TOK-012–015.
 - Data: non registrata; non viene inventata.
 - Reviewer: non registrati; non vengono inventati.
 - Limite: approvazione concettuale soltanto; non autorizza implementazione, migrazione o modifica dei token esistenti.
@@ -28,6 +28,10 @@ Questo registro è documentale. Non costituisce un nuovo Gate, non modifica la C
 | DS-TOK-009 | Gestione dei valori hardcoded | Conservazione compatibile e sostituzione progressiva per superficie dopo inventario e mapping verificato | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 241`; nessuna sostituzione globale o equivalenza dedotta dal solo HEX | Consumer, temi, contrasto, regressioni e rollback |
 | DS-TOK-010 | Token di componente | Semantic token predefiniti; specializzazioni motivate da consumer reali | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 241`; dipendenza dal semantic layer, nessuna palette autonoma | Consumer, stati, temi, accessibilità e compatibilità |
 | DS-TOK-011 | Governance dei nuovi token | Proposte documentate e approvazione esplicita distinta dall'implementazione | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 241`; governance leggera, nessun tooling automaticamente introdotto | Duplicati, semantica, tracciabilità, layer e regressioni |
+| DS-TOK-012 | Versionamento e deprecazione | Compatibilità progressiva e ritiro autorizzato dopo verifica dei consumer | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 247`; alias temporanei verificati, lifecycle distinto dalla migrazione | Consumer, API, temi, PWA/offline e rollback |
+| DS-TOK-013 | Controlli anti-drift | Inventario e controlli proporzionati per superficie, con divergenze classificate | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 247`; CSS owner, automazione separatamente autorizzata | Ruoli, alias, adapter, temi e consumer |
+| DS-TOK-014 | Contrasto e accessibilità | Validazione dei consumer reali secondo WCAG 2.2 A/AA applicabili e requisiti progettuali | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 247`; nessuna conformità attestata o modifica automatica della palette | Contrasto, focus, tastiera, tecnologie assistive, zoom e reflow |
+| DS-TOK-015 | Protezione delle semantiche finanziarie | Mapping visuali contestuali separati dal dominio e dagli stati applicativi/operativi | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 247`; dati, precisione e significati non cromatici preservati | Formatter, view model, temi e regressioni per superficie |
 
 ## DS-TOK-001 — Single Source of Truth
 
@@ -541,17 +545,184 @@ Nessuna autoapprovazione urgente: ogni eccezione deve essere motivata, tracciabi
 NON ESEGUITE: completezza delle proposte, identificazione dei duplicati, coerenza semantica,
 tracciabilità delle approvazioni, correttezza del layer, compatibilità, accessibilità e regressioni.
 
-Non sono approvate politiche dettagliate di versionamento, deprecazione, anti-drift,
-accessibilità o protezione delle semantiche finanziarie appartenenti a DS-TOK-012–015.
+DS-TOK-011 non approva autonomamente le politiche di versionamento, deprecazione, anti-drift,
+accessibilità o protezione delle semantiche finanziarie: i contratti concettuali DS-TOK-012–015
+sono stati approvati separatamente nel Passo 247, nei limiti delle rispettive sezioni.
+
+## DS-TOK-012 — Versionamento e deprecazione
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 247`.
+
+### Decision statement
+
+I token evolvono mediante compatibilità progressiva, alias temporanei semanticamente verificati
+e rimozioni esplicitamente autorizzate. Ogni deprecazione documenta consumer, sostituto,
+motivazione, condizioni di uscita, evidenze e rollback.
+
+### Lifecycle e compatibilità
+
+Lifecycle concettuale: `PROPOSED → APPROVED → ACTIVE → DEPRECATED → RETIRED`.
+
+- `PROPOSED`: contratto candidato documentato secondo DS-TOK-011.
+- `APPROVED`: approvazione concettuale esplicita; non implica disponibilità tecnica.
+- `ACTIVE`: token introdotto nel perimetro dichiarato con autorizzazione e validazione separate.
+- `DEPRECATED`: ancora disponibile per compatibilità, con sostituto o motivo di ritiro documentato.
+- `RETIRED`: rimosso nel perimetro dichiarato dopo verifica delle condizioni e autorizzazione.
+
+La migrazione dei consumer è distinta dal lifecycle del token: consumer non censiti, censiti,
+parzialmente migrati o migrati/verificati non determinano automaticamente lo stato del token.
+Revisione del Design System, versione del package e release applicativa restano distinte.
+
+### Vincoli approvati
+
+- Preservare nome, export, struttura e contratti legacy di `nexoraTokens`.
+- Verificare equivalenza semantica degli alias, senza sincronizzare forzatamente ruoli distinti.
+- Non sostituire automaticamente stringhe HEX con `var()` presumendo compatibilità dell'API.
+- Comunicare token, ragione, sostituto, consumer, perimetro, stato e condizioni di ritiro.
+- La finestra di deprecazione dipende da condizioni verificabili, senza scadenze fisse o numeri di release inventati.
+- Prima della rimozione verificare consumer interni e potenzialmente esterni, temi, superfici e PWA/offline,
+  inclusa la compatibilità dei client e delle risorse in cache pertinenti.
+- Richiedere inventario aggiornato, migrazione verificata, rollback dimostrabile e decisione tracciata di ritiro.
+
+### Verifiche future e limiti
+
+NON ESEGUITE: inventario completo dei consumer, compatibilità API e alias, migrazione,
+Light/Dark/System, superfici legacy, client/cache PWA, offline, regressioni e rollback.
+Nessuna rimozione attuale, rinomina, modifica API, nuova versione package o sostituzione automatica è autorizzata.
+
+## DS-TOK-013 — Controlli anti-drift
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 247`.
+
+### Decision statement
+
+La corrispondenza fra ruoli documentati, valori CSS runtime, adapter necessari e consumer viene
+controllata mediante inventario e verifiche proporzionate per superficie. Ogni divergenza è
+classificata e motivata prima della correzione; l'automazione futura richiede autorizzazione distinta
+e non diventa una seconda fonte cromatica.
+
+### Classificazione delle divergenze
+
+| Categoria | Criterio di verifica |
+|---|---|
+| VALUE DRIFT | Valori divergenti per un ruolo dimostrato realmente equivalente |
+| SEMANTIC DRIFT | Uno stesso nome viene utilizzato per significati differenti |
+| ALIAS DRIFT | Alias o fallback non coerenti con ruolo, ownership o risoluzione prevista |
+| THEME DRIFT | Ruolo o comportamento incoerente fra Light/Dark/System |
+| COMPONENT DRIFT | Specializzazione non governata rispetto al semantic layer |
+| DOCUMENTATION DRIFT | Codice e contratto documentato non corrispondono nel medesimo perimetro |
+
+Una differenza numerica non dimostra automaticamente una violazione semantica: occorre verificare
+equivalenza del ruolo, contesto e differenze intenzionali.
+
+### Vincoli approvati
+
+- CSS mantiene ownership dei valori visuali runtime; adapter TypeScript soltanto quando necessari e con mapping documentato.
+- Inventariare ruoli, consumer, alias, owner e stato lifecycle secondo DS-TOK-012.
+- Esaminare hardcoded nuovi/modificati, fallback, catene alias e dipendenze dei component token.
+- Verificare Light/Dark/System e stati pertinenti per superficie.
+- Documentare eccezioni motivate, perimetro e condizione di riesame.
+- Distinguere differenza accertata, rischio ed evidenza insufficiente; nessuna correzione globale automatica.
+- Collegare approvazioni e nuove proposte a DS-TOK-011; separare evidenza statica e verifica runtime.
+- Il validatore di formato delle review non dimostra correttezza semantica, contrasto o veridicità delle evidenze.
+
+### Verifiche future e limiti
+
+NON ESEGUITE: inventario completo, equivalenza dei ruoli, risoluzione effettiva degli alias,
+coerenza adapter/documentazione, temi, specializzazioni e regressioni dei consumer.
+Non sono approvati generatori, script, lint rule, pipeline CI, soglie quantitative, controlli
+bloccanti o modifiche automatiche dei token. L'eventuale automazione è separatamente autorizzata.
+
+## DS-TOK-014 — Contrasto e accessibilità
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 247`.
+
+### Decision statement
+
+Una migrazione visuale può essere dichiarata conforme soltanto dopo la validazione dei consumer
+reali, delle coppie cromatiche, degli stati e dei contesti pertinenti secondo i criteri applicabili
+WCAG 2.2 A/AA e i requisiti progettuali più restrittivi già approvati. I token sono prerequisiti,
+non una certificazione preventiva.
+
+### Criteri e vincoli approvati
+
+- Testo ordinario: almeno 4,5:1 quando applicabile; testo grande: almeno 3:1 quando applicabile.
+- Componenti e grafica necessari: almeno 3:1 rispetto ai colori adiacenti, con le eccezioni pertinenti.
+- Valutare coppie foreground/background effettive, testo primario/secondario e testo sui grafici.
+- Considerare alpha, compositing, backdrop, shadow, immagini, superfici traslucide e overlay.
+- Focus visibile e non completamente oscurato; operabilità da tastiera e assenza di trappole.
+- Focus Appearance 2.4.13 è AAA, non un requisito automaticamente AA.
+- Target WCAG AA: almeno 24×24 CSS px oppure eccezione applicabile verificata;
+  resta il target progettuale di 44×44 px ove previsto.
+- Il colore non è l'unico mezzo per comunicare dati o stati: testo, icone appropriate e semantica accessibile mantengono il significato.
+- Verificare nome, ruolo, stato, istruzioni ed errori dei form, con associazioni e annunci pertinenti.
+- Grafici con legenda, etichette e alternativa tabellare/testuale coerente; pattern soltanto se necessari e approvati.
+- Distinguere bordi decorativi e funzionali, stati interattivi e controlli realmente disabled,
+  considerando le eccezioni normative senza eliminare i requisiti progettuali di leggibilità.
+- Verificare zoom, testo al 200%, reflow equivalente a 320 CSS px per contenuti verticali con eccezioni pertinenti,
+  tecnologie assistive, viewport/dispositivi e movimento ridotto.
+- Conservare parità funzionale Light/Dark/System, inclusi primo rendering, transizioni e fallback.
+
+### Verifiche future e limiti
+
+NON ESEGUITE: rapporti cromatici effettivi, rendering e compositing, contrasto dei consumer,
+focus e tastiera, annunci e tecnologie assistive, zoom/reflow, grafici, form, stati operativi,
+temi e regressioni. Le evidenze future devono distinguere controlli statici, misure e prove runtime.
+Nessuna conformità WCAG è attestata. Nessuna palette viene modificata automaticamente;
+eventuali correzioni agli HEX Home richiedono decisione separata.
+
+## DS-TOK-015 — Protezione delle semantiche finanziarie
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 247`.
+
+### Decision statement
+
+Classificazioni e valori derivano dai contratti finanziari esistenti; i ruoli visuali sono assegnati
+mediante mapping espliciti e contestuali. Significati economici, stati applicativi, stati operativi
+e serie dei grafici restano distinti, preservando dati, precisione e rappresentazioni non cromatiche equivalenti.
+
+### Domini concettuali
+
+| Dominio | Significati |
+|---|---|
+| Financial | Income, expense, saving, balance, neutral, positive/negative display, transfer e stato budget |
+| Application | Success, error, warning, info, selected e disabled |
+| Operational | Offline, sync pending/conflict, Local Hub connected/disconnected e stato backup |
+| Chart | Serie, categorie, other, confronto e focus/highlight |
+
+Queste categorie concettuali non diventano automaticamente nuovi nomi di token e non ridefiniscono
+le classificazioni contabili.
+
+### Vincoli approvati
+
+- `income` ≠ `success`; `expense` ≠ `error`; positivo/negativo non significa automaticamente corretto/errato.
+- Tone visuale ≠ segno numerico: la valutazione contestuale di un delta resta distinta dal suo valore.
+- Offline ≠ Local Hub disconnesso; sync conflict ≠ assenza di rete.
+- Colori Chart ≠ categorie contabili; legenda, valori e alternative accessibili preservano l'interpretazione.
+- Stato budget distinto dal tipo expense; soglie e classificazioni provengono dal dominio esistente.
+- Preservare BigInt, minor units, precisione, saldi, segni, formule, ledger, split e trasferimenti.
+- Proteggere formatter e view model, valute e locale, conservazione dei dati, backup e sincronizzazione.
+- Preservare offline-first e Local Hub; un indicatore cromatico non dimostra integrità o disponibilità dei dati locali.
+- I significati finanziari rimangono interpretabili senza colore e coerenti fra superfici e temi.
+
+### Verifiche future e limiti
+
+NON ESEGUITE: mapping per superficie, zero/negativi/grandi importi, valute, formatter,
+neutralità dei trasferimenti, split senza doppio conteggio, soglie budget, rappresentazioni
+non cromatiche, parità dei temi, conservazione dei dati e regressioni finanziarie/visuali.
+Nessuna modifica al dominio, dato, formula, API o mapping concreto è autorizzata da questo passo.
 
 ## Decisioni non ancora approvate
 
-| ID | Decisione | Stato |
-|---|---|---|
-| DS-TOK-012 | Versionamento e deprecazione | `PROPOSED — NOT APPROVED` |
-| DS-TOK-013 | Controlli anti-drift | `PROPOSED — NOT APPROVED` |
-| DS-TOK-014 | Contrasto e accessibilità | `PROPOSED — NOT APPROVED` |
-| DS-TOK-015 | Protezione delle semantiche finanziarie | `PROPOSED — NOT APPROVED` |
+Nessuna fra DS-TOK-001–015: tutte le 15 decisioni sono approvate esclusivamente come architettura concettuale.
 
 ## Matrice delle dipendenze
 
@@ -574,8 +745,16 @@ accessibilità o protezione delle semantiche finanziarie appartenenti a DS-TOK-0
 
 Queste sono dipendenze progettuali e non approvazioni implicite.
 
-Per DS-TOK-009–011 i collegamenti a DS-TOK-012–015 riguardano la futura implementazione,
-validazione e governance successiva; non approvano le relative politiche dettagliate.
+Per DS-TOK-009–011 i collegamenti a DS-TOK-012–015 riguardano implementazione, validazione e governance
+successive. I quattro contratti concettuali sono approvati separatamente nel Passo 247;
+le dipendenze non autorizzano implementazione, automazioni, mapping concreti o rimozioni.
+
+| Decisione approvata | Dipendenze e decisioni collegate | Dipendenza |
+|---|---|---|
+| DS-TOK-012 | DS-TOK-008, DS-TOK-009, DS-TOK-011, DS-TOK-013 | Compatibilità, migrazione classificata, approvazione e controllo del lifecycle |
+| DS-TOK-013 | DS-TOK-001, DS-TOK-002, DS-TOK-009, DS-TOK-010, DS-TOK-011, DS-TOK-012 | Ownership CSS, adapter, consumer, specializzazioni e tracciabilità |
+| DS-TOK-014 | DS-TOK-006, DS-TOK-007, DS-TOK-010, DS-TOK-013, DS-TOK-015 | Temi, componenti, evidenze e significati accessibili |
+| DS-TOK-015 | DS-TOK-003, DS-TOK-005, DS-TOK-009, DS-TOK-010, DS-TOK-014 | Separazione del dominio, mapping visuali e rappresentazioni non cromatiche |
 
 ## Invarianti e limiti
 
@@ -592,6 +771,12 @@ validazione e governance successiva; non approvano le relative politiche dettagl
 
 ## Governance del registro
 
-Questo documento registra decisioni concettuali già approvate dall'utente nei Passi 227, 235 e 241. Non modifica la baseline e non autorizza la loro implementazione.
+Questo documento registra decisioni concettuali già approvate dall'utente nei Passi 227, 235, 241 e 247. Non modifica la baseline e non autorizza la loro implementazione.
+
+- Architecture approval: completa, `15 / 15 APPROVED — CONCEPTUAL ARCHITECTURE`.
+- Document persistence: aggiornata nel working tree durante il Passo 248.
+- Git commit: ancora da autorizzare per questo aggiornamento.
+- Implementation readiness: non dimostrata.
+- Runtime validation: non eseguita.
 
 La creazione del file è stata autorizzata esclusivamente per questo passaggio. Non sono stati creati indici, checklist, review o documenti accessori.
