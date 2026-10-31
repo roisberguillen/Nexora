@@ -5,8 +5,8 @@
 - Progetto: Bilriva v2, evoluzione identitaria di NEXORA.
 - Perimetro: Design System globale Bilriva v2.
 - Adozione: progressiva, con Home come prima superficie.
-- Stato delle decisioni registrate: decisioni concettuali approvate e proposte non approvate, come indicato nella matrice.
-- Fonti dell'approvazione: `Explicit user approval — Passo 227` per DS-TOK-001–005; `Explicit user approval — Passo 235` per DS-TOK-006–008.
+- Stato delle decisioni registrate: 11 decisioni concettuali approvate e 4 proposte non approvate, come indicato nella matrice.
+- Fonti dell'approvazione: `Explicit user approval — Passo 227` per DS-TOK-001–005; `Explicit user approval — Passo 235` per DS-TOK-006–008; `Explicit user approval — Passo 241` per DS-TOK-009–011.
 - Data: non registrata; non viene inventata.
 - Reviewer: non registrati; non vengono inventati.
 - Limite: approvazione concettuale soltanto; non autorizza implementazione, migrazione o modifica dei token esistenti.
@@ -25,6 +25,9 @@ Questo registro è documentale. Non costituisce un nuovo Gate, non modifica la C
 | DS-TOK-006 | Contratto Light/Dark | Ruoli semantici condivisi con valori risolti per tema | `APPROVED — CONCEPTUAL ARCHITECTURE` | CSS-first; nessuna duplicazione autonoma degli HEX in TypeScript | Custom properties, parità semantica, componenti reali, offline/PWA |
 | DS-TOK-007 | Precedenza del tema | Preferenza esplicita, poi sistema, poi fallback `light` | `APPROVED — CONCEPTUAL ARCHITECTURE` | Nessuna autorità concorrente; chiave di storage preservata | Light/Dark/System, reload, primo rendering, offline |
 | DS-TOK-008 | Compatibilità legacy `nexoraTokens` | Adozione progressiva senza sostituzione immediata | `APPROVED — CONCEPTUAL ARCHITECTURE` | Export, test e superfici legacy preservati; mapping documentato | Consumer, mapping, regressioni, PWA/offline |
+| DS-TOK-009 | Gestione dei valori hardcoded | Conservazione compatibile e sostituzione progressiva per superficie dopo inventario e mapping verificato | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 241`; nessuna sostituzione globale o equivalenza dedotta dal solo HEX | Consumer, temi, contrasto, regressioni e rollback |
+| DS-TOK-010 | Token di componente | Semantic token predefiniti; specializzazioni motivate da consumer reali | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 241`; dipendenza dal semantic layer, nessuna palette autonoma | Consumer, stati, temi, accessibilità e compatibilità |
+| DS-TOK-011 | Governance dei nuovi token | Proposte documentate e approvazione esplicita distinta dall'implementazione | `APPROVED — CONCEPTUAL ARCHITECTURE` | Fonte: `Explicit user approval — Passo 241`; governance leggera, nessun tooling automaticamente introdotto | Duplicati, semantica, tracciabilità, layer e regressioni |
 
 ## DS-TOK-001 — Single Source of Truth
 
@@ -380,13 +383,171 @@ mapping legacy → semantic token, export e test,
 regressioni delle superfici migrate/non migrate, parità Light/Dark, PWA/offline, grafici e
 componenti condivisi. Nessuna migrazione o deprecazione è autorizzata in questo passo.
 
+## DS-TOK-009 — Gestione dei valori hardcoded
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 241`.
+
+### Decision statement
+
+I valori visuali hardcoded legacy necessari alla compatibilità vengono inizialmente preservati.
+La futura sostituzione avviene progressivamente per superficie soltanto dopo inventario delle
+occorrenze, identificazione dei consumer, verifica semantica, classificazione motivata, mapping
+documentato, valutazione Light/Dark e validazione delle regressioni pertinenti.
+La coincidenza di un valore HEX non dimostra equivalenza semantica. Nessuna sostituzione
+globale immediata è autorizzata.
+
+### Classificazione approvata
+
+| Classe | Significato |
+|---|---|
+| DIRECT | Equivalenza dimostrata di ruolo, consumer, proprietà, stato e tema |
+| ADAPT | Trasformazione documentata necessaria, incluse eventuali composizioni con trasparenza |
+| SPLIT | Separazione di ruoli differenti rappresentati dallo stesso valore o token legacy |
+| MERGE | Riunificazione soltanto con identità semantica dimostrata, senza perdere distinzioni intenzionali |
+| RETAIN | Conservazione temporanea motivata, con criterio di riesame |
+| REVIEW | Evidenza insufficiente sul ruolo o sui consumer: nessuna migrazione prematura |
+| OUT OF SCOPE | Esclusione motivata dal contratto cromatico |
+
+La classificazione è approvata come metodo. La matrice rappresentativa del Passo 240 resta
+evidenza consultiva: i singoli mapping, valori e nomi concreti di token non sono approvati.
+
+### Vincoli approvati
+
+- Nessuna sostituzione indiscriminata di HEX tramite ricerca/sostituzione.
+- Ogni mapping considera ruolo, consumer, proprietà, stato, tema e fallback.
+- Shadow e scrim richiedono verifica della trasparenza, della composizione e del contesto.
+- Gli inline style cromatici seguono la stessa classificazione.
+- Percentuali e coordinate derivanti dai dati non diventano automaticamente token cromatici.
+- SVG e adattatori JavaScript rispettano CSS-first.
+- Le eccezioni legacy documentano motivo, perimetro e criterio di riesame.
+- Un hardcoded non giustifica automaticamente un component token.
+- Nessun mapping modifica calcoli, significati o classificazioni finanziarie.
+
+### Verifiche future
+
+NON ESEGUITE: inventario completo per superficie, consumer effettivi, mapping semantico,
+Light/Dark/System, contrasto e focus, grafici e overlay, compatibilità legacy, regressioni e
+rollback. Nessuna migrazione applicativa o introduzione di token è autorizzata da questo passo.
+
+## DS-TOK-010 — Token di componente
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 241`.
+
+### Decision statement
+
+I componenti consumano direttamente semantic token quando questi sono sufficienti. Un component
+token può essere introdotto soltanto per una specializzazione stabile, documentata e motivata
+da consumer reali. I component token dipendono dal semantic layer e non creano palette indipendenti.
+
+### Gerarchia e naming concettuale
+
+Gerarchia vincolante: `Primitive → Semantic → Component`.
+Dipendenze: `Component → Semantic → Primitive`.
+
+Grammatica concettuale approvata: `component.<nome>.<parte>.<proprietà>.<stato>`.
+
+Possibile rappresentazione CSS: `--bilriva-component-<nome>-<parte>-<proprietà>-<stato>`.
+
+La grammatica non approva nomi concreti, un catalogo di component token o nuovi componenti.
+Le singole specializzazioni richiedono evidenze future.
+
+### Vincoli approvati
+
+- Semantic token come scelta predefinita; component token soltanto con bisogno dimostrato.
+- Consumer e ruolo sono documentati, senza duplicazioni cromatiche inutili o palette autonome.
+- Le identità semantiche restano coerenti tra Light e Dark.
+- Varianti e dimensioni non generano automaticamente nuovi token cromatici o palette.
+- Hover, focus, pressed, selected e disabled mantengono ruoli distinguibili.
+- Error, warning, success e info restano separati dai significati finanziari.
+- Offline, conflitto sync e disconnessione Local Hub mantengono significati distinti.
+- I mapping legacy sono espliciti; le eccezioni sono motivate e riesaminabili.
+
+### Gruppi contrattuali P1–P9
+
+- P1 Button/IconButton.
+- P2 Card/MetricCard.
+- P3 FinancialAmount.
+- P4 PeriodSelector.
+- P5 Dialog/Popover.
+- P6 Navigation.
+- P7 Charts/AccessibleDataTable.
+- P8 OperationalStatus.
+- P9 FormField/Validation.
+
+Sono gruppi contrattuali, non necessariamente componenti pubblici già implementati.
+
+### Verifiche future
+
+NON ESEGUITE: inventario consumer, dipendenze semantiche, varianti e stati, parità Light/Dark,
+accessibilità runtime, compatibilità delle superfici legacy, assenza di cicli o duplicazioni
+e protezione degli importi finanziari.
+
+## DS-TOK-011 — Governance dei nuovi token
+
+### Stato e fonte
+
+`APPROVED — CONCEPTUAL ARCHITECTURE` — `Explicit user approval — Passo 241`.
+
+### Decision statement
+
+Ogni nuovo token richiede un bisogno documentato, consumer identificati, ricerca degli
+equivalenti esistenti, verifica del ruolo semantico, scelta motivata del layer, valutazione
+Light/Dark, compatibilità legacy, accessibilità, protezione finanziaria/offline e approvazione
+esplicita prima dell'introduzione.
+
+Approvazione concettuale, autorizzazione implementativa e validazione del risultato sono distinte.
+
+### Strategia e campi minimi
+
+La governance è leggera e documentata. Non sono automaticamente introdotti generatori, nuove
+pipeline, dipendenze, lint rule, CI aggiuntiva o soglie quantitative.
+
+Le future proposte indicano:
+
+- identificativo, nome, layer e ruolo;
+- problema, consumer e alternative esistenti;
+- ownership e Light/Dark o motivazione di inapplicabilità;
+- riferimento Home quando pertinente e mapping legacy;
+- rischio di duplicazioni e accessibilità;
+- impatto finanziario/offline ed evidenze;
+- stato decisionale e responsabile funzionale;
+- criteri di validazione ed eventuali dipendenze di deprecazione.
+
+Sono requisiti concettuali per future proposte, non un template implementato.
+
+### Procedura concettuale
+
+Bisogno → ricerca token esistenti → semantica → layer → temi → mapping legacy → accessibilità
+→ finanza/offline → approvazione esplicita → introduzione separatamente autorizzata
+→ validazione → documentazione → monitoraggio del drift.
+
+La sequenza definisce governance e non costituisce un piano operativo autorizzato.
+
+### Responsabilità ed eccezioni
+
+Si distinguono i ruoli funzionali di proponente, revisore del catalogo, revisore
+semantico/architetturale, responsabile dell'approvazione, implementatore autorizzato,
+revisore UI/UX e QA. Nel processo attuale l'approvazione delle decisioni compete all'utente.
+Non vengono assegnati nuovi incarichi o permessi.
+
+Nessuna autoapprovazione urgente: ogni eccezione deve essere motivata, tracciabile e autorizzata.
+
+### Verifiche future e limiti
+
+NON ESEGUITE: completezza delle proposte, identificazione dei duplicati, coerenza semantica,
+tracciabilità delle approvazioni, correttezza del layer, compatibilità, accessibilità e regressioni.
+
+Non sono approvate politiche dettagliate di versionamento, deprecazione, anti-drift,
+accessibilità o protezione delle semantiche finanziarie appartenenti a DS-TOK-012–015.
+
 ## Decisioni non ancora approvate
 
 | ID | Decisione | Stato |
 |---|---|---|
-| DS-TOK-009 | Gestione dei valori hardcoded | `PROPOSED — NOT APPROVED` |
-| DS-TOK-010 | Token di componente | `PROPOSED — NOT APPROVED` |
-| DS-TOK-011 | Governance dei nuovi token | `PROPOSED — NOT APPROVED` |
 | DS-TOK-012 | Versionamento e deprecazione | `PROPOSED — NOT APPROVED` |
 | DS-TOK-013 | Controlli anti-drift | `PROPOSED — NOT APPROVED` |
 | DS-TOK-014 | Contrasto e accessibilità | `PROPOSED — NOT APPROVED` |
@@ -406,8 +567,15 @@ componenti condivisi. Nessuna migrazione o deprecazione è autorizzata in questo
 | DS-TOK-007 | DS-TOK-006 | Risoluzione coerente dei temi |
 | DS-TOK-008 | DS-TOK-009, DS-TOK-010, DS-TOK-012, DS-TOK-013 | Compatibilità e migrazione progressiva |
 | DS-TOK-005 | DS-TOK-014 | Contrasto e semantiche |
+| DS-TOK-009 | DS-TOK-010, DS-TOK-011 | Classificazione dei mapping, specializzazioni e approvazione dei nuovi token |
+| DS-TOK-010 | DS-TOK-009, DS-TOK-011 | Mapping legacy e governance delle specializzazioni |
+| DS-TOK-011 | DS-TOK-009, DS-TOK-010 | Valutazione degli hardcoded e scelta del layer |
+| DS-TOK-009, DS-TOK-010, DS-TOK-011 | DS-TOK-012, DS-TOK-013, DS-TOK-014, DS-TOK-015 | Politiche future di versionamento/deprecazione, anti-drift, accessibilità e semantiche finanziarie |
 
 Queste sono dipendenze progettuali e non approvazioni implicite.
+
+Per DS-TOK-009–011 i collegamenti a DS-TOK-012–015 riguardano la futura implementazione,
+validazione e governance successiva; non approvano le relative politiche dettagliate.
 
 ## Invarianti e limiti
 
@@ -424,6 +592,6 @@ Queste sono dipendenze progettuali e non approvazioni implicite.
 
 ## Governance del registro
 
-Questo documento registra decisioni concettuali già approvate dall'utente nei Passi 227 e 235. Non modifica la baseline e non autorizza la loro implementazione.
+Questo documento registra decisioni concettuali già approvate dall'utente nei Passi 227, 235 e 241. Non modifica la baseline e non autorizza la loro implementazione.
 
 La creazione del file è stata autorizzata esclusivamente per questo passaggio. Non sono stati creati indici, checklist, review o documenti accessori.
