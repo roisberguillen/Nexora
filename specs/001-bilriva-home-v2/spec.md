@@ -45,7 +45,7 @@
 - Q: La preferenza Barre/Torta e il periodo selezionato devono essere ricordati anche dopo la chiusura e riapertura dell’app? → A: No, restano nella sessione corrente e tornano ai valori predefiniti alla riapertura.
 - Q: Quale nomenclatura deve essere mostrata all’utente nella Home, mantenendo invariati route e identificatori tecnici? → A: Usare Home su desktop e mobile, mantenendo internamente route e identificatori esistenti come overview.
 - Q: Come devono essere rappresentate le categorie di spesa nei grafici Barre e Torta? → A: Mostrare le 3 categorie con spesa maggiore in ordine decrescente e una voce Altre per tutte le restanti categorie, quando presenti, usando lo stesso dataset e mantenendo invariato il totale delle spese.
-- Q: Come deve comportarsi la Home quando il periodo selezionato non contiene movimenti contabilizzati rilevanti? → A: Mostrare Entrate, Uscite e Risparmi a 0,00 €, indicare la percentuale come Non disponibile, sostituire il grafico con lo stato contestuale “Nessun movimento in questo mese” e mantenere navigazione e azioni autorizzate senza generare dati.
+- Q: Come deve comportarsi la Home quando il periodo selezionato non contiene movimenti rilevanti inclusi secondo FR-004? → A: Solo un dataset attendibile senza movimenti pertinenti inclusi dalla matrice FR-004 è un mese vuoto: mostrare Entrate, Uscite e Risparmi a 0,00 €, indicare la percentuale come Non disponibile, sostituire il grafico con lo stato contestuale “Nessun movimento in questo mese” e mantenere navigazione e azioni autorizzate senza generare dati. I movimenti `expected` pertinenti sono inclusi e non rendono vuoto un periodo; dati assenti o non verificabili non equivalgono a zero.
 - Q: Come deve comunicare la Home uno stato offline verificato quando sono disponibili dati locali? → A: Mostrare l’indicatore discreto “Offline · Dati locali” senza bloccare la consultazione, mantenere KPI e grafici sui dati locali, distinguere Internet da Local Hub e sincronizzazione e rimuovere l’indicatore al ritorno verificato online.
 - Q: Come deve comportarsi la Home quando alcuni dati necessari risultano incompleti o non verificabili? → A: Mostrare soltanto i valori verificabili, indicare KPI, percentuali e grafici non attendibili come Non disponibile, mostrare un avviso contestuale non bloccante e non ricostruire o sostituire automaticamente i dati mancanti.
 - Q: Quale direzione visiva deve governare la progettazione documentale della Home Bilriva v2? → A: A — Financial Precision, con identità sobria, precisa e affidabile, gerarchia basata su tipografia, allineamento e spaziatura, uso controllato delle famiglie cromatiche approvate e coerenza tra Light e Dark.
@@ -99,7 +99,7 @@ alcun dato persistito.
 
 **Acceptance Scenarios**:
 
-1. **Given** un periodo con entrate e uscite contabilizzate, **When** l'utente apre la Home,
+1. **Given** un periodo con entrate e uscite rilevanti, incluse quelle `expected`, **When** l'utente apre la Home,
    **Then** Entrate e Uscite sono presentate nella prima riga secondo lo spazio disponibile:
    affiancate quando i valori sono integralmente leggibili e disposte verticalmente nell'ordine
    Entrate, Uscite quando l'affiancamento comprometterebbe leggibilità o accessibilità, senza
@@ -169,15 +169,18 @@ visualizzato restino coerenti.
 10. **Given** una selezione diretta o sequenziale valida, **When** il periodo cambia, **Then** Entrate,
    Uscite, Risparmi, percentuale, grafico e ogni altro contenuto realmente dipendente dal periodo
    usano coerentemente il nuovo periodo senza modificare saldi, ledger o formule.
-11. **Given** un periodo futuro o senza dati, **When** l'utente lo seleziona con una delle due
-   modalità, **Then** la Home
-   consente la navigazione e mostra uno stato vuoto o non disponibile esplicito senza fabbricare
-   importi o percentuali.
-12. **Given** il periodo selezionato non contiene movimenti contabilizzati rilevanti, **When** l'utente
+11. **Given** un periodo futuro o senza movimenti rilevanti verificati, **When** l'utente lo seleziona con una delle due
+   modalità, **Then** la Home consente la navigazione e mostra uno stato vuoto soltanto se il dataset
+   è attendibilmente privo di movimenti pertinenti inclusi da FR-004; dati assenti o non verificabili
+   mostrano lo stato non disponibile senza fabbricare importi o percentuali. La presenza di movimenti
+   `expected` pertinenti non costituisce assenza di dati.
+12. **Given** il periodo selezionato non contiene movimenti pertinenti inclusi da FR-004 e il dataset
+   è attendibile, **When** l'utente
    apre la Home, **Then** Entrate e Uscite sono presentate secondo FR-001, entrambe a `0,00 €`,
    Risparmi mostra `0,00 €`, la percentuale mostra `Non disponibile` e il grafico è sostituito dal
    messaggio contestuale "Nessun movimento in questo mese".
-13. **Given** il periodo selezionato non contiene movimenti contabilizzati rilevanti, **When** l'utente
+13. **Given** il periodo selezionato non contiene movimenti pertinenti inclusi da FR-004 e il dataset
+   è attendibile, **When** l'utente
    cambia periodo o usa un'azione autorizzata, **Then** la navigazione e l'azione restano disponibili
    senza creare automaticamente movimenti o dati dimostrativi.
 14. **Given** l'utente cambia tipo di grafico o periodo, **When** chiude e riapre l'applicazione,
@@ -497,9 +500,11 @@ e alternative testuali ai grafici.
   Home non deve sostituire il ledger scelto con un archivio alternativo.
 - Ledger completamente vuoto: la Home mostra lo stato iniziale già previsto e consente soltanto
   azioni autorizzate, senza creare dati reali o demo automaticamente.
-- Periodo selezionato senza movimenti contabilizzati rilevanti: presentare Entrate e Uscite secondo
+- Periodo selezionato attendibilmente privo di movimenti pertinenti inclusi da FR-004: presentare Entrate e Uscite secondo
   FR-001, entrambe a `0,00 €`, Risparmi a `0,00 €`, mostrare la percentuale come `Non disponibile`
-  e sostituire il grafico con "Nessun movimento in questo mese". La navigazione e le azioni
+  e sostituire il grafico con "Nessun movimento in questo mese" soltanto quando il dataset è
+  attendibile e privo di movimenti pertinenti inclusi da FR-004. I movimenti `expected` pertinenti
+  sono inclusi; dati assenti o non verificabili non equivalgono a zero. La navigazione e le azioni
   autorizzate restano disponibili senza generare movimenti o dati dimostrativi.
 - Categorie di spesa: i grafici mostrano le 3 categorie con spesa maggiore in ordine decrescente e
   aggregano tutte le restanti nella voce `Altre`, senza creare `Altre` quando sono presenti al
@@ -534,17 +539,35 @@ e alternative testuali ai grafici.
   alterato: segno, separatori, decimali, valuta e precisione MUST restare invariati. Il reflow MUST
   evitare overflow orizzontale della pagina, non modificare i valori finanziari e non cambiare
   l'ordine di lettura assistivo. Le soglie e la strategia tecnica di reflow restano da validare.
-- **FR-002**: La Home MUST mostrare Risparmi in una posizione prominente, includendo importo e
-  percentuale quando la percentuale è definibile dai dati esistenti.
+- **FR-002**: La Home MUST mostrare Risparmi come indicatore visivamente principale in una card
+  autonoma più grande, nella seconda riga del layout ordinario dopo Entrate e Uscite affiancate,
+  includendo importo e percentuale quando definibile dai dati esistenti. La tipografia dell'importo
+  MUST essere adattiva, senza rapporto dimensionale rigido; importi, segni, decimali e valute MUST
+  restare completi e leggibili. Il reflow accessibile di FR-001 MUST prevalere su una disposizione
+  rigidamente a due righe, preservando l'ordine logico Entrate → Uscite → Risparmi e il periodo Home.
 - **FR-003**: La Home MUST NOT mostrare un KPI di patrimonio netto sopra Entrate e Uscite.
 - **FR-004**: La Home MUST mantenere le regole contabili e le proiezioni finanziarie già verificate
   per entrate, uscite, risparmio, trasferimenti, annullamenti, valute e periodi. Le aggregazioni
   applicative già presenti possono essere riutilizzate soltanto dopo una verifica della loro
   semantica. Questa specifica non introduce nuove formule finanziarie né modifica il dominio; ogni
-  trasformazione per la visualizzazione MUST essere esclusivamente rappresentativa.
+  trasformazione per la visualizzazione MUST essere esclusivamente rappresentativa. Per i movimenti
+  pertinenti dopo i filtri di tipo, periodo, valuta e categoria già previsti, la Home include
+  `expected`, `booked` e `reconciled` nei KPI; le categorie Home includono i relativi movimenti
+  pertinenti secondo la stessa semantica. `cancelled` è escluso da KPI e categorie. Il filtro
+  Budget resta distinto: `expected` è escluso, `booked` e `reconciled` sono inclusi e `cancelled`
+  è escluso. La matrice non cambia saldi, formule, split, trasferimenti, rettifiche, precisione o
+  semantica di altri modelli.
+
+  | Stato | KPI Home | Categorie Home | Budget |
+  |---|---|---|---|
+  | `expected` | Incluso | Incluso | Escluso |
+  | `booked` | Incluso | Incluso | Incluso |
+  | `reconciled` | Incluso | Incluso | Incluso |
+  | `cancelled` | Escluso | Escluso | Escluso |
 - **FR-005**: La Home MUST offrire un grafico mensile commutabile tra barre e torta che rappresenti
-  gli stessi valori di spesa per categoria del periodo selezionato in entrambe le modalità. Il
-  dataset MUST contenere le 3 categorie con spesa maggiore, ordinate in modo decrescente, e una
+  gli stessi valori di spesa per categoria del periodo selezionato in entrambe le modalità. Le
+  spese pertinenti MUST rispettare la matrice degli stati FR-004, inclusi i movimenti `expected`.
+  Il dataset MUST contenere le 3 categorie con spesa maggiore, ordinate in modo decrescente, e una
   voce `Altre` che somma tutte le restanti categorie quando presenti. Se sono presenti al massimo 3
   categorie, `Altre` MUST essere omessa. Importi, percentuali, etichette e totale delle spese MUST
   restare invariati tra Barre e Torta. Entrambe le modalità MUST presentare una legenda permanente
@@ -621,7 +644,8 @@ e alternative testuali ai grafici.
   corrente e informazione secondaria non troncata, su mobile, tablet e desktop. Il cambio periodo
   MUST aggiornare coerentemente KPI, grafico e contenuti dipendenti dal periodo selezionato. Quando
   il periodo non contiene
-  movimenti contabilizzati rilevanti secondo le regole del dominio, Entrate e Uscite MUST restare
+  movimenti pertinenti inclusi secondo la matrice FR-004, con dataset attendibile e realmente vuoto,
+  Entrate e Uscite MUST restare
   visibili secondo FR-001, entrambe a `0,00 €`, Risparmi MUST mostrare `0,00 €`, la percentuale MUST
   risultare `Non disponibile` e il grafico MUST essere sostituito dallo stato contestuale "Nessun
   movimento in questo mese". La navigazione verso altri periodi e le azioni già autorizzate MUST
@@ -703,8 +727,11 @@ e alternative testuali ai grafici.
   invariati route e identificatori tecnici esistenti, incluso `overview` ove applicabile.
 - **FR-017**: La Home MUST adottare la composizione informativa **B — Home Bilanciata**. La sua
   intestazione MUST contenere il controllo di navigazione del periodo prima del blocco KPI. Le sezioni
-  primarie MUST comprendere KPI Entrate e Uscite come primi due KPI, Risparmi prominente con
-  importo e percentuale quando definibile, e grafico
+  primarie MUST comprendere KPI Entrate e Uscite come primi due KPI, affiancati nella prima riga
+  del layout ordinario, e Risparmi nella seconda riga in card autonoma più grande e visivamente
+  principale, con importo e percentuale quando definibile. La tipografia è adattiva senza rapporto
+  dimensionale rigido; il reflow accessibile di FR-001 prevale sulla disposizione a due righe,
+  preservando ordine logico e importi completi. Le sezioni primarie comprendono inoltre il grafico
   delle spese commutabile tra Barre e Torta secondo FR-005 e FR-007. Le sezioni secondarie MUST
   comprendere Budget, Prossime uscite, Debiti, Investimenti, Movimenti recenti e Conti; tutti i
   sei moduli MUST restare presenti e visibili nella Home su mobile, tablet e desktop. I moduli
@@ -727,8 +754,8 @@ interno; la presenza di uno scenario non implica che il test applicativo sia gi�
 | FR-001 | Entrate e Uscite sono i primi due KPI | US1-S1, US1-S4, US4-S12 | Completa | Verifica reale del reflow |
 | FR-002 | Risparmi prominente con importo e percentuale | US1-S2, US1-S3 | Completa | Percentuale non definibile da verificare |
 | FR-003 | Nessun KPI patrimonio netto sopra i KPI principali | US1-S1 | Completa | Controllo visuale futuro |
-| FR-004 | Uso delle proiezioni e regole contabili esistenti | US1-S1, US1-S4 | Completa | Test dominio e valute |
-| FR-005 | Grafico Barre/Torta con Top 3 + Altre | US2-S1, US2-S2, US2-S15, US4-S8 | Completa | Verifica dataset e accessibilità |
+| FR-004 | Proiezioni esistenti; `expected` incluso in KPI Home, Budget distinto | US1-S1, US1-S4 | Completa | Verificare matrice stati, split, valute e precisione |
+| FR-005 | Grafico Barre/Torta Top 3 + Altre sulle spese pertinenti, inclusi gli `expected` | US2-S1, US2-S2, US2-S15, US4-S8 | Completa | Verificare dataset completo, residuo esatto e accessibilità |
 | FR-006 | Navigazione mese/anno e popover accessibile | US2-S3–S14, US2-S23–S60, US4-S13–S14 | Parziale | Browser, screen reader, date estreme e responsive |
 | FR-007 | Legenda, descrizione, tabella e separatori grafici | US2-S1, US2-S2, US2-S15, US4-S8 | Completa | Test reale di grafici e contrasto |
 | FR-008 | Navigazione mobile Home/Movimenti/+ /Analisi/Menu | US3-S1, US3-S3 | Completa | Verifica su viewport reale |
@@ -739,7 +766,7 @@ interno; la presenza di uno scenario non implica che il test applicativo sia gi�
 | FR-013 | Offline, loading, errore, ledger vuoto e dati parziali | US2-S11–S14, US2-S16–S21, US4-S4, US4-S6 | Parziale | Segnali offline/partial non ancora verificati |
 | FR-014 | Brand, palette, tipografia e ruoli cromatici approvati | US4-S5–S11 | Parziale | Rendering, font fallback, logo master e contrasto |
 | FR-015 | Preservazione di dati, identificatori e infrastruttura | US1-S4, US2-S7, US2-S35 | Completa | Migrazioni e regressioni future |
-| FR-016 | Nomenclatura Home e route overview invariata | US4-S3, US4-S13 | Completa | Verifica integrazione futura |
+| FR-016 | Requisito diretto: nome visibile `Home`, identificativo tecnico `overview` invariato | US4-S3/S13 (contesto indiretto) | Completa | T016/T043 verificano nome su desktop/mobile e route/hash preservato |
 | FR-017 | Home Bilanciata con sei moduli secondari presenti | US4-S12, US4-S15 | Parziale | Colonne, breakpoint, densità e ordine puntuale |
 
 Le verifiche indicate come future richiedono componenti o dati sintetici reali e non sono dichiarate
@@ -860,8 +887,12 @@ strategia approvata non autorizza modifiche a CSS, font, dipendenze o codice.
 La direzione documentale approvata è **B — Balanced Layout**. La Home deve mantenere la gerarchia
 Financial Precision con Entrate e Uscite come primi due KPI, affiancate quando lo spazio effettivo
 consente una lettura completa e accessibile, e con reflow verticale condizionale nell'ordine
-Entrate, Uscite quando necessario. Risparmi resta prominente con importo e percentuale quando
-definibile; nessun KPI di patrimonio netto è collocato sopra Entrate e Uscite.
+Entrate, Uscite quando necessario. Nel layout ordinario Entrate e Uscite occupano la prima riga;
+Risparmi segue nella seconda in card autonoma più grande e visivamente principale, con importo e
+percentuale quando definibile. La tipografia è adattiva senza rapporto dimensionale rigido e il
+reflow accessibile prevale sulla disposizione a due righe, preservando l'ordine Entrate → Uscite →
+Risparmi e importi, segni, decimali e valute completi. Nessun KPI di patrimonio netto è collocato
+sopra Entrate e Uscite. Non sono introdotti misure, breakpoint, token o colori ulteriori.
 
 Le spaziature seguenti sono riferimenti documentali approvati:
 
@@ -947,16 +978,32 @@ dal zoom 200%, dai font effettivi e dai test con tastiera e tecnologie assistive
 - Famiglie cromatiche: blu petrolio, verde smeraldo e corallo.
 - Home: Entrate e Uscite sono i primi due KPI; sono affiancate nella prima riga quando lo spazio è
   sufficiente e passano verticalmente nell'ordine Entrate, Uscite quando necessario per leggibilità,
-  accessibilità e assenza di overflow; Risparmi resta prominente e nessun KPI patrimonio netto è
-  posto sopra i KPI principali.
+  accessibilità e assenza di overflow; nel layout ordinario Risparmi segue nella seconda riga in
+  card autonoma più grande e visivamente principale. Tipografia adattiva senza rapporto dimensionale
+  rigido e reflow accessibile preservano importi completi e ordine Entrate → Uscite → Risparmi;
+  nessun KPI patrimonio netto è posto sopra i KPI principali.
 - Grafici: commutazione barre/torta e navigazione tra periodi; entrambe le modalità usano lo stesso
   dataset Top 3 + `Altre` quando presenti, con ordinamento decrescente e totale delle spese invariato.
 - Mobile: Home, Movimenti, `+`, Analisi, Menu; inserimento movimento fullscreen.
+- Riconciliazione HOME-012-B: approvazione esplicita del Passo 265 confermata nel mandato 266,
+  completata nel Passo 267. Menu è una pagina dedicata; il `+` apre direttamente Nuovo movimento
+  fullscreen, senza QuickActionSheet intermedio, long press, gesti nascosti o menu multipli.
+  Le cinque funzioni restano raggiungibili nelle rispettive sezioni attraverso Menu, senza una
+  nuova sezione Azioni rapide: Conti/Nuovo conto usa `#accounts?create` e conserva l'apertura diretta
+  dell'editor; Budget usa `#budgets` e conserva sezione e comando di creazione; Diario finanziario
+  usa `#journal` e conserva le azioni senza registrazione automatica; Prestiti usa `#loans` con
+  gestione di creazione/modifica; Investimenti usa `#investments` con gestione delle posizioni.
+  L'accesso alla sezione non equivale alla creazione diretta; nessuna destinazione o funzione è
+  eliminata e nessuna route o callback nuova è approvata. FR-008, FR-009, US3-S2 e SC-006 restano
+  invariati; realizzazione tecnica cross-surface e compatibilità runtime richiedono autorizzazione
+  e verifiche separate. Questa precisazione non introduce requisiti o scenari aggiuntivi.
 - Responsive: mobile, tablet e desktop.
 - Nomenclatura visibile: `Home` su desktop e mobile; route e identificatori tecnici invariati.
-- Periodo senza movimenti: Entrate, Uscite e Risparmi a zero; percentuale `Non disponibile`; stato
-  contestuale "Nessun movimento in questo mese" al posto del grafico, con navigazione e azioni
-  autorizzate disponibili e senza generazione automatica di dati.
+- Periodo attendibilmente privo di movimenti pertinenti inclusi dalla matrice FR-004: Entrate,
+  Uscite e Risparmi a zero; percentuale `Non disponibile`; stato contestuale "Nessun movimento in
+  questo mese" al posto del grafico, con navigazione e azioni autorizzate disponibili e senza
+  generazione automatica di dati. I soli movimenti `expected` pertinenti sono inclusi e impediscono
+  di classificare il periodo come vuoto; dati assenti o non verificabili non equivalgono a zero.
 - Offline: indicatore discreto "Offline · Dati locali" soltanto con rilevazione attendibile, dati
   locali consultabili, nessun blocco e distinzione esplicita da Local Hub e sincronizzazione.
 - Dati parziali: mostrare soltanto valori verificabili, usare `Non disponibile` per dati non
@@ -1001,8 +1048,12 @@ dal zoom 200%, dai font effettivi e dai test con tastiera e tecnologie assistive
   reflow verticale nell'ordine Entrate, Uscite è il fallback condizionale quando necessario per
   contenere integralmente gli importi, mantenere accessibilità e prevenire overflow. Il principio è
   approvato, mentre componente React, soglie, misurazioni e strategia tecnica restano da validare.
-- Composizione Home: è approvata **B — Home Bilanciata**. KPI Entrate/Uscite, Risparmi, selettore
-  del periodo nell'intestazione prima del blocco KPI e grafico Barre/Torta costituiscono le sezioni primarie; Budget, Prossime uscite,
+- Composizione Home: è approvata **B — Home Bilanciata**. KPI Entrate/Uscite e Risparmi
+  rispettano HOME-004-C riconciliata al Passo 265 e confermata nel mandato 266: prima riga ordinaria
+  Entrate/Uscite affiancate, seconda riga Risparmi in card autonoma più grande e visivamente principale,
+  tipografia adattiva senza rapporto rigido, importi completi e reflow di FR-001 prevalente.
+  KPI, selettore del periodo nell'intestazione prima del blocco KPI e grafico Barre/Torta
+  costituiscono le sezioni primarie; Budget, Prossime uscite,
   Debiti, Investimenti, Movimenti recenti e Conti restano presenti e visibili come sezioni
   secondarie. Nessuna funzionalità è eliminata e nessun pannello espandibile è approvato. Sono inoltre
   approvati il selettore prima del blocco KPI, il formato adattivo delle etichette del periodo,
