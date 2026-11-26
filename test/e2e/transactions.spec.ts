@@ -76,7 +76,7 @@ test("la gestione movimenti registra e annulla un trasferimento senza overflow",
   await page.goto("/#transactions");
   await expect(page.getByRole("heading", { level: 1, name: "Movimenti" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await setTransactionKind(page, "transfer");
   const accounts = page.getByLabel("Conto origine");
   const source = await accounts.inputValue();
@@ -221,7 +221,7 @@ test("su mobile nuovo movimento apre il form a tutta larghezza con il conto visi
 }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
 
   await expect(page).toHaveURL(/#new-transaction$/);
   await expect(page.getByRole("heading", { level: 1, name: "Nuovo movimento" })).toBeVisible();
@@ -285,7 +285,7 @@ test("il modulo movimenti espone righe split responsive", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await page.getByText("Altri dettagli").click();
   await page.getByRole("button", { name: "Aggiungi ripartizione" }).click();
   await expect(page.getByLabel("Categoria split 1")).toBeVisible();
@@ -300,7 +300,7 @@ test("una spesa può avere dettagli finanziari facoltativi senza classificare i 
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await page.getByText("Altri dettagli").click();
   await expect(page.getByText("Dettagli finanziari (facoltativi)")).toBeVisible();
   await page.getByText("Dettagli finanziari (facoltativi)").click();
@@ -310,7 +310,7 @@ test("una spesa può avere dettagli finanziari facoltativi senza classificare i 
   await page.getByRole("button", { name: "Salva movimento" }).click();
   await expect(page.getByRole("status")).toContainText("Movimento salvato");
 
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await setTransactionKind(page, "transfer");
   await expect(page.getByText("Dettagli finanziari (facoltativi)")).toHaveCount(0);
 });
@@ -407,7 +407,8 @@ test("il ripristino totale rimuove il profilo locale e riporta all'onboarding", 
   await expect(confirm).toBeDisabled();
   await page.getByLabel("Frase di conferma ripristino totale").fill("RIPRISTINA NEXORA");
   await confirm.click();
-  await expect(page.getByRole("button", { name: "Carica dati dimostrativi" })).toBeVisible();
+  await expect(page.getByText("Ripristino locale riuscito.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Il ledger è pronto per i primi dati" })).toBeVisible();
 });
 
 test("la gestione dati espone dialog accessibili con Escape e focus di ritorno", async ({

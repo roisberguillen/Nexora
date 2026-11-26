@@ -14,6 +14,7 @@ test("la pagina Importa è disponibile e non scrive dati prima del dry-run", asy
 test("importa e annulla un batch Money Manager senza uscire dalla PWA", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
   await page.goto("/#imports");
 
@@ -55,6 +56,7 @@ test("esegue il piano Money Manager con account, categorie, transfer, adjustment
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#imports");
 
   const workbook = XLSX.utils.book_new();
@@ -147,6 +149,7 @@ test("esegue il piano Money Manager con account, categorie, transfer, adjustment
 test("conferma un batch contenente solo un trasferimento tra conti propri", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#imports");
 
   const workbook = XLSX.utils.book_new();
@@ -182,6 +185,7 @@ test("conferma un batch contenente solo un trasferimento tra conti propri", asyn
 test("importa un CSV generico solo dopo anteprima e conferma", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#imports");
 
   await page.getByLabel("Seleziona un estratto CSV, XLSX o PDF").setInputFiles({
@@ -206,6 +210,7 @@ test("importa un CSV generico solo dopo anteprima e conferma", async ({ page }) 
 test("rileva il CSV Mediobanca Premier dalle intestazioni e usa Data valuta", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#imports");
 
   await page.getByLabel("Seleziona un estratto CSV, XLSX o PDF").setInputFiles({

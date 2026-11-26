@@ -12,6 +12,7 @@ test.describe("C4.3 flusso completo dei trasferimenti tra conti", () => {
     context,
     page,
   }, testInfo) => {
+    await page.clock.setFixedTime(new Date("2026-10-15T10:00:00+02:00"));
     const consoleErrors: string[] = [];
     observeRuntimeErrors(page, consoleErrors);
 
@@ -131,7 +132,7 @@ test.describe("C4.3 flusso completo dei trasferimenti tra conti", () => {
     await page.goto("/");
     await createAccounts(page);
     await navigateToSurface(page, "transactions");
-    await page.getByRole("button", { name: "Nuovo movimento" }).click();
+    await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
     await selectTransferKind(page);
     const destination = page.locator('select[name="destination"]');
     const sourceControl = page.locator('select[name="account"]');
@@ -205,7 +206,7 @@ async function createManualTransaction(
   amount: string,
   withCategory = false,
 ): Promise<void> {
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await setTransactionKind(page, kind);
   await page.getByRole("textbox", { name: "Importo" }).fill(amount);
   await page.locator('select[name="account"]').selectOption({ label: `${sourceAccount} · EUR` });
@@ -220,7 +221,7 @@ async function createManualTransaction(
 }
 
 async function createTransfer(page: Page, description: string, amount: string): Promise<void> {
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await selectTransferKind(page);
   await page.locator('select[name="account"]').selectOption({ label: `${sourceAccount} · EUR` });
   await page
@@ -283,7 +284,7 @@ async function assertNeutralReports(page: Page, expenseAmount: string): Promise<
   await expect(page.getByLabel("Riepilogo movimenti")).toContainText(expenseAmount);
   await expect(page.getByLabel("Riepilogo movimenti")).toContainText("400,00");
   await page.goto("/#overview");
-  await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.600,00");
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("1.600,00");
   await expect(page.getByLabel("Riepilogo finanziario")).toContainText("500,00");
   await expect(page.getByLabel("Riepilogo finanziario")).toContainText(expenseAmount);
   await expect(page.getByLabel("Riepilogo finanziario")).toContainText("400,00");
@@ -312,10 +313,15 @@ async function navigateToSurface(
   const mobile = page.getByRole("navigation", { name: "Navigazione mobile" });
   const desktop = page.getByRole("navigation", { name: "Navigazione principale" });
   if (await mobile.isVisible()) {
+    if (surface === "accounts") {
+      await mobile.getByRole("link", { name: "Menu", exact: true }).click();
+      await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: "Conti", exact: true }).click();
+      return;
+    }
     const labels = {
       accounts: "Conti",
       analytics: "Analisi",
-      overview: "Panoramica",
+      overview: "Home",
       transactions: "Movimenti",
     } as const;
     await mobile.getByRole("link", { name: labels[surface], exact: true }).click();
@@ -325,7 +331,7 @@ async function navigateToSurface(
     const labels = {
       accounts: "Conti",
       analytics: "Analisi",
-      overview: "Panoramica",
+      overview: "Home",
       transactions: "Movimenti",
     } as const;
     await desktop.getByRole("link", { name: labels[surface], exact: true }).click();

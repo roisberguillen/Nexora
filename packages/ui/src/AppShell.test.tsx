@@ -129,8 +129,7 @@ describe("AppShell", () => {
         name: "Movimenti",
       }),
     ).toHaveAttribute("aria-current", "page");
-    await user.click(screen.getByRole("button", { name: "Nuova operazione" }));
-    await user.click(screen.getByRole("button", { name: "Aggiungi nuovo movimento" }));
+    await user.click(screen.getByRole("button", { name: "Nuovo movimento" }));
     expect(quickActionCount).toBe(1);
   });
 
@@ -157,7 +156,7 @@ describe("AppShell", () => {
     );
     expect(
       within(screen.getByRole("navigation", { name: "Navigazione mobile" })).getByRole("link", {
-        name: "Panoramica",
+        name: "Home",
       }),
     ).toBeInTheDocument();
 
@@ -179,7 +178,7 @@ describe("AppShell", () => {
       "Cerca…",
     );
     const mobileNavigation = screen.getByRole("navigation", { name: "Navigazione mobile" });
-    expect(mobileNavigation).toHaveTextContent("Panoramica");
+    expect(mobileNavigation).toHaveTextContent("Home");
     expect(mobileNavigation).toHaveTextContent("Analisi");
     expect(
       mobileNavigation.querySelector('a[href="./#analytics"] svg path')?.getAttribute("d"),

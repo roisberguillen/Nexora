@@ -354,3 +354,58 @@ Nota di riconciliazione — Passo 285: Q02 è recepita come contratto documental
 distinto dalle approvazioni HOME-MAP-CAND. HOME-007 e HOME-013 restano
 TECHNICAL MAPPING — PENDING VERIFICATION; CP2/CP3, checklist 14/16 e riserve R1–R6 non sono
 automaticamente superati o chiusi. Nessun comportamento di codice viene attestato.
+
+## N — Evidenze T007/T008 e lettura ledger — Passo 304
+
+Le decisioni D295-01–06, D302-01–04 e Q02 restano quelle approvate dall'utente. D302
+prevede la derivazione applicativa dello stato finanziario dalle sette collezioni dopo la
+lettura dello snapshot e la posizione dei grafici legacy dopo i KPI e prima dei sei moduli.
+Non approva HOME-007 o HOME-013 né la modifica dei grafici. Queste note registrano analisi
+statiche: non attestano completamento dei task, approvazione globale dei checkpoint o prove runtime.
+
+### T007 — perimetro e rollback proposti per CP1
+
+Il perimetro progettuale D302 comprende `apps/web/src/appModels.ts` e `apps/web/src/App.tsx`
+solo per derivazione e propagazione dello stato, `apps/web/src/dashboard/Dashboard.tsx` per
+composizione Home e `apps/web/src/page.css` per selettori locali sotto `#overview`; i test
+richiedono mandato esplicito. `MetricCard` è condivisa con Movimenti; Analisi e Diario
+usano anche `.metric-card`. `FinancialAmount` serve Home, Movimenti, Analisi, Diario, Conti,
+Budget, Prestiti e Investimenti. API, segni, formatter, `nexoraTokens`, componenti e CSS
+shared, shell, view model finanziario, dominio, repository e persistenza restano fuori scope.
+
+Il rollback futuro deve isolare la patch sorgente della slice, con correzione o revert
+revisionato e senza reset di ledger, schema o storage. Un revert Git non aggiorna da solo
+client PWA o installazioni Tauri: verificare asset/versioni, prompt service worker e ritorno
+offline, e prevedere distribuzione della versione correttiva o precedente. Testare le sette
+superfici consumer, temi, tastiera, accessibilità, reflow e rollback. Fermarsi se servono
+modifiche globali, API shared, nuovi valori, estensioni non autorizzate o se il vuoto non
+può essere verificato attendibilmente. Non è una prova di rollback o un'approvazione CP1.
+
+### T008 — matrice statica della prima slice per CP5
+
+La tabella inventaria il CSS corrente, non assegna nuovi valori. `UI` indica
+`packages/ui/src/styles.css`; `page` indica `apps/web/src/page.css`. Light usa i valori
+root; Dark sostituisce parte delle variabili in `page` e System usa la media query OS.
+Le celle «ereditato» indicano che la proprietà non ha un override Dark dedicato individuato;
+non attestano contrasto. Il fallback `var()` è indicato solo se presente nella regola.
+
+| Selettore/proprietà e posizione | Valore/ruolo e disponibilità | Consumer; Light/Dark/System e fallback | Rischio; intervento e verifica futura |
+|---|---|---|---|
+| `:root` colori, UI:1 | `--color-card`, `--color-on-surface`, `--color-outline`, `--color-focus`, success/danger: definiti; ruoli superficie/testo/bordo/focus/finanza | Globali; card/testo/bordo hanno override Dark/System in page:2286, focus e success/danger ereditati; nessun fallback nella definizione | Coppie effettive e contrasto non misurati. Preservare root e valori; verificare temi e consumer. |
+| `:focus-visible` outline, UI:89 | `0.1875rem solid var(--color-focus)` e offset `0.1875rem`; focus definito, misure hardcoded | Controlli globali, tutti i temi; nessun fallback `var()` | Focus può perdersi su superfici diverse. Nessuna modifica globale; verificare tastiera, clipping e contrasto. |
+| `.metric-card` bordo/sfondo/spaziatura, UI:855 | `1px solid var(--color-outline)`, `var(--radius-lg)`, `var(--color-card)`, padding `1.5rem`; variabili definite, misure hardcoded | Home/Movimenti e markup Analisi/Diario; Dark/System per card e outline, raggio ereditato; nessun fallback | Collisione con regole locali e leggibilità. Riutilizzare componente; non cambiare classe shared; verificare tutte le superfici. |
+| `.metric-card.is-featured`, UI:865 | `var(--color-primary-container)`, testo `#ffffff`, bordo trasparente; variabile definita, bianco hardcoded | Home e possibili consumer featured; valore ereditato nei temi, nessun fallback | Contrasto non attestato. Non trasferire automaticamente `isFeatured` a Risparmi; provare resa e contrasto. |
+| `.metric-label`, `.metric-supporting`, `.metric-value`, UI:875 | `var(--color-on-surface-muted)` definito, dimensioni e `clamp` hardcoded; featured usa `#e0e3ff`/`#ffffff` | Card condivise; muted cambia in Dark/System, featured hardcoded; nessun fallback | Gerarchia e contrasto da misurare. Non modificare regole shared; provare zoom e testi lunghi. |
+| `.financial-amount` e tone, UI:841 | JetBrains Mono Variable/monospace, `tabular-nums`, `nowrap`; positive `var(--color-success)`, negative `var(--color-danger)`, entrambe definite | Tutte le superfici elencate sopra; tone ereditati Dark/System, font fallback monospace; nessun fallback `var()` | Overflow e significato del segno/colore. Preservare API e formule; provare importi completi e contrasto. |
+| `.dashboard-priority-grid` layout, page:63 | Griglia `minmax(0,1.35fr) repeat(3,minmax(0,1fr))`, gap `1rem`, margine `1rem`: hardcoded, ruolo layout | Home; temi non cambiano layout, nessun fallback | Griglia legacy a quattro KPI. Proporre contenitore Home-local e reflow; verificare 320–1440 e zoom. |
+| `.dashboard-priority-grid .metric-value, .journal-summary-content .metric-value`, page:101 | `clamp(1.25rem,1.8vw,1.75rem)` hardcoded sopra `75.01rem` | Home e Diario; tutti i temi, nessun fallback | Regola combinata: non modificarla globalmente. Verificare specificità e regressione Diario. |
+| `.dashboard-decision-grid`, `.dashboard-analytics-grid`, page:112 | Colonne `1.25fr/0.75fr` o `repeat(2,...)`, gap `1.25rem`; hardcoded | Home; `page:1558` passa a colonna a `48rem`; nessun fallback | Nuovi wrapper possono interagire con regole legacy. Isolare sotto `#overview`; verificare ordine DOM e responsive. |
+| `.dashboard-muted`, `.dashboard-budget-content`, page:136 | padding `1.25rem 1.5rem`; testo `var(--color-on-surface-muted)` definito | Home; muted ha override Dark/System, nessun fallback | Contenuti lunghi e contrasto. Conservare semantica Budget; verificare reflow e temi. |
+| `.month-status` e varianti, page:39 | success/surface e warning definiti; riferimenti `--color-warning-container`, `--color-error-container`, `--color-error` senza definizione trovata nelle fonti CSS esaminate; nessun fallback `var()` | Home; valori definiti ereditati o con override secondo ruolo; assenti non dimostrati risolti a runtime | Dichiarazioni non risolte possono cadere. Nessun alias o colore nuovo autorizzato; misurare resa e verificare cascata prima di eventuale modifica. |
+| `.dashboard-priority-grid` media, page:1541 e page:1693 | Due colonne sotto `75rem`, una sotto `35rem`; breakpoint hardcoded | Home; indipendente dal tema, nessun fallback | Importi lunghi possono non entrare prima dei breakpoint. Verificare contenitore, zoom e ordine senza troncamento. |
+
+La matrice riguarda le dipendenze identificate della prima slice, non un catalogo globale
+degli hardcoded né un'autorizzazione a modificare ruoli, alias o valori. T008 resta
+`CONDITIONAL — BLOCKED` fino al trattamento formale e alla decisione pertinente; T007 resta
+parimenti bloccato. Le verifiche contrasto, temi, focus, PWA, rollback e cross-screen non
+sono state eseguite. Nessun checkpoint CP1/CP2/CP5 è dichiarato globalmente superato.

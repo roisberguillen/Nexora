@@ -114,12 +114,72 @@ const transferColumns = `
   fee_transaction_id
 `;
 
+const demoGuardTables = ["accounts", "categories", "transactions", "transaction_trash", "transfers", "transaction_splits", "tags", "transaction_tags", "import_batches", "import_rows", "recurring_rules", "allocation_plans", "budgets", "loans", "investment_positions", "monthly_journals"] as const;
+
 export class SqliteLedgerRepository implements LedgerRepository {
   private operationTail: Promise<void> = Promise.resolve();
   private database: SqliteDatabase;
 
   public constructor(database: SqliteDatabase) {
     this.database = database;
+  }
+
+  public canSeedDemo(): Promise<boolean> {
+    return this.enqueue(() => this.performDatabaseOperation(async () => {
+      const checks = demoGuardTables.map((table) => `EXISTS(SELECT 1 FROM ${table})`).join(" OR ");
+      const rows = await this.database.query<{ readonly found: number }>(`SELECT CASE WHEN ${checks} THEN 1 ELSE 0 END AS found`);
+      if (rows.length !== 1 || (rows[0]?.found !== 0 && rows[0]?.found !== 1)) throw new Error("Unable to verify demo eligibility.");
+      return rows[0].found === 0;
+    }));
+  }
+
+  public insertDemoIfEmpty(seed: { readonly accounts: readonly Account[]; readonly categories: readonly Category[]; readonly transactions: readonly Transaction[]; readonly transfers: readonly TransferBundle[] }): Promise<boolean> {
+    if (this.database.supportsMultiCallTransactions === false && this.database.runInTransaction === undefined) {
+      return Promise.reject(new Error("Demo insertion requires an atomic SQLite transaction."));
+    }
+    return this.runAtomically(async () => {
+      for (const table of demoGuardTables) {
+        const rows = await this.database.query<{ readonly found: number }>(`SELECT 1 AS found FROM ${table} LIMIT 1`);
+        if (rows.length !== 0) return false;
+      }
+      for (const category of seed.categories) {
+        const r = categoryToRecord(category);
+        await this.database.run("INSERT INTO categories (id, name, kind_scope, parent_id, is_archived) VALUES (?, ?, ?, ?, ?)", [r.id, r.name, r.kind_scope, r.parent_id, r.is_archived]);
+      }
+      for (const account of seed.accounts) {
+        const r = accountToRecord(account);
+        await this.database.run("INSERT INTO accounts (id, name, type, institution, currency, parent_account_id, opening_balance_minor, is_archived) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [r.id, r.name, r.type, r.institution, r.currency, r.parent_account_id, r.opening_balance_minor, r.is_archived]);
+      }
+      for (const item of seed.transactions) await this.insertTransaction(item);
+      for (const bundle of seed.transfers) {
+        for (const item of [bundle.debitTransaction, bundle.creditTransaction, ...(bundle.feeTransaction ? [bundle.feeTransaction] : [])]) await this.insertTransaction(item);
+        const r = transferToRecord(bundle.transfer);
+        await this.database.run("INSERT INTO transfers (id, debit_transaction_id, credit_transaction_id, fee_transaction_id) VALUES (?, ?, ?, ?)", [r.id, r.debit_transaction_id, r.credit_transaction_id, r.fee_transaction_id]);
+      }
+      return true;
+    });
+  }
+
+  public hasFinancialEntities(): Promise<boolean> {
+    return this.enqueue(() =>
+      this.performDatabaseOperation(async () => {
+        // One SQLite statement observes every table from the same database snapshot.
+        const rows = await this.database.query<{ readonly found: number }>(`
+          SELECT CASE WHEN EXISTS(SELECT 1 FROM accounts)
+            OR EXISTS(SELECT 1 FROM transactions)
+            OR EXISTS(SELECT 1 FROM transfers)
+            OR EXISTS(SELECT 1 FROM budgets)
+            OR EXISTS(SELECT 1 FROM recurring_rules)
+            OR EXISTS(SELECT 1 FROM loans)
+            OR EXISTS(SELECT 1 FROM investment_positions)
+          THEN 1 ELSE 0 END AS found
+        `);
+        if (rows.length !== 1 || (rows[0]?.found !== 0 && rows[0]?.found !== 1)) {
+          throw new Error("Unable to verify financial ledger presence.");
+        }
+        return rows[0].found === 1;
+      }),
+    );
   }
 
   public runAtomically<Result>(operation: () => Promise<Result>): Promise<Result> {

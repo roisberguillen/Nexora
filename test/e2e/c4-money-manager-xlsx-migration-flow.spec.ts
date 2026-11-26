@@ -80,7 +80,7 @@ test.describe("C4.7 migrazione Money Manager XLSX", () => {
     await expect(transactions).toContainText("Giroconto C4.7");
     await expect(transactions).toContainText("Importato");
     await page.goto("/#");
-    await expect(page.getByLabel("Riepilogo finanziario")).toContainText("3.350,00");
+    await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("3.350,00");
     await expect(page.getByLabel("Riepilogo finanziario")).toContainText("2.500,00");
     await page.goto("/#analytics");
     await expect(page.locator('section[aria-labelledby="summary-title"]')).toContainText(

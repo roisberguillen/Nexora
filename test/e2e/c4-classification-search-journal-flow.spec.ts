@@ -18,6 +18,7 @@ test.describe("C4.4 classificazione, ricerca globale e diario", () => {
     context,
     page,
   }, testInfo) => {
+    await page.clock.setFixedTime(new Date("2026-10-15T10:00:00+02:00"));
     const runtimeErrors: string[] = [];
     observeRuntimeErrors(page, runtimeErrors);
     await applyDesktopZoomIfNeeded(page, context, testInfo.project.name);
@@ -84,6 +85,7 @@ test.describe("C4.4 classificazione, ricerca globale e diario", () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-1440");
+    await page.clock.setFixedTime(new Date("2026-10-15T10:00:00+02:00"));
     await page.addInitScript(() =>
       window.localStorage.setItem("nexora.ledger-storage.v1", "indexeddb"),
     );
@@ -149,7 +151,7 @@ test.describe("C4.4 classificazione, ricerca globale e diario", () => {
     await page.getByRole("button", { name: "Salva tag" }).click();
     await expect(page.getByRole("alert")).toBeVisible();
     await page.goto("/#transactions");
-    await page.getByRole("button", { name: "Nuovo movimento" }).click();
+    await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
     await page.getByRole("radio", { name: "Uscita", exact: true }).check();
     await page.getByRole("button", { name: "Annulla", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Nuovo movimento" })).toHaveCount(0);
@@ -205,7 +207,7 @@ async function saveTag(page: Page, name: string): Promise<void> {
 
 async function createClassifiedExpense(page: Page, includeTags = true): Promise<void> {
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await page.getByRole("radio", { name: "Uscita", exact: true }).check();
   await page.getByRole("textbox", { name: "Importo" }).fill("80,00");
   await page.locator('select[name="account"]').selectOption({ label: `${accountName} · EUR` });
@@ -418,7 +420,7 @@ async function archiveAndReactivateTag(page: Page): Promise<void> {
 
 async function assertCategoryUnavailableForNewMovement(page: Page): Promise<void> {
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await page.getByRole("radio", { name: "Uscita", exact: true }).check();
   await expect(
     page.locator('select[name="category"] option', { hasText: targetCategory }),
@@ -428,7 +430,7 @@ async function assertCategoryUnavailableForNewMovement(page: Page): Promise<void
 
 async function assertTagUnavailableForNewMovement(page: Page): Promise<void> {
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await page.getByRole("radio", { name: "Uscita", exact: true }).check();
   await page.getByText("Altri dettagli").click();
   await expect(page.getByRole("checkbox", { name: targetTag })).toHaveCount(0);
@@ -455,8 +457,10 @@ async function navigateToSurface(
   const mobile = page.getByRole("navigation", { name: "Navigazione mobile" });
   const desktop = page.getByRole("navigation", { name: "Navigazione principale" });
   const labels = { accounts: "Conti", categories: "Categorie", tags: "Tag" } as const;
-  if (await mobile.isVisible())
-    return void (await mobile.getByRole("link", { name: labels[surface], exact: true }).click());
+  if (await mobile.isVisible()) {
+    await mobile.getByRole("link", { name: "Menu", exact: true }).click();
+    return void (await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: labels[surface], exact: true }).click());
+  }
   if (await desktop.isVisible())
     return void (await desktop.getByRole("link", { name: labels[surface], exact: true }).click());
   throw new Error("Nessuna navigazione visibile per la superficie richiesta.");

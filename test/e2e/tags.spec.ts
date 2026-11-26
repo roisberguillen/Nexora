@@ -36,7 +36,7 @@ test("un tag attivo può essere assegnato a un nuovo movimento", async ({ page }
   await page.getByLabel("Nome").fill("Progetto sintetico");
   await page.getByRole("button", { name: "Salva tag" }).click();
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await page.getByText("Altri dettagli").click();
   await expect(page.getByRole("checkbox", { name: "Progetto sintetico" })).toBeVisible();
   await page.getByRole("checkbox", { name: "Progetto sintetico" }).check();

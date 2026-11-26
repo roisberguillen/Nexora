@@ -188,6 +188,52 @@ correzione revisionata, senza reset dei dati o chiavi utente. Verificare anche c
 e compatibilità degli asset prima di considerare reversibile un rilascio.
 Questo passaggio non crea commit, flag o meccanismi di rollback.
 
+#### Evidenze della prima slice — Passo 304
+
+La matrice statica di ruoli, consumer, fallback e rischi per T008 e il perimetro T007
+sono registrati nella sezione N del Home Mapping Decision Register. D302-01–04 approvano
+il progetto della derivazione applicativa e la posizione dei grafici legacy, senza
+autorizzare automaticamente modifiche o superare checkpoint. La slice candidata usa
+`appModels.ts` e `App.tsx` per derivazione/propagazione dello stato, `Dashboard.tsx` per
+la composizione e selettori `#overview` in `page.css`; test e ampliamenti richiedono
+mandato esplicito. CSS/UI shared, view model finanziario, dominio, persistenza, API e
+`nexoraTokens` restano protetti. T046 richiede CP1, CP2 e CP5 nel proprio perimetro.
+
+La lettura `readLedgerSnapshot` legge i conti e poi altre collezioni tramite chiamate
+separate, alcune concorrenti; propaga gli errori, ma il codice esaminato non dimostra
+uno snapshot atomico delle sette collezioni. `loadAppModels` costruisce le proiezioni
+dopo la lettura; `App` ricarica i modelli dopo demo e `mutateLedger`. Non è stato
+individuato un controllo di generazione in questi percorsi che impedisca a un risultato
+più vecchio di sovrascriverne uno più recente. Il lock `withStartupLock` riguarda
+l'avvio e non dimostra serializzazione di tutte le letture e mutazioni. Le transazioni
+di singole operazioni dei repository non dimostrano atomicità dell'intero snapshot.
+
+Contratto raccomandato per la futura implementazione: `empty` soltanto se la lettura è
+riuscita, conti/movimenti/trasferimenti/budget/ricorrenze/prestiti/investimenti sono
+presenti e vuoti e la coerenza richiesta per l'osservazione è verificabile; `non-empty`
+se almeno una collezione disponibile contiene dati e il risultato non è noto obsoleto;
+`unknown` se l'assenza non è verificabile, una collezione manca o il risultato può essere
+obsoleto. Errori di lettura seguono il percorso di errore esistente, mai array vuoti.
+Zero monetario e assenza di movimenti nel periodo non attestano ledger vuoto. Ricalcolare
+dopo demo e mutazioni, senza usare `unknown` come zero finanziario.
+
+Una futura generazione locale delle richieste e l'invalidazione prima delle mutazioni
+potrebbero impedire pubblicazioni obsolete rispetto alle sole operazioni controllate da
+quell'istanza di `App`; non rileverebbero automaticamente scritture esterne, altre finestre
+o modifiche fuori dal coordinamento. Per attestare `empty` sotto concorrenza più ampia
+serve evidenza di un meccanismo condiviso tra tutti i writer e lettori, ad esempio una
+lettura coerente nel repository o una revisione affidabile verificata prima/dopo la lettura,
+su tutti gli adapter. L'eventuale intervento minimo coinvolgerebbe il contratto di lettura
+in `packages/application/src/LedgerSnapshot.ts` e i repository/adapter interessati, con
+analisi di compatibilità, transazioni e test separatamente autorizzati. Se tale garanzia
+non è disponibile, mantenere `unknown` e non attestare il vuoto; non inventare atomicità.
+Questa è una proposta, non una modifica o un'approvazione di persistenza.
+
+T007 dipende dalle evidenze T005/T006; T008 da T002/T005; T046 da T007/T008/T045;
+T014 da T012/T013/T008. Le analisi del Passo 304 non completano automaticamente i task,
+non selezionano checkbox e non superano CP1/CP2/CP5. Accessibilità, contrasto, temi,
+consumer, concorrenza, PWA/native e rollback richiedono prove successive autorizzate.
+
 ### KPI e modello presentazionale
 
 Prima riga ordinaria Entrate/Uscite affiancate quando possibile; seconda riga Risparmi

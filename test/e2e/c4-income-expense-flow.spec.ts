@@ -10,6 +10,7 @@ test.describe("C4.2 ciclo completo di entrate e spese", () => {
     context,
     page,
   }) => {
+    await page.clock.setFixedTime(new Date("2026-10-15T10:00:00+02:00"));
     const consoleErrors: string[] = [];
     observeRuntimeErrors(page, consoleErrors);
 
@@ -80,7 +81,7 @@ test.describe("C4.2 ciclo completo di entrate e spese", () => {
     await navigateToSurface(page, "accounts");
     await expect(accountRow(page)).toContainText("1.200,00");
     await navigateToSurface(page, "overview");
-    await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.200,00");
+    await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("1.200,00");
     await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.000,00");
     await expect(page.getByLabel("Riepilogo finanziario")).toContainText("300,00");
     await expect(page.getByLabel("Riepilogo finanziario")).toContainText("700,00");
@@ -134,7 +135,7 @@ test.describe("C4.2 ciclo completo di entrate e spese", () => {
     await navigateToSurface(page, "accounts");
     await expect(accountRow(page)).toContainText("1.300,00");
     await navigateToSurface(page, "overview");
-    await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.300,00");
+    await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("1.300,00");
     await expect(page.getByLabel("Riepilogo finanziario")).toContainText("200,00");
     await expect(page.getByLabel("Riepilogo finanziario")).toContainText("800,00");
     await navigateToSurface(page, "analytics");
@@ -191,7 +192,7 @@ test.describe("C4.2 ciclo completo di entrate e spese", () => {
     await page.goto("/");
     await createAccount(page);
     await navigateToSurface(page, "transactions");
-    await page.getByRole("button", { name: "Nuovo movimento" }).click();
+    await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
     const amount = page.getByRole("textbox", { name: "Importo" });
     for (const invalid of ["0,00", "1,234", "non numerico"]) {
       await amount.fill(invalid);
@@ -200,7 +201,7 @@ test.describe("C4.2 ciclo completo di entrate e spese", () => {
     }
     await page.getByRole("button", { name: "Annulla", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Nuovo movimento" })).toHaveCount(0);
-    await page.getByRole("button", { name: "Nuovo movimento" }).click();
+    await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
     await amount.fill("25,00");
     await page.getByLabel("Descrizione").fill("Spesa doppio invio C4.2");
     await page.getByLabel("Controparte").fill("Doppio invio sintetico");
@@ -240,7 +241,7 @@ async function createManualTransaction(
     readonly classify?: boolean;
   },
 ): Promise<void> {
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   const kindSelect = page.locator('select[name="kind"]');
   if ((await kindSelect.count()) > 0) {
     await kindSelect.selectOption(input.kind);
@@ -317,10 +318,15 @@ async function navigateToSurface(
   const labels = {
     accounts: "Conti",
     analytics: "Analisi",
-    overview: "Panoramica",
+    overview: "Home",
     transactions: "Movimenti",
   } as const;
   if (width <= 768) {
+    if (surface === "accounts") {
+      await page.getByRole("navigation", { name: "Navigazione mobile" }).getByRole("link", { name: "Menu", exact: true }).click();
+      await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: "Conti", exact: true }).click();
+      return;
+    }
     await page
       .getByRole("navigation", { name: "Navigazione mobile" })
       .getByRole("link", { name: labels[surface], exact: true })

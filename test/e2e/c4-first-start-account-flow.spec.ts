@@ -137,7 +137,7 @@ async function runFirstUseFlow(page: Page, context: BrowserContext): Promise<voi
     page.getByRole("heading", { name: "Il ledger è pronto per i primi dati" }),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Carica dati dimostrativi" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
 
   await navigateToSurface(page, "profile");
   await expect(page.getByRole("heading", { name: "Dati del profilo" })).toBeVisible();
@@ -158,7 +158,7 @@ async function runFirstUseFlow(page: Page, context: BrowserContext): Promise<voi
 
   await navigateToSurface(page, "overview");
   await expect(page.getByRole("heading", { name: "Panoramica finanziaria" })).toBeVisible();
-  await expect(page.getByLabel("Riepilogo finanziario")).toContainText("123,45");
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("123,45");
   await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(accountName);
 
   await navigateToSurface(page, "transactions");
@@ -176,7 +176,7 @@ async function expectPersistedState(page: Page): Promise<void> {
   await navigateToSurface(page, "accounts");
   await expect(page.getByRole("row", { name: new RegExp(accountName) })).toContainText("123,45");
   await navigateToSurface(page, "overview");
-  await expect(page.getByLabel("Riepilogo finanziario")).toContainText("123,45");
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("123,45");
   await navigateToSurface(page, "transactions");
   await expect(page.getByRole("heading", { name: "Nessun movimento registrato" })).toBeVisible();
 }
@@ -197,13 +197,14 @@ async function navigateToSurface(
   const isDesktopNavigationVisible = await desktopNavigation.isVisible();
 
   if (isMobileNavigationVisible) {
-    if (surface === "profile") {
-      await mobileNavigation.getByRole("link", { name: "Profilo", exact: true }).click();
+    if (surface === "profile" || surface === "accounts") {
+      await mobileNavigation.getByRole("link", { name: "Menu", exact: true }).click();
+      await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: surface === "profile" ? "Profilo" : "Conti", exact: true }).click();
       return;
     }
     const labels = {
       accounts: "Conti",
-      overview: "Panoramica",
+      overview: "Home",
       profile: "Profilo",
       transactions: "Movimenti",
     } as const;
@@ -213,7 +214,7 @@ async function navigateToSurface(
   if (isDesktopNavigationVisible) {
     const labels = {
       accounts: "Conti",
-      overview: "Panoramica",
+      overview: "Home",
       profile: "Profilo",
       transactions: "Movimenti",
     } as const;

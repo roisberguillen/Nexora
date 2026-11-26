@@ -7,7 +7,7 @@ import {
 } from "@nexora/database";
 import { executeConfirmedAllocationPlans, LocalDate } from "@nexora/domain";
 import { AppShell, ErrorBoundary, type GlobalSearchResult, type QuickAction } from "@nexora/ui";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import {
   createLedgerAccount,
@@ -170,11 +170,16 @@ function AppContent({
   const [ledgerState, setLedgerState] = useState<LedgerState>({
     status: "loading",
   });
+  const modelRevision = useRef(0);
+  const activeMutations = useRef(0);
   const [startupProgress, setStartupProgress] = useState<StartupProgressEvent | undefined>(() =>
     startupBootstrap?.getProgress(),
   );
   const [isSeeding, setIsSeeding] = useState(false);
+  const [homePeriod, setHomePeriod] = useState<string | undefined>(undefined);
+  const [homeChartMode, setHomeChartMode] = useState<"barre" | "torta">("barre");
   const [hasSeedFeedback, setHasSeedFeedback] = useState(false);
+  const [demoError, setDemoError] = useState<string | undefined>(undefined);
   const [appLockConfig, setAppLockConfig] = useState<AppLockConfig | undefined>(() =>
     readAppLock(),
   );
@@ -206,6 +211,7 @@ function AppContent({
 
   useEffect(() => {
     let isActive = true;
+    const revision = ++modelRevision.current;
 
     void ledgerPromise
       .then(async (ledger) => ({
@@ -222,6 +228,9 @@ function AppContent({
           monthlyJournals,
           categories,
           dashboard,
+          dashboardData,
+          financialLedgerStatus,
+          demoSeedAllowed,
           importBatches,
           recurringRules,
           rawAccounts,
@@ -232,7 +241,7 @@ function AppContent({
           transactions,
           ledger,
         }) => {
-          if (!isActive) {
+          if (!isActive || revision !== modelRevision.current || activeMutations.current !== 0) {
             return;
           }
           logger.info("persistence.opened", {
@@ -249,6 +258,9 @@ function AppContent({
             monthlyJournals,
             categories,
             dashboard,
+            dashboardData,
+            financialLedgerStatus,
+            demoSeedAllowed,
             importBatches,
             recurringRules,
             ledger,
@@ -263,7 +275,7 @@ function AppContent({
         },
       )
       .catch((error: unknown) => {
-        if (!isActive) {
+        if (!isActive || revision !== modelRevision.current) {
           return;
         }
         const diagnostics = startupDiagnostics?.();
@@ -298,11 +310,16 @@ function AppContent({
   useEffect(() => startupBootstrap?.subscribe(setStartupProgress), [startupBootstrap]);
 
   const addDemoData = async (): Promise<void> => {
-    if (ledgerState.status !== "ready" || isSeeding) {
+    if (ledgerState.status !== "ready" || ledgerState.financialLedgerStatus !== "empty" || !ledgerState.demoSeedAllowed || isSeeding || activeMutations.current !== 0) {
       return;
     }
 
+    activeMutations.current += 1;
+    let seedRevision = ++modelRevision.current;
+    setLedgerState((current) => current.status === "ready" ? { ...current, financialLedgerStatus: "unknown" } : current);
     setIsSeeding(true);
+    setDemoError(undefined);
+    let seedInProgress = true;
     setHasSeedFeedback(false);
     logger.info("persistence.demo-seed", {
       component: "persistence",
@@ -312,8 +329,14 @@ function AppContent({
 
     try {
       await seedLedger(ledgerState.ledger.repository);
+      activeMutations.current -= 1;
+      seedInProgress = false;
+      const revision = ++modelRevision.current;
+      seedRevision = revision;
       const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
-      setLedgerState({ ...ledgerState, ...models });
+      if (revision === modelRevision.current && activeMutations.current === 0) {
+        setLedgerState((current) => current.status === "ready" ? { ...current, ...models } : current);
+      }
       setHasSeedFeedback(true);
       logger.info("persistence.demo-seed", {
         component: "persistence",
@@ -321,13 +344,24 @@ function AppContent({
         storageKind: ledgerState.ledger.storageKind,
       });
     } catch (error) {
+      if (seedInProgress) activeMutations.current -= 1;
       logger.error("persistence.demo-seed", {
         component: "persistence",
         status: "failed",
         errorName: classifyErrorName(error),
         storageKind: ledgerState.ledger.storageKind,
       });
-      setLedgerState({ error, status: "error" });
+      if (seedRevision === modelRevision.current && activeMutations.current === 0) {
+        setDemoError("Impossibile caricare i dati dimostrativi: l'archivio non è vuoto o non è verificabile. I dati esistenti non sono stati sostituiti.");
+        try {
+          const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
+          if (seedRevision === modelRevision.current && activeMutations.current === 0) {
+            setLedgerState((current) => current.status === "ready" ? { ...current, ...models } : current);
+          }
+        } catch {
+          // Preserve unknown and the explicit error if a fresh read is not possible.
+        }
+      }
     } finally {
       setIsSeeding(false);
     }
@@ -337,7 +371,33 @@ function AppContent({
     if (ledgerState.status !== "ready") {
       return;
     }
-    await operation(ledgerState.ledger);
+    activeMutations.current += 1;
+    ++modelRevision.current;
+    setLedgerState((current) => current.status === "ready" ? { ...current, financialLedgerStatus: "unknown" } : current);
+    let failed = false;
+    let operationError: unknown;
+    try {
+      await operation(ledgerState.ledger);
+    } catch (error) {
+      failed = true;
+      operationError = error;
+    } finally {
+      activeMutations.current -= 1;
+    }
+    if (failed) {
+      if (activeMutations.current === 0) {
+        const revision = ++modelRevision.current;
+        try {
+          const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
+          if (revision === modelRevision.current && activeMutations.current === 0) {
+            setLedgerState((current) => current.status === "ready" ? { ...current, ...models } : current);
+          }
+        } catch {
+          // Keep the conservative unknown state and propagate the original mutation error.
+        }
+      }
+      throw operationError;
+    }
     if (localLedgerSyncSink !== undefined) {
       try {
         const snapshot = await capturePortableLedgerSnapshot(ledgerState.ledger.repository);
@@ -350,8 +410,12 @@ function AppContent({
         });
       }
     }
+    if (activeMutations.current !== 0) return;
+    const revision = ++modelRevision.current;
     const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
-    setLedgerState((current) => (current.status === "ready" ? { ...current, ...models } : current));
+    if (revision === modelRevision.current && activeMutations.current === 0) {
+      setLedgerState((current) => (current.status === "ready" ? { ...current, ...models } : current));
+    }
   };
 
   const createAccount = (input: CreateLedgerAccountInput): Promise<void> =>
@@ -713,7 +777,13 @@ function AppContent({
             }
           >
             {ledgerState.status === "ready" ? (
-              route === "accounts" ? (
+              route === "menu" ? (
+                <section className="data-panel" aria-labelledby="menu-title">
+                  <h1 id="menu-title">Menu</h1>
+                  <div className="form-actions">{quickActions.slice(1).map((action) => <button className="text-action" key={action.label} onClick={action.onSelect} type="button">{action.label}</button>)}</div>
+                  <nav aria-label="Sezioni Menu"><a href="#accounts">Conti</a> · <a href="#budgets">Budget</a> · <a href="#recurring">Ricorrenze</a> · <a href="#loans">Prestiti</a> · <a href="#investments">Investimenti</a> · <a href="#journal">Diario finanziario</a> · <a href="#categories">Categorie</a> · <a href="#tags">Tag</a> · <a href="#imports">Importa</a> · <a href="#exports">Esporta</a> · <a href="#notifications">Notifiche</a> · <a href="#privacy-security">Privacy e sicurezza</a> · <a href="#settings">Impostazioni</a> · <a href="#profile">Profilo</a> · <a href="#backup">Backup</a></nav>
+                </section>
+              ) : route === "accounts" ? (
                 <AccountsPage
                   activityByAccount={Object.fromEntries(
                     ledgerState.rawAccounts.map((account) => {
@@ -901,6 +971,14 @@ function AppContent({
                   hasSeedFeedback={hasSeedFeedback}
                   isSeeding={isSeeding}
                   model={ledgerState.dashboard}
+                  source={ledgerState.dashboardData}
+                  selectedPeriod={homePeriod}
+                  onPeriodChange={setHomePeriod}
+                  chartMode={homeChartMode}
+                  onChartModeChange={setHomeChartMode}
+                  financialLedgerStatus={ledgerState.financialLedgerStatus}
+                  demoSeedAllowed={ledgerState.demoSeedAllowed}
+                  demoError={demoError}
                   {...(totalResetReport === undefined ? {} : { totalResetReport })}
                   onAddDemoData={() => void addDemoData()}
                 />
@@ -1067,6 +1145,7 @@ function downloadStartupDiagnostics(
 }
 
 function useAppRoute():
+  | "menu"
   | "accounts"
   | "overview"
   | "transactions"
@@ -1087,6 +1166,7 @@ function useAppRoute():
   | "privacy-security"
   | "new-transaction" {
   const [route, setRoute] = useState<
+    | "menu"
     | "accounts"
     | "overview"
     | "transactions"
@@ -1121,6 +1201,7 @@ function useAppRoute():
 }
 
 function readAppRoute():
+  | "menu"
   | "accounts"
   | "overview"
   | "transactions"
@@ -1140,6 +1221,7 @@ function readAppRoute():
   | "notifications"
   | "privacy-security"
   | "new-transaction" {
+  if (window.location.hash === "#menu") return "menu";
   if (window.location.hash === "#accounts" || window.location.hash === "#accounts?create") {
     return "accounts";
   }

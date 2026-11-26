@@ -43,7 +43,7 @@ test.describe("C4.5 ricorrenza, allocazioni, budget e notifiche", () => {
     await expect(page.getByText("Prima soglia budget raggiunta (80%)")).toBeVisible();
 
     await page.goto("/#transactions");
-    await page.getByRole("button", { name: "Nuovo movimento" }).click();
+    await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
     await selectKind(page, "income");
     await page
       .locator('select[name="account"]')
@@ -121,7 +121,7 @@ test.describe("C4.5 ricorrenza, allocazioni, budget e notifiche", () => {
     try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.goto("/#transactions");
-      await page.getByRole("button", { name: "Nuovo movimento" }).click();
+      await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
       await selectKind(page, "income");
       await page
         .locator('select[name="account"]')
@@ -213,7 +213,7 @@ async function createBudget(page: Page): Promise<void> {
 
 async function createExpense(page: Page): Promise<void> {
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   await selectKind(page, "expense");
   await page
     .locator('select[name="account"]')

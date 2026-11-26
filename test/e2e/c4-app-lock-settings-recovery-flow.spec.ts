@@ -16,6 +16,7 @@ test.describe("C4.10 App Lock, impostazioni, cestino e recovery", () => {
 
       await page.goto("/");
       await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
       await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
       const initialFingerprint = await readLedgerFingerprint(page);
       expect(initialFingerprint).toContain("Conto quotidiano demo");

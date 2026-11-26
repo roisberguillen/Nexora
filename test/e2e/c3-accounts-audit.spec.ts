@@ -42,6 +42,7 @@ test("C3.4 Accounts: lista, azioni valide e touch target responsive", async ({ p
 test("C3.4 Accounts: un conto con movimenti non espone elimina", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#accounts");
   const populatedRow = page.getByRole("row", { name: /Conto quotidiano demo/ });
   await expect(populatedRow.getByRole("button", { name: "Elimina" })).toHaveCount(0);

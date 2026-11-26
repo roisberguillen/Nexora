@@ -15,6 +15,7 @@ test("SQLite/OPFS mantiene il seed dopo riapertura offline", async ({
     .toBe("opfs");
 
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await expectSeedCounts(page, "5.133,60");
   await createPersistedAccount(page);
   await activateServiceWorker(page);
@@ -43,6 +44,7 @@ test("IndexedDB già selezionato resta stabile e disponibile offline", async ({
     .toBe("indexeddb");
 
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await expectSeedCounts(page, "5.133,60");
   await createPersistedAccount(page);
   await activateServiceWorker(page);
@@ -58,7 +60,7 @@ async function expectReadyLedger(page: Page): Promise<void> {
 
 async function expectSeedCounts(page: Page, netWorth: string): Promise<void> {
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
-  await expect(page.getByLabel("Riepilogo finanziario")).toContainText(
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(
     `Disponibilità attuale${netWorth} €`,
   );
   const accounts = page.getByRole("complementary", { name: "Conti" });
@@ -75,7 +77,7 @@ async function createPersistedAccount(page: Page): Promise<void> {
   await page.getByLabel("Saldo iniziale").fill("100,00");
   await page.getByRole("button", { name: "Crea conto" }).click();
   await expect(page.getByRole("status")).toContainText("Conto creato e salvato");
-  await page.getByRole("link", { name: "Panoramica" }).click();
+  await page.getByRole("link", { name: "Home" }).click();
   await expectSeedCounts(page, "5.233,60");
   await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(
     "Portafoglio offline demo",

@@ -1,3 +1,92 @@
+#overview .home-kpi-grid,
+#overview .home-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+#overview .home-savings {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#overview .home-savings > article {
+  min-height: 12rem;
+}
+
+#overview .home-savings > p {
+  margin: 0.5rem 0 0;
+}
+
+#overview .home-kpi-grid > *,
+#overview .home-modules-grid > * {
+  min-width: 0;
+}
+
+#overview .home-kpi-grid article,
+#overview .home-position,
+#overview .home-availability {
+  overflow-x: auto;
+}
+
+#overview .home-modules-grid > .activity-panel,
+#overview .home-modules-grid > .dashboard-accounts-secondary {
+  margin-top: 0;
+}
+
+#overview .home-modules-grid > .activity-panel {
+  grid-column: 1 / -1;
+}
+
+#overview .home-position,
+#overview .home-availability {
+  padding: 1.25rem 1.5rem;
+}
+
+#overview .home-position > a,
+#overview .home-availability > strong,
+#overview .home-availability > .financial-amount {
+  display: block;
+}
+
+#overview .dashboard-accounts-secondary .account-copy :is(strong, small) {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+#overview .home-kpi-grid .financial-amount {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+:is(#budgets, #loans, #investments) .account-list .account-copy small {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+:root[data-theme="dark"] #overview :is(.eyebrow, .text-action) {
+  color: var(--color-on-surface);
+}
+
+:root[data-theme="dark"] :is(#budgets, #loans, #investments) :is(.accounts-heading, .account-management-panel .panel-heading) .eyebrow {
+  color: var(--color-on-surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] #overview :is(.eyebrow, .text-action) {
+    color: var(--color-on-surface);
+  }
+
+  :root[data-theme="system"] :is(#budgets, #loans, #investments) :is(.accounts-heading, .account-management-panel .panel-heading) .eyebrow {
+    color: var(--color-on-surface);
+  }
+}
+
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--color-primary);
@@ -205,7 +294,7 @@
 }
 .trend-bars {
   display: flex;
-  min-height: 8rem;
+  height: 8rem;
   align-items: end;
   gap: 1.5rem;
   padding: 1.25rem 1.5rem;
@@ -231,7 +320,10 @@
   color: var(--color-on-surface-muted);
 }
 .trend-bars small {
-  padding-bottom: 0.4rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--color-card);
+  color: var(--color-on-surface);
   font-size: 0.7rem;
   text-align: center;
 }
@@ -594,6 +686,30 @@
 }
 
 @media (max-width: 48rem) {
+  :root[data-theme="dark"] #overview .text-action:focus-visible {
+    outline-color: var(--color-on-surface);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] #overview .text-action:focus-visible {
+      outline-color: var(--color-on-surface);
+    }
+  }
+
+  #overview .activity-table td[data-label="Importo"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #overview .activity-table td[data-label="Importo"] .financial-amount {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  :is(#loans, #investments) .account-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .analytics-trend-heading {
     align-items: stretch;
     flex-direction: column;
@@ -1270,6 +1386,24 @@
 .text-action:disabled {
   cursor: wait;
   opacity: 0.55;
+}
+
+:root[data-theme="dark"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action {
+  color: var(--color-on-surface);
+}
+
+:root[data-theme="dark"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action:focus-visible {
+  outline-color: var(--color-on-surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action {
+    color: var(--color-on-surface);
+  }
+
+  :root[data-theme="system"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action:focus-visible {
+    outline-color: var(--color-on-surface);
+  }
 }
 
 .account-editor-heading {
@@ -2683,3 +2817,36 @@
     background: var(--color-card);
   }
 }
+#overview .home-period { position: relative; display: flex; gap: 0.5rem; align-items: center; margin-block: 1rem; }
+#overview .home-period button { min-width: 2.75rem; min-height: 2.75rem; }
+#overview :is(.home-period, .home-expense-chart) button { padding: 0.45rem 0.75rem; border: 1px solid var(--color-outline); border-radius: var(--radius-sm); background: var(--color-card); color: var(--color-on-surface); font: inherit; cursor: pointer; }
+#overview :is(.home-period, .home-expense-chart) button[aria-pressed="true"] { border-color: var(--color-primary); font-weight: 800; text-decoration: underline; }
+#overview .home-period button:disabled { opacity: 0.55; cursor: not-allowed; }
+#overview .home-period-popover { position: absolute; z-index: 20; top: 100%; left: 0; width: min(26rem, calc(100vw - 2rem)); padding: 1rem; background: var(--color-card); border: 1px solid var(--color-outline); box-shadow: var(--shadow-floating); }
+#overview .home-period-popover input { max-width: 7rem; }
+#overview .home-period-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin-block: 0.75rem; }
+#overview .home-period-months button { min-width: 0; overflow-wrap: anywhere; }
+#overview .home-period-months button[aria-pressed="true"] { font-weight: 800; text-decoration: underline; }
+#overview .home-expense-chart { margin-top: 1rem; padding-bottom: 1rem; overflow-x: auto; }
+#overview .home-expense-chart > p, #overview .home-expense-chart > table, #overview .home-expense-chart > svg, #overview .home-chart-bars { margin: 1rem 1.5rem; }
+#overview .home-expense-chart table { border-collapse: collapse; max-width: calc(100% - 3rem); }
+#overview .home-expense-chart th, #overview .home-expense-chart td { padding: 0.35rem 0.75rem; text-align: left; }
+#overview .home-chart-bars { display: grid; gap: 0.35rem; }
+#overview .home-chart-bar { min-height: 1rem; min-width: 2px; }
+#overview .home-chart-pie { width: min(12rem, 80%); height: auto; }
+#overview .home-chart-key { display: inline-block; width: 0.75rem; height: 0.75rem; }
+#overview .chart-1 { background: #123b46; stroke: #123b46; }
+#overview .chart-2 { background: #0f6b55; stroke: #0f6b55; }
+#overview .chart-3 { background: #a94438; stroke: #a94438; }
+#overview .chart-4 { background: #5a6b70; stroke: #5a6b70; }
+:root[data-theme="dark"] #overview .chart-1 { background: #8cb8be; stroke: #8cb8be; }
+:root[data-theme="dark"] #overview .chart-2 { background: #6fd0a9; stroke: #6fd0a9; }
+:root[data-theme="dark"] #overview .chart-3 { background: #f09a8d; stroke: #f09a8d; }
+:root[data-theme="dark"] #overview .chart-4 { background: #c9d5d6; stroke: #c9d5d6; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] #overview .chart-1 { background: #8cb8be; stroke: #8cb8be; }
+  :root[data-theme="system"] #overview .chart-2 { background: #6fd0a9; stroke: #6fd0a9; }
+  :root[data-theme="system"] #overview .chart-3 { background: #f09a8d; stroke: #f09a8d; }
+  :root[data-theme="system"] #overview .chart-4 { background: #c9d5d6; stroke: #c9d5d6; }
+}
+@media (max-width: 25rem) { #overview .home-period-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

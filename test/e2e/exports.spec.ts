@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("esporta il ledger JSON completo senza applicare i filtri dei movimenti", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#exports");
   await page.getByLabel("Conto").selectOption({ index: 1 });
 
@@ -46,6 +47,7 @@ test("esporta il CSV filtrato e mantiene le azioni utilizzabili su ogni viewport
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#exports");
   await page.getByLabel("Conto").selectOption({ index: 1 });
 

@@ -78,6 +78,46 @@ function budget(id: string, amountMinor = 100_000n, categoryId?: string) {
 }
 
 describe("buildDashboardViewModel", () => {
+  it("aggregates the remaining categories without changing the selected period total", () => {
+    const categories = ["a", "b", "c", "d", "e"].map((id) => Category.create({ id, name: id.toUpperCase(), kindScope: "expense" }));
+    const movements = categories.map((item, index) => transaction(`t-${item.id}`, "expense", BigInt(500 - index * 100), "2026-08-10", item.id));
+    const model = buildDashboardViewModel({ ...minimalData(movements, [], [account()], categories), selectedPeriod: "2026-08" }, "EUR", DASHBOARD_TEST_TODAY);
+    expect(model.topExpenseCategories.map((item) => item.label)).toEqual(["A", "B", "C", "Altre"]);
+    expect(model.topExpenseCategories.map((item) => item.amount.amountMinor)).toEqual([500n, 400n, 300n, 300n]);
+    expect(model.topExpenseCategories.reduce((sum, item) => sum + item.amount.amountMinor, 0n)).toBe(model.expense.amountMinor);
+    const next = buildDashboardViewModel({ ...minimalData(movements), selectedPeriod: "2026-09" }, "EUR", DASHBOARD_TEST_TODAY);
+    expect(next.expense.amountMinor).toBe(0n);
+    expect(next.topExpenseCategories).toHaveLength(0);
+  });
+  it("include expected, booked e reconciled nei KPI ed esclude cancelled e expected dal budget", () => {
+    const statuses = ["expected", "booked", "reconciled", "cancelled"] as const;
+    const movements = statuses.map((status) =>
+      Transaction.create({
+        id: status,
+        kind: "expense",
+        status,
+        accountId: "cash",
+        amount: Money.fromMinor(-1_000n, "EUR"),
+        bookedDate: LocalDate.parse("2026-08-10"),
+      }),
+    );
+    const model = buildDashboardViewModel(
+      minimalData(movements, [budget("monthly", 2_000n)]),
+      "EUR",
+      DASHBOARD_TEST_TODAY,
+    );
+    expect(model.expense.amountMinor).toBe(3_000n);
+    expect(model.savings.amountMinor).toBe(model.netCashFlow.amountMinor);
+    expect(model.savings.amountMinor).toBe(-3_000n);
+    expect(model.monthStatus).toBe("FUORI PIANO");
+    const expectedOnly = buildDashboardViewModel(
+      minimalData([movements[0]!], [budget("monthly", 2_000n)]),
+      "EUR",
+      DASHBOARD_TEST_TODAY,
+    );
+    expect(expectedOnly.expense.amountMinor).toBe(1_000n);
+    expect(expectedOnly.budget.attentionCount).toBe(0);
+  });
   it("calcola metriche esatte escludendo trasferimenti e operazioni annullate", () => {
     const dashboard = buildDashboardViewModel(
       demoLedgerData(),

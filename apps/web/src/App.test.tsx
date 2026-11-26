@@ -1,5 +1,6 @@
-import { InMemoryLedgerRepository, PersistenceError, type BrowserLedger } from "@nexora/database";
-import { render, screen, within } from "@testing-library/react";
+import { InMemoryLedgerRepository, PersistenceError, seedDemoLedger, type BrowserLedger } from "@nexora/database";
+import { Account } from "@nexora/domain";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -38,8 +39,10 @@ describe("Nexora app", () => {
     );
   });
 
-  it("mostra una dashboard vuota senza inserire dati automaticamente", async () => {
-    render(<App ledgerPromise={Promise.resolve(browserLedger("indexeddb"))} />);
+  it("mostra una dashboard non verificabile senza inserire dati automaticamente", async () => {
+    const ledger = browserLedger("indexeddb");
+    Object.defineProperty(ledger.repository, "hasFinancialEntities", { value: undefined });
+    render(<App ledgerPromise={Promise.resolve(ledger)} />);
 
     expect(
       await screen.findByRole("heading", { level: 1, name: "Panoramica finanziaria" }),
@@ -51,11 +54,12 @@ describe("Nexora app", () => {
     expect(screen.queryByLabelText("Stato archivio")).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: "Il ledger è pronto per i primi dati",
+        name: "Dati finanziari non verificabili",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Carica dati dimostrativi" })).toBeEnabled();
-    expect(screen.queryByLabelText("Riepilogo finanziario")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Carica dati dimostrativi" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Riepilogo finanziario")).toHaveTextContent("Non disponibile");
+    expect(screen.queryByText(/0,00/)).not.toBeInTheDocument();
   });
 
   it("non propone Google Drive all'avvio: il collegamento resta disponibile solo nel backup", async () => {
@@ -77,8 +81,7 @@ describe("Nexora app", () => {
     const user = userEvent.setup();
     render(<App ledgerPromise={Promise.resolve(browserLedger())} />);
 
-    await user.click(await screen.findByRole("button", { name: "Nuova operazione" }));
-    await user.click(screen.getByRole("button", { name: /Aggiungi nuovo movimento/ }));
+    await user.click(await screen.findByRole("button", { name: "Nuovo movimento" }));
 
     expect(
       await screen.findByRole("heading", { level: 1, name: "Nuovo movimento" }),
@@ -94,7 +97,7 @@ describe("Nexora app", () => {
     const user = userEvent.setup();
     render(<App ledgerPromise={Promise.resolve(browserLedger())} />);
 
-    await user.click(await screen.findByRole("button", { name: "Nuova operazione" }));
+    await user.click(await screen.findByRole("link", { name: "Menu" }));
     expect(screen.queryByRole("button", { name: "Nuova ricorrenza" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Nuovo budget/ }));
 
@@ -106,7 +109,7 @@ describe("Nexora app", () => {
     const user = userEvent.setup();
     render(<App ledgerPromise={Promise.resolve(browserLedger())} />);
 
-    await user.click(await screen.findByRole("button", { name: "Nuova operazione" }));
+    await user.click(await screen.findByRole("link", { name: "Menu" }));
     await user.click(screen.getByRole("button", { name: "Nuovo conto" }));
 
     expect(await screen.findByRole("heading", { name: "Crea un conto" })).toBeInTheDocument();
@@ -118,7 +121,7 @@ describe("Nexora app", () => {
     const user = userEvent.setup();
     render(<App ledgerPromise={Promise.resolve(browserLedger())} />);
 
-    await user.click(await screen.findByRole("button", { name: "Nuova operazione" }));
+    await user.click(await screen.findByRole("link", { name: "Menu" }));
     await user.click(screen.getByRole("button", { name: /Diario finanziario/ }));
 
     expect(await screen.findByRole("heading", { level: 1, name: "Diario" })).toBeInTheDocument();
@@ -148,25 +151,55 @@ describe("Nexora app", () => {
       "Dataset dimostrativo salvato nel dispositivo.",
     );
     const metrics = screen.getByLabelText("Riepilogo finanziario");
-    expect(within(metrics).getByText("Disponibilità attuale").closest("article")).toHaveTextContent(
-      "5.133,60 €",
-    );
-    expect(within(metrics).getByText("Entrate del mese").closest("article")).toHaveTextContent(
+    expect(within(metrics).getByText("Entrate del periodo").closest("article")).toHaveTextContent(
       "0,00 €",
     );
-    expect(within(metrics).getByText("Spese del mese").closest("article")).toHaveTextContent(
+    expect(within(metrics).getByText("Uscite del periodo").closest("article")).toHaveTextContent(
       "0,00 €",
     );
-    expect(within(metrics).getByText("Risparmio del mese").closest("article")).toHaveTextContent(
+    expect(within(metrics).getByText("Risparmi del periodo").closest("article")).toHaveTextContent(
       "0,00 €",
     );
 
     expect(screen.getByText("Conto quotidiano demo → Riserva demo")).toBeInTheDocument();
     expect(screen.getByText("Servizio campione")).toBeInTheDocument();
     const accounts = screen.getByRole("complementary", { name: "Conti" });
+    expect(accounts).toHaveTextContent("5.133,60 €");
     expect(within(accounts).getByText("Conto quotidiano demo").closest("li")).toHaveTextContent(
       "3.747,10 €",
     );
+  });
+
+  it("mantiene incerti gli importi finché una scrittura demo non è completata", async () => {
+    const user = userEvent.setup();
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    const seed: typeof seedDemoLedger = async (repository) => {
+      await pending;
+      return seedDemoLedger(repository);
+    };
+    render(<App ledgerPromise={Promise.resolve(browserLedger())} seedLedger={seed} />);
+    await user.click(await screen.findByRole("button", { name: "Carica dati dimostrativi" }));
+    expect(screen.queryByRole("button", { name: "Carica dati dimostrativi" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Riepilogo finanziario")).toHaveTextContent("Non disponibile");
+    release();
+    expect(await screen.findByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
+    expect(screen.getByRole("complementary", { name: "Conti" })).toHaveTextContent("5.133,60");
+  });
+
+  it("non pubblica un risultato di apertura obsoleto dopo un cambio di ledger", async () => {
+    let resolveOld!: (ledger: BrowserLedger) => void;
+    const oldPromise = new Promise<BrowserLedger>((resolve) => { resolveOld = resolve; });
+    const newer = browserLedger();
+    await newer.repository.saveAccount(Account.create({
+      id: "newer", name: "Conto sintetico recente", type: "checking", currency: "EUR",
+    }));
+    const { rerender } = render(<App ledgerPromise={oldPromise} />);
+    rerender(<App ledgerPromise={Promise.resolve(newer)} />);
+    expect(await screen.findByText("Conto sintetico recente")).toBeVisible();
+    await act(async () => { resolveOld(browserLedger()); await oldPromise; });
+    expect(screen.getByText("Conto sintetico recente")).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Dati finanziari non verificabili" })).not.toBeInTheDocument();
   });
 
   it("rende visibile l'errore OPFS senza suggerire un fallback implicito", async () => {
@@ -210,6 +243,22 @@ describe("Nexora app", () => {
     );
   });
 
+  it("rilegge la Home dopo una mutazione fallita senza nascondere l'errore", async () => {
+    const user = userEvent.setup();
+    const ledger = browserLedger("indexeddb");
+    vi.spyOn(ledger.repository, "saveAccount").mockRejectedValueOnce(new Error("synthetic failure"));
+    window.history.replaceState(null, "", "#accounts");
+    render(<App ledgerPromise={Promise.resolve(ledger)} />);
+    await user.click(await screen.findByRole("button", { name: "Nuovo conto" }));
+    await user.type(screen.getByLabelText("Nome conto"), "Conto sintetico");
+    await user.click(screen.getByRole("button", { name: "Crea conto" }));
+    expect(await screen.findByRole("alert")).toBeVisible();
+    await user.click(within(screen.getByRole("navigation", { name: "Navigazione principale" })).getByRole("link", { name: "Home" }));
+    expect(await screen.findByRole("heading", { name: "Il ledger è pronto per i primi dati" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Dati finanziari non verificabili" })).not.toBeInTheDocument();
+    expect(await ledger.repository.listAccounts()).toHaveLength(0);
+  });
+
   it("crea, modifica e archivia un conto mantenendo aggiornata la dashboard", async () => {
     const user = userEvent.setup();
     const ledger = browserLedger("indexeddb");
@@ -248,7 +297,7 @@ describe("Nexora app", () => {
 
     await user.click(
       within(screen.getByRole("navigation", { name: "Navigazione principale" })).getByRole("link", {
-        name: "Panoramica",
+        name: "Home",
       }),
     );
     expect(

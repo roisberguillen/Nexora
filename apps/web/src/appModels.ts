@@ -20,6 +20,7 @@ import { buildAccountsViewModel, type AccountsViewModel } from "./accounts/build
 import {
   buildDashboardViewModel,
   type DashboardViewModel,
+  type DashboardLedgerData,
 } from "./dashboard/buildDashboardViewModel";
 import {
   buildTransactionsViewModel,
@@ -27,6 +28,9 @@ import {
 } from "./transactions/buildTransactionsViewModel";
 
 export interface AppModels {
+  readonly demoSeedAllowed: boolean;
+  readonly dashboardData: DashboardLedgerData;
+  readonly financialLedgerStatus: FinancialLedgerStatus;
   readonly budgets: readonly Budget[];
   readonly loans: readonly Loan[];
   readonly investmentPositions: readonly InvestmentPosition[];
@@ -43,6 +47,20 @@ export interface AppModels {
   readonly trashedTransactions: readonly TrashedTransaction[];
   readonly dashboard: DashboardViewModel;
   readonly transactions: TransactionsViewModel;
+}
+
+export type FinancialLedgerStatus = "empty" | "non-empty" | "unknown";
+
+/** An empty observation is only conclusive when the caller can establish a consistent read. */
+export function classifyFinancialLedger(
+  collections: readonly (readonly unknown[] | undefined)[],
+  consistent: boolean,
+): FinancialLedgerStatus {
+  if (collections.length !== 7 || collections.some((collection) => !Array.isArray(collection))) {
+    return "unknown";
+  }
+  if (collections.some((collection) => collection!.length > 0)) return "non-empty";
+  return consistent ? "empty" : "unknown";
 }
 
 /** Identifies a failed derived UI model without exposing ledger contents. */
@@ -78,6 +96,26 @@ export async function loadAppModels(
     transfers,
     trashedTransactions,
   } = snapshot;
+  const financialCollections = [
+    accounts, transactions, transfers, budgets, recurringRules, loans, investmentPositions,
+  ];
+  const observedStatus = classifyFinancialLedger(financialCollections, false);
+  // The models are read separately. Only an atomic absence proof can upgrade unknown to empty;
+  // retained rows or a write between reads leave the outcome unknown, never a false zero.
+  let financialLedgerStatus = observedStatus;
+  if (
+    observedStatus === "unknown" &&
+    financialCollections.every(Array.isArray) &&
+    ledger.repository.hasFinancialEntities !== undefined &&
+    (await ledger.repository.hasFinancialEntities()) === false
+  ) {
+    financialLedgerStatus = "empty";
+  }
+  let demoSeedAllowed = false;
+  if (financialLedgerStatus === "empty" && ledger.repository.canSeedDemo && ledger.repository.insertDemoIfEmpty) {
+    try { demoSeedAllowed = (await ledger.repository.canSeedDemo()) === true; } catch { demoSeedAllowed = false; }
+  }
+  const dashboardData: DashboardLedgerData = { accounts, categories, budgets, loans, investmentPositions, recurringRules, transactions, transactionSplits, transfers, financialMonthStartDay };
   let accountsModel: AccountsViewModel;
   let dashboardModel: DashboardViewModel;
   let transactionsModel: TransactionsViewModel;
@@ -87,18 +125,7 @@ export async function loadAppModels(
     throw new AppModelBuildError("accounts", cause);
   }
   try {
-    dashboardModel = buildDashboardViewModel({
-      accounts,
-      categories,
-      budgets,
-      loans,
-      investmentPositions,
-      recurringRules,
-      transactions,
-      transactionSplits,
-      transfers,
-      financialMonthStartDay,
-    });
+    dashboardModel = buildDashboardViewModel(dashboardData);
   } catch (cause) {
     throw new AppModelBuildError("dashboard", cause);
   }
@@ -114,6 +141,9 @@ export async function loadAppModels(
     throw new AppModelBuildError("transactions", cause);
   }
   return {
+    demoSeedAllowed,
+    dashboardData,
+    financialLedgerStatus,
     allocationPlans,
     budgets,
     loans,

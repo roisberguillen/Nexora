@@ -28,6 +28,22 @@ export interface TrashedTransaction {
 }
 
 export interface LedgerRepository {
+  /** Read-only eligibility hint; insertion must still recheck inside its write transaction. */
+  canSeedDemo?(): Promise<boolean>;
+  /** Insert the supplied synthetic data only if the relevant ledger stores are empty,
+   * with the check and all writes in one isolated transaction. False means occupied. */
+  insertDemoIfEmpty?(seed: {
+    readonly accounts: readonly Account[];
+    readonly categories: readonly Category[];
+    readonly transactions: readonly Transaction[];
+    readonly transfers: readonly TransferBundle[];
+  }): Promise<boolean>;
+  /**
+   * Atomically observes whether any financial entity exists in the seven D302 collections.
+   * A true result may include retained, trashed rows; false proves absence at the read point.
+   * Implementations without a coherent cross-collection read omit this capability.
+   */
+  hasFinancialEntities?(): Promise<boolean>;
   /** Atomically removes all ledger data while application preferences remain outside this boundary. */
   resetFinancialData(): Promise<void>;
   saveAccount(account: Account): Promise<void>;

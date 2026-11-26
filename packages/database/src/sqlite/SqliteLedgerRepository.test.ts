@@ -35,9 +35,9 @@ import { InMemoryLedgerRepository } from "../in-memory/InMemoryLedgerRepository"
 import { databaseMigrations } from "../migrations/0001-initial-ledger-schema";
 import { MigrationRunner } from "../migrations/MigrationRunner";
 import type { SqliteDatabase, SqliteValue } from "./SqliteDatabase";
-import { seedDemoLedger } from "../seed/demoLedgerSeed";
+import { createDemoLedgerSeed, seedDemoLedger } from "../seed/demoLedgerSeed";
 import { initializeSqliteLedger } from "./initializeSqliteLedger";
-import type { SqliteLedgerRepository } from "./SqliteLedgerRepository";
+import { SqliteLedgerRepository } from "./SqliteLedgerRepository";
 
 const bookedDate = LocalDate.parse("2026-07-27");
 
@@ -114,6 +114,101 @@ describe("SqliteLedgerRepository", () => {
 
   afterEach(() => {
     sqlite.close();
+  });
+
+  it("rolls back all demo records when a later SQLite insertion fails", async () => {
+    const seed = createDemoLedgerSeed();
+    await expect(repository.insertDemoIfEmpty({ ...seed, accounts: [seed.accounts[0]!, seed.accounts[0]!] })).rejects.toThrow();
+    expect(await repository.canSeedDemo()).toBe(true);
+    expect(await repository.listAccounts()).toHaveLength(0);
+    expect(await repository.listCategories()).toHaveLength(0);
+  });
+
+  it("rejects demo insertion when the SQLite adapter cannot guarantee an atomic transaction", async () => {
+    const unsupported = new SqliteLedgerRepository(nodeSqliteDatabase(sqlite, false));
+    await expect(unsupported.insertDemoIfEmpty(createDemoLedgerSeed())).rejects.toThrow("requires an atomic SQLite transaction");
+    expect(await repository.listAccounts()).toHaveLength(0);
+    expect(await repository.listCategories()).toHaveLength(0);
+  });
+
+  it.each(["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions", "categories"])("refuses demo when SQLite table %s is occupied", async (occupied) => {
+    const db = new DatabaseSync(":memory:");
+    try {
+      for (const table of ["accounts", "categories", "transactions", "transaction_trash", "transfers", "transaction_splits", "tags", "transaction_tags", "import_batches", "import_rows", "recurring_rules", "allocation_plans", "budgets", "loans", "investment_positions", "monthly_journals"]) db.exec(`CREATE TABLE ${table} (id TEXT)`);
+      db.exec(`INSERT INTO ${occupied} (id) VALUES ('synthetic')`);
+      const guarded = new SqliteLedgerRepository(nodeSqliteDatabase(db));
+      await expect(seedDemoLedger(guarded)).rejects.toMatchObject({ code: "non_empty_ledger" });
+      expect((db.prepare("SELECT count(*) AS n FROM accounts").get() as { n: number }).n).toBe(occupied === "accounts" ? 1 : 0);
+    } finally { db.close(); }
+  });
+
+  it("allows at most one concurrent demo seed across SQLite connections", async () => {
+    const path = join(tmpdir(), `nexora-seed-review-${randomUUID()}.sqlite`);
+    const firstDb = new DatabaseSync(path);
+    const secondDb = new DatabaseSync(path);
+    try {
+      const first = await initializeSqliteLedger({ database: nodeSqliteDatabase(firstDb) });
+      const second = await initializeSqliteLedger({ database: nodeSqliteDatabase(secondDb) });
+      const results = await Promise.allSettled([seedDemoLedger(first.repository), seedDemoLedger(second.repository)]);
+      expect(results.filter((item) => item.status === "fulfilled")).toHaveLength(1);
+      expect(results.filter((item) => item.status === "rejected")).toHaveLength(1);
+      expect(await first.repository.listAccounts()).toHaveLength(4);
+      expect(await first.repository.listTransactions()).toHaveLength(8);
+    } finally { firstDb.close(); secondDb.close(); rmSync(path, { force: true }); }
+  }, 15000);
+
+  it.each(["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions"])(
+    "checks %s in one SQLite presence statement", async (presentTable) => {
+      const fixture = new DatabaseSync(":memory:");
+      try {
+        const tables = ["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions"];
+        for (const table of tables) fixture.exec(`CREATE TABLE ${table} (id TEXT);`);
+        const read = new SqliteLedgerRepository(nodeSqliteDatabase(fixture));
+        expect(await read.hasFinancialEntities()).toBe(false);
+        fixture.prepare(`INSERT INTO ${presentTable} (id) VALUES (?)`).run("synthetic");
+        expect(await read.hasFinancialEntities()).toBe(true);
+      } finally {
+        fixture.close();
+      }
+    },
+  );
+
+  it("fails closed when the presence query cannot read all tables", async () => {
+    const fixture = new DatabaseSync(":memory:");
+    try {
+      const read = new SqliteLedgerRepository(nodeSqliteDatabase(fixture));
+      await expect(read.hasFinancialEntities()).rejects.toMatchObject({ code: "database_operation_failed" });
+    } finally {
+      fixture.close();
+    }
+  });
+
+  it("refuses demo if a financial write follows an earlier eligibility read", async () => {
+    expect(await repository.canSeedDemo()).toBe(true);
+    await repository.saveAccount(account("concurrent-account"));
+    await expect(seedDemoLedger(repository)).rejects.toMatchObject({ code: "non_empty_ledger" });
+    expect((await repository.listAccounts()).map((item) => item.id)).toEqual(["concurrent-account"]);
+    expect(await repository.listCategories()).toHaveLength(0);
+  });
+
+  it("uses committed SQLite state across separate connections", async () => {
+    const path = join(tmpdir(), `nexora-presence-${randomUUID()}.sqlite`);
+    const reader = new DatabaseSync(path);
+    const writer = new DatabaseSync(path);
+    try {
+      for (const table of ["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions"]) {
+        reader.exec(`CREATE TABLE ${table} (id TEXT);`);
+      }
+      const read = new SqliteLedgerRepository(nodeSqliteDatabase(reader));
+      writer.exec("BEGIN IMMEDIATE; INSERT INTO accounts (id) VALUES ('synthetic');");
+      expect(await read.hasFinancialEntities()).toBe(false);
+      writer.exec("COMMIT;");
+      expect(await read.hasFinancialEntities()).toBe(true);
+    } finally {
+      writer.close();
+      reader.close();
+      rmSync(path, { force: true });
+    }
   });
 
   it("updates a transaction with split and tags atomically", async () => {
@@ -739,8 +834,8 @@ describe("SqliteLedgerRepository", () => {
       status: "created",
       inserted: { transactions: 8, transfers: 1 },
     });
-    await expect(seedDemoLedger(repository)).resolves.toMatchObject({
-      status: "already_present",
+    await expect(seedDemoLedger(repository)).rejects.toMatchObject({
+      code: "non_empty_ledger",
     });
     await expect(repository.listTransactions()).resolves.toHaveLength(8);
   });

@@ -86,6 +86,7 @@ test("svuota un conto con frase esplicita e conserva un percorso di ripristino",
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#accounts");
   const emptyButton = page.locator('button[aria-label^="Svuota Conto quotidiano demo"]');
   await expect(emptyButton).toHaveCount(1);

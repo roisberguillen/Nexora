@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("la ricerca globale trova e apre dati locali su ogni superficie", async ({ page }) => {
   await page.goto("/#overview");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
 
   const isMobile = (page.viewportSize()?.width ?? 0) <= 768;
   if (isMobile) {
@@ -25,6 +26,7 @@ test("la ricerca globale trova e apre dati locali su ogni superficie", async ({ 
 test("la ricerca globale gestisce no-results, clear ed Escape", async ({ page }) => {
   await page.goto("/#overview");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
 
   const isMobile = (page.viewportSize()?.width ?? 0) <= 768;
   if (isMobile) {
@@ -59,6 +61,7 @@ test("la ricerca globale supporta keyboard, touch target e resize live", async (
   test.skip((page.viewportSize()?.width ?? 0) !== 768, "Eseguito sul breakpoint tablet.");
   await page.goto("/#overview");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
 
   const trigger = page.getByRole("searchbox", { name: "Ricerca globale" }).first();
   const triggerBox = await trigger.boundingBox();
@@ -104,6 +107,7 @@ test("la ricerca globale resta utilizzabile al 200%", async ({ page, browserName
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.getByRole("searchbox", { name: "Ricerca globale" }).first().click();
   const search = page.getByRole("dialog", { name: "Ricerca globale" }).getByRole("searchbox", {
     name: "Ricerca globale",

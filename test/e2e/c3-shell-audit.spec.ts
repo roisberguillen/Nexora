@@ -12,7 +12,7 @@ test("C3.1 shell: drawer, focus, route e resize live", async ({ page }, testInfo
   await expect(drawer).toHaveClass(/is-open/);
   await expect(drawer.getByRole("button", { name: "Chiudi navigazione" })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(drawer).toContainText("Panoramica");
+  await expect(drawer).toContainText("Home");
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
 
@@ -43,7 +43,7 @@ test("C3.1 shell: drawer, focus, route e resize live", async ({ page }, testInfo
   }
   await expect(
     page.getByRole("navigation", { name: "Navigazione mobile" }).getByRole("link"),
-  ).toHaveCount(5);
+  ).toHaveCount(4);
   await mobileDrawer.getByRole("button", { name: "Chiudi menu" }).click();
   await page
     .getByRole("navigation", { name: "Navigazione mobile" })
@@ -92,6 +92,6 @@ test("C3.1 shell: zoom browser 200% resta utilizzabile", async ({ context, page 
   }));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
   await expect(page.getByRole("navigation", { name: "Navigazione mobile" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Nuova operazione" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Nuovo movimento" })).toBeVisible();
   expect(await new AxeBuilder({ page }).analyze()).toMatchObject({ violations: [] });
 });

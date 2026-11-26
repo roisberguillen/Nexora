@@ -5,6 +5,7 @@ test("la pagina Budget crea, modifica ed elimina un limite mensile senza overflo
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await page.goto("/#budgets");
   await expect(page.getByRole("heading", { name: "Budget", exact: true })).toBeVisible();
   await page

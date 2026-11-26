@@ -78,6 +78,8 @@ type EntityStore =
   | "investment_positions"
   | "monthly_journals";
 
+const demoGuardStores: readonly EntityStore[] = ["accounts", "categories", "transactions", "transaction_trash", "transfers", "transaction_splits", "tags", "transaction_tags", "import_batches", "import_rows", "recurring_rules", "allocation_plans", "budgets", "loans", "investment_positions", "monthly_journals"];
+
 interface TransactionTrashRecord {
   readonly transaction_id: string;
   readonly deleted_at: string;
@@ -89,6 +91,45 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
   private isClosed = false;
 
   public constructor(private readonly database: IDBDatabase) {}
+
+  public canSeedDemo(): Promise<boolean> {
+    return this.enqueue(() => this.performDatabaseOperation(() => this.withTransaction(demoGuardStores, "readonly", async (transaction) => {
+      const counts = await Promise.all(demoGuardStores.map((name) => requestResult<number>(transaction.objectStore(name).count())));
+      return counts.every((count) => count === 0);
+    })));
+  }
+
+  public insertDemoIfEmpty(seed: { readonly accounts: readonly Account[]; readonly categories: readonly Category[]; readonly transactions: readonly Transaction[]; readonly transfers: readonly TransferBundle[] }): Promise<boolean> {
+    return this.runAtomically(async (transaction) => {
+      const counts = await Promise.all(demoGuardStores.map((name) => requestResult<number>(transaction.objectStore(name).count())));
+      if (counts.some((count) => count !== 0)) return false;
+      for (const category of seed.categories) await requestResult(transaction.objectStore("categories").add(categoryToRecord(category)));
+      for (const account of seed.accounts) await requestResult(transaction.objectStore("accounts").add(accountToRecord(account)));
+      for (const item of seed.transactions) await requestResult(transaction.objectStore("transactions").add(transactionToRecord(item)));
+      for (const bundle of seed.transfers) {
+        for (const item of [bundle.debitTransaction, bundle.creditTransaction, ...(bundle.feeTransaction ? [bundle.feeTransaction] : [])]) await requestResult(transaction.objectStore("transactions").add(transactionToRecord(item)));
+        await requestResult(transaction.objectStore("transfers").add(transferToRecord(bundle.transfer)));
+      }
+      return true;
+    });
+  }
+
+  public hasFinancialEntities(): Promise<boolean> {
+    const stores: readonly EntityStore[] = [
+      "accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans",
+      "investment_positions",
+    ];
+    return this.enqueue(() =>
+      this.performDatabaseOperation(() =>
+        this.withTransaction(stores, "readonly", async (transaction) => {
+          const counts = await Promise.all(
+            stores.map((store) => requestResult<number>(transaction.objectStore(store).count())),
+          );
+          return counts.some((count) => count > 0);
+        }),
+      ),
+    );
+  }
 
   public runAtomically<Result>(
     operation: (transaction: IDBTransaction) => Promise<Result>,

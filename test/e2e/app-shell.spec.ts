@@ -12,21 +12,20 @@ test("la shell è accessibile e non produce overflow", async ({ page }) => {
   if (viewport && viewport.width < 900) {
     const mobileNavigation = page.getByRole("navigation", { name: "Navigazione mobile" });
     await expect(mobileNavigation).toBeVisible();
-    await expect(mobileNavigation.getByRole("link", { name: "Panoramica" })).toHaveAttribute(
+    await expect(mobileNavigation.getByRole("link", { name: "Home" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    const quickAction = page.getByRole("button", { name: "Nuova operazione" });
+    const quickAction = page.getByRole("button", { name: "Nuovo movimento" });
     const navigationBox = await mobileNavigation.boundingBox();
     const quickActionBox = await quickAction.boundingBox();
     expect(navigationBox).not.toBeNull();
     expect(quickActionBox).not.toBeNull();
     expect(quickActionBox!.x + quickActionBox!.width).toBeLessThanOrEqual(viewport.width - 15);
-    expect(quickActionBox!.y + quickActionBox!.height).toBeLessThan(navigationBox!.y);
+    expect(quickActionBox!.y).toBeGreaterThanOrEqual(navigationBox!.y);
     await quickAction.click();
-    await expect(page.getByRole("dialog", { name: "Nuova operazione" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(quickAction).toBeFocused();
+    await expect(page).toHaveURL(/#new-transaction/);
+    await expect(page.getByRole("heading", { name: "Nuovo movimento", level: 1 })).toBeVisible();
   }
 
   if (viewport && viewport.width >= 900) {

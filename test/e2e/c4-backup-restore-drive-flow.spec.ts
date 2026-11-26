@@ -34,7 +34,7 @@ test.describe("C4.9 backup, restore, rollback e Drive opzionale", () => {
       "Trasferimento C4.9",
     );
     await page.goto("/#overview");
-    await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.480,00");
+    await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("1.480,00");
 
     await page.goto("/#backup");
     const phrase = page.getByLabel("Passphrase (minimo 12 caratteri)");
@@ -118,9 +118,9 @@ test.describe("C4.9 backup, restore, rollback e Drive opzionale", () => {
     await expectAccount(page, "Riserva C4.9", "300,00");
     await expect(page.getByRole("row", { name: /Temporaneo C4\.9/ })).toHaveCount(0);
     await page.goto("/#overview");
-    await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.480,00");
+    await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("1.480,00");
     await page.reload();
-    await expect(page.getByLabel("Riepilogo finanziario")).toContainText("1.480,00");
+    await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("1.480,00");
     await page.close();
     const reopened = await context.newPage();
     observeRuntimeErrors(reopened, errors);
@@ -214,7 +214,7 @@ async function createTransaction(
   category = false,
   accountName = "Operativo C4.9",
 ) {
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   const kindSelect = page.locator('select[name="kind"]');
   if ((await kindSelect.count()) > 0) await kindSelect.selectOption(kind);
   else
@@ -231,7 +231,7 @@ async function createTransaction(
 }
 
 async function createTransfer(page: Page, description: string, amount: string) {
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   const kindSelect = page.locator('select[name="kind"]');
   if ((await kindSelect.count()) > 0) await kindSelect.selectOption("transfer");
   else await page.getByRole("radio", { name: "Trasferimento", exact: true }).check();

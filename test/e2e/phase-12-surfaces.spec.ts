@@ -5,6 +5,7 @@ test("analytics, journal and notifications use the persisted ledger without resp
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
 
   await page.goto("/#analytics");

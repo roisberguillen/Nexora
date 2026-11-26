@@ -32,13 +32,14 @@ export type NavigationRoute =
   | "settings"
   | "notifications"
   | "privacy-security"
+  | "menu"
   | "new-transaction";
 
 export const navigationGroups: readonly NavigationGroup[] = [
   {
     label: "Principale",
     items: [
-      { label: "Panoramica", icon: "overview", route: "overview" },
+      { label: "Home", icon: "overview", route: "overview" },
       { label: "Movimenti", icon: "transactions", route: "transactions" },
       { label: "Conti", icon: "accounts", route: "accounts" },
     ],

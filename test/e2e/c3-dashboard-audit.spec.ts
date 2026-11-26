@@ -10,7 +10,7 @@ test("C3.3 Dashboard: stato vuoto, dati reali e responsive senza overflow", asyn
   await expect(
     page.getByRole("heading", { name: "Il ledger è pronto per i primi dati" }),
   ).toBeVisible();
-  await expect(page.getByText("NESSUN BUDGET", { exact: true })).toHaveCount(1);
+  await expect(page.getByLabel("Riepilogo finanziario")).toContainText("0,00");
 
   const demoButton = page.getByRole("button", { name: "Carica dati dimostrativi" });
   const demoBox = await demoButton.boundingBox();
@@ -20,10 +20,10 @@ test("C3.3 Dashboard: stato vuoto, dati reali e responsive senza overflow", asyn
   await page.keyboard.press("Enter");
 
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
-  await expect(page.getByLabel("Riepilogo finanziario")).toContainText("Disponibilità attuale");
-  await expect(page.getByText("Entrate del mese")).toBeVisible();
-  await expect(page.getByText("Spese del mese")).toBeVisible();
-  await expect(page.getByText("Risparmio del mese")).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("Disponibilità attuale");
+  await expect(page.getByText("Entrate del periodo")).toBeVisible();
+  await expect(page.getByText("Uscite del periodo", { exact: true })).toBeVisible();
+  await expect(page.getByText("Risparmi del periodo")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Budget" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Prossime uscite" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Andamento spese" })).toBeVisible();
@@ -58,6 +58,7 @@ test("C3.3 Dashboard: zoom 200% mantiene contenuto prioritario e azioni", async 
     page.getByRole("heading", { level: 1, name: "Panoramica finanziaria" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
 
   const dimensions = await page.evaluate(() => ({

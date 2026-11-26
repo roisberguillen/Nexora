@@ -156,7 +156,7 @@ async function createTransaction(
   classify = false,
 ) {
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   const kindSelect = page.locator('select[name="kind"]');
   if ((await kindSelect.count()) > 0) {
     await kindSelect.selectOption(kind);
@@ -232,7 +232,7 @@ async function updateLoanOffline(page: Page) {
 
 async function createTransfer(page: Page) {
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   const kindSelect = page.locator('select[name="kind"]');
   if ((await kindSelect.count()) > 0) {
     await kindSelect.selectOption("transfer");
@@ -258,11 +258,11 @@ async function updateInvestment(page: Page) {
 
 async function expectSummary(page: Page, available: string, value: string, gain: string) {
   await page.goto("/");
-  await expect(page.getByRole("region", { name: "Riepilogo finanziario" })).toContainText(
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(
     available,
   );
-  await expect(page.getByRole("region", { name: "Debiti e investimenti" })).toContainText(value);
-  await expect(page.getByRole("region", { name: "Debiti e investimenti" })).toContainText(gain);
+  await expect(page.getByRole("region", { name: "Investimenti" })).toContainText(value);
+  await expect(page.getByRole("region", { name: "Investimenti" })).toContainText(gain);
 }
 
 async function expectNoOverflowAndA11y(page: Page) {

@@ -18,6 +18,88 @@ describe("Dashboard trend bars", () => {
 });
 
 describe("Dashboard separate debt and investment summary", () => {
+  it("shows unavailable values and all six modules for an unverified ledger", () => {
+    const model = buildDashboardViewModel({ accounts: [], categories: [], transactions: [], transfers: [] });
+    render(<Dashboard hasSeedFeedback={false} isSeeding={false} model={model} financialLedgerStatus="unknown" onAddDemoData={() => undefined} />);
+    expect(screen.getByRole("heading", { name: "Dati finanziari non verificabili" })).toBeVisible();
+    expect(screen.queryByText(/0,00/)).not.toBeInTheDocument();
+    for (const name of ["Budget", "Prossime uscite", "Debiti", "Investimenti", "Movimenti recenti", "Conti"]) {
+      expect(screen.getByRole("heading", { name })).toBeVisible();
+    }
+    expect(screen.queryByRole("button", { name: "Carica dati dimostrativi" })).not.toBeInTheDocument();
+  });
+  it("shows the ordinary modules and verified zeros for a confirmed empty ledger", () => {
+    const model = buildDashboardViewModel({ accounts: [], categories: [], transactions: [], transfers: [] });
+    render(<Dashboard hasSeedFeedback={false} isSeeding={false} model={model} financialLedgerStatus="empty" onAddDemoData={() => undefined} />);
+    expect(screen.getByRole("heading", { name: "Il ledger è pronto per i primi dati" })).toBeVisible();
+    expect(screen.getByText("Dati finanziari verificati")).toBeVisible();
+    expect(screen.getByRole("region", { name: "Riepilogo finanziario" })).toHaveTextContent("0,00");
+    expect(screen.getByRole("region", { name: "Budget" })).toBeVisible();
+    expect(screen.getByRole("complementary", { name: "Conti" })).toBeVisible();
+  });
+  it("mantiene ordine, moduli e nomi accessibili nella Home ordinaria", () => {
+    const account = Account.create({
+      id: "cash",
+      name: "Conto",
+      type: "checking",
+      currency: "EUR",
+    });
+    const model = buildDashboardViewModel(
+      { accounts: [account], categories: [], transactions: [], transfers: [] },
+      "EUR",
+      new Date("2026-09-05T10:00:00+02:00"),
+    );
+    render(
+      <Dashboard
+        hasSeedFeedback={false}
+        financialLedgerStatus="non-empty"
+        isSeeding={false}
+        model={model}
+        onAddDemoData={() => undefined}
+      />,
+    );
+    const kpis = screen.getByRole("region", { name: "Riepilogo finanziario" });
+    expect(kpis).toHaveTextContent(/Entrate del periodo.*Uscite del periodo.*Risparmi del periodo/);
+    expect(screen.getByRole("region", { name: "Andamento spese" })).toBeVisible();
+    for (const name of [
+      "Budget",
+      "Prossime uscite",
+      "Debiti",
+      "Investimenti",
+      "Movimenti recenti",
+    ]) {
+      expect(screen.getByRole("region", { name })).toBeVisible();
+    }
+    expect(screen.getByRole("region", { name: "Debiti" })).toHaveTextContent("0,00");
+    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("0,00");
+    expect(screen.getByRole("complementary", { name: "Conti" })).toHaveTextContent(
+      "Disponibilità attuale",
+    );
+    expect(screen.getByText("Nessun movimento recente.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Vedi tutti i movimenti" })).toHaveAttribute(
+      "href",
+      "#transactions",
+    );
+  });
+
+  it("mostra lo stato conti vuoto nella Home ordinaria", () => {
+    const model = buildDashboardViewModel(
+      { accounts: [], categories: [], transactions: [], transfers: [] },
+      "EUR",
+      new Date("2026-09-05T10:00:00+02:00"),
+    );
+    const ordinaryModel = { ...model, counts: { ...model.counts, transactions: 1 } };
+    render(
+      <Dashboard
+        hasSeedFeedback={false}
+        financialLedgerStatus="non-empty"
+        isSeeding={false}
+        model={ordinaryModel}
+        onAddDemoData={() => undefined}
+      />,
+    );
+    expect(screen.getByText("Nessun conto da mostrare.")).toBeVisible();
+  });
   it("renders compatible loan and investment values outside primary KPIs", () => {
     const account = Account.create({
       id: "cash",
@@ -63,19 +145,19 @@ describe("Dashboard separate debt and investment summary", () => {
     render(
       <Dashboard
         hasSeedFeedback={false}
+        financialLedgerStatus="non-empty"
         isSeeding={false}
         model={model}
         onAddDemoData={() => undefined}
       />,
     );
-    expect(screen.getByRole("region", { name: "Debiti e investimenti" })).toHaveTextContent(
-      "Debiti e investimenti",
-    );
+    expect(screen.getByRole("region", { name: "Debiti" })).toHaveTextContent("Debiti");
     expect(screen.getByText("Capitale residuo prestiti")).toBeVisible();
     expect(screen.getByText("4.828,00 €")).toBeVisible();
-    const separateSummary = screen.getByRole("region", { name: "Debiti e investimenti" });
-    expect(separateSummary).toHaveTextContent("+140,00");
-    expect(separateSummary).toHaveTextContent("13,20%");
+    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("1.200,00");
+    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("Rendimento investimenti");
+    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("+140,00");
+    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("13,20%");
     expect(screen.getByRole("link", { name: "Vedi prestiti" })).toHaveAttribute("href", "#loans");
     expect(screen.getByRole("link", { name: "Vedi investimenti" })).toHaveAttribute(
       "href",

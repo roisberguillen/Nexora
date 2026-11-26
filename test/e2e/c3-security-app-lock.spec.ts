@@ -29,7 +29,7 @@ test.describe("C3.19 Privacy/Security + App Lock", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Sblocca l’app" })).toBeVisible();
     await expect(page.getByRole("complementary")).toHaveCount(0);
     await expect(page.getByRole("combobox", { name: "Ricerca globale" })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Nuova operazione" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Nuovo movimento" })).toHaveCount(0);
 
     await page.goto("/#transactions");
     await expect(page.getByRole("heading", { level: 1, name: "Sblocca l’app" })).toBeVisible();

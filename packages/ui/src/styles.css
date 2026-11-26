@@ -401,6 +401,28 @@ a {
   background: rgb(255 255 255 / 8%);
 }
 
+@media (min-width: 56.25rem) {
+  :root[data-theme="light"] .app-sidebar .navigation-item:focus-visible {
+    outline-color: var(--color-on-sidebar);
+  }
+
+  :root[data-theme="dark"] .app-sidebar .navigation-item:focus-visible {
+    outline-color: var(--color-on-surface);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .app-sidebar .navigation-item:focus-visible {
+      outline-color: var(--color-on-sidebar);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .app-sidebar .navigation-item:focus-visible {
+      outline-color: var(--color-on-surface);
+    }
+  }
+}
+
 .nav-icon {
   width: 1.375rem;
   height: 1.375rem;
@@ -852,6 +874,24 @@ a {
   color: var(--color-danger);
 }
 
+:root[data-theme="dark"] .financial-amount.is-positive {
+  color: #75d9b4;
+}
+
+:root[data-theme="dark"] .financial-amount.is-negative {
+  color: #ffb4ab;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .financial-amount.is-positive {
+    color: #75d9b4;
+  }
+
+  :root[data-theme="system"] .financial-amount.is-negative {
+    color: #ffb4ab;
+  }
+}
+
 .metric-card {
   display: grid;
   min-height: 10rem;
@@ -1016,6 +1056,10 @@ a {
 }
 
 @media (max-width: 48rem) {
+  html {
+    scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
   .app-sidebar,
   .sidebar-backdrop,
   .top-header {
@@ -1175,8 +1219,43 @@ a {
     height: 1.25rem;
   }
 
+  .mobile-nav-create {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+  }
+
   .mobile-nav-item.is-active {
     color: var(--color-primary);
+  }
+
+  :root[data-theme="dark"] .mobile-bottom-navigation {
+    background: var(--color-card);
+  }
+
+  :root[data-theme="dark"] .mobile-nav-item.is-active {
+    background: var(--color-primary);
+    color: var(--color-on-surface);
+  }
+
+  :root[data-theme="dark"] .mobile-nav-item:focus-visible {
+    outline-color: var(--color-on-surface);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .mobile-bottom-navigation {
+      background: var(--color-card);
+    }
+
+    :root[data-theme="system"] .mobile-nav-item.is-active {
+      background: var(--color-primary);
+      color: var(--color-on-surface);
+    }
+
+    :root[data-theme="system"] .mobile-nav-item:focus-visible {
+      outline-color: var(--color-on-surface);
+    }
   }
 
   .mobile-quick-action {

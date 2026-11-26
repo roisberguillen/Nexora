@@ -6,10 +6,9 @@ import { TopHeader } from "./TopHeader";
 import { MobileBottomNavigation } from "./MobileBottomNavigation";
 import { MobileHeader } from "./MobileHeader";
 import { MobileNavigationSheet } from "./MobileNavigationSheet";
-import { QuickActionSheet, type QuickAction } from "./QuickActionSheet";
+import type { QuickAction } from "./QuickActionSheet";
 import { OfflineBanner } from "./OfflineBanner";
 import { GlobalSearchDialog } from "./GlobalSearchDialog";
-import { NavIcon } from "./NavIcon";
 
 interface AppShellProps extends PropsWithChildren {
   readonly activeRoute?: NavigationRoute;
@@ -26,9 +25,7 @@ export function AppShell({
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
   const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
   const [isNavigationCollapsed, setIsNavigationCollapsed] = useState(false);
-  const [isQuickActionsOpen, setIsQuickActionsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const quickActionTriggerRef = useRef<HTMLButtonElement>(null);
   const searchTriggerRef = useRef<HTMLInputElement>(null);
   const navigationRef = useRef<HTMLElement>(null);
   const navigationTriggerRef = useRef<HTMLButtonElement>(null);
@@ -84,10 +81,6 @@ export function AppShell({
     setIsNavigationOpen(false);
     navigationTriggerRef.current?.focus();
   };
-  const closeQuickActions = () => {
-    setIsQuickActionsOpen(false);
-    requestAnimationFrame(() => quickActionTriggerRef.current?.focus());
-  };
   const closeMobileNavigation = useCallback(() => {
     setIsMobileNavigationOpen(false);
     requestAnimationFrame(() => mobileNavigationTriggerRef.current?.focus());
@@ -139,20 +132,8 @@ export function AppShell({
         <main className="main-content" id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <MobileBottomNavigation activeRoute={activeRoute} />
-        <button
-          aria-label="Nuova operazione"
-          className="mobile-quick-action"
-          onClick={() => setIsQuickActionsOpen(true)}
-          ref={quickActionTriggerRef}
-          type="button"
-        >
-          <NavIcon name="plus" />
-        </button>
+        <MobileBottomNavigation activeRoute={activeRoute} onCreate={() => quickActions[0]?.onSelect()} />
       </div>
-      {isQuickActionsOpen ? (
-        <QuickActionSheet actions={quickActions} onClose={closeQuickActions} />
-      ) : null}
       {isMobileNavigationOpen ? (
         <MobileNavigationSheet activeRoute={activeRoute} onClose={closeMobileNavigation} />
       ) : null}

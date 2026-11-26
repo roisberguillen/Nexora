@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { Account, calculateTotalBalance, summarizeCashFlow } from "@nexora/domain";
+import { Account, Budget, Money, calculateTotalBalance, summarizeCashFlow } from "@nexora/domain";
 import { describe, expect, it } from "vitest";
 
 import { InMemoryLedgerRepository } from "../in-memory/InMemoryLedgerRepository";
@@ -43,26 +43,17 @@ describe("demoLedgerSeed", () => {
   it("è idempotente anche per invocazioni concorrenti", async () => {
     const repository = new InMemoryLedgerRepository();
 
-    const [first, second] = await Promise.all([
+    const [first, second] = await Promise.allSettled([
       seedDemoLedger(repository),
       seedDemoLedger(repository),
     ]);
 
-    expect(first.status).toBe("created");
-    expect(second).toEqual({
-      version: 1,
-      status: "already_present",
-      inserted: {
-        accounts: 0,
-        categories: 0,
-        transactions: 0,
-        transfers: 0,
-      },
-    });
+    expect(first.status).toBe("fulfilled");
+    expect(second.status).toBe("rejected");
     await expect(repository.listTransactions()).resolves.toHaveLength(8);
   });
 
-  it("riprende un seed parziale compatibile rispettando le dipendenze", async () => {
+  it("rifiuta un seed parziale preesistente senza aggiungere dati", async () => {
     const repository = new InMemoryLedgerRepository();
     const seed = createDemoLedgerSeed();
     const firstAccount = seed.accounts[0];
@@ -73,18 +64,10 @@ describe("demoLedgerSeed", () => {
     await repository.saveAccount(firstAccount);
     await repository.saveCategory(firstCategory);
 
-    await expect(seedDemoLedger(repository)).resolves.toEqual({
-      version: 1,
-      status: "repaired",
-      inserted: {
-        accounts: 3,
-        categories: 4,
-        transactions: 8,
-        transfers: 1,
-      },
-    });
-    await expect(repository.listAccounts()).resolves.toHaveLength(4);
-    await expect(repository.listCategories()).resolves.toHaveLength(5);
+    await expect(seedDemoLedger(repository)).rejects.toMatchObject({ code: "non_empty_ledger" });
+    await expect(repository.listAccounts()).resolves.toHaveLength(1);
+    await expect(repository.listCategories()).resolves.toHaveLength(1);
+    await expect(repository.listTransactions()).resolves.toHaveLength(0);
   });
 
   it("rifiuta un ledger non vuoto prima di aggiungere dati demo", async () => {
@@ -118,7 +101,7 @@ describe("demoLedgerSeed", () => {
     );
 
     await expect(seedDemoLedger(repository)).rejects.toMatchObject({
-      code: "seed_conflict",
+      code: "non_empty_ledger",
     });
     await expect(repository.listAccounts()).resolves.toHaveLength(1);
     await expect(repository.listTransactions()).resolves.toHaveLength(0);
@@ -136,10 +119,26 @@ describe("demoLedgerSeed", () => {
       }),
     );
 
-    await expect(seedDemoLedger(repository)).resolves.toMatchObject({
-      status: "already_present",
+    await expect(seedDemoLedger(repository)).rejects.toMatchObject({
+      code: "non_empty_ledger",
     });
     await expect(repository.listAccounts()).resolves.toHaveLength(5);
+  });
+
+  it("rifiuta il seed se esiste soltanto un budget globale", async () => {
+    const repository = new InMemoryLedgerRepository();
+    await repository.saveBudget(Budget.create({ id: "synthetic-budget", period: "2026-11", amount: Money.fromMinor(10000n, "EUR"), firstAlertPercentage: 80, secondAlertPercentage: 100 }));
+    expect(await repository.canSeedDemo()).toBe(false);
+    await expect(seedDemoLedger(repository)).rejects.toMatchObject({ code: "non_empty_ledger" });
+    expect(await repository.listBudgets()).toHaveLength(1);
+    expect(await repository.listAccounts()).toHaveLength(0);
+  });
+
+  it("rifiuta adapter senza inserimento atomico", async () => {
+    const repository = new InMemoryLedgerRepository();
+    Object.defineProperty(repository, "insertDemoIfEmpty", { value: undefined });
+    await expect(seedDemoLedger(repository)).rejects.toMatchObject({ code: "seed_conflict" });
+    expect(await repository.listAccounts()).toHaveLength(0);
   });
 
   it("espone un piano immutabile con soli riferimenti sintetici", () => {

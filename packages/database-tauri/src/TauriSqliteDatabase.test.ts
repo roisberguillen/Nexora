@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { SqliteLedgerRepository } from "@nexora/database";
 
 import { TauriSqliteDatabase, type TauriSqlClient } from "./TauriSqliteDatabase";
 
@@ -15,6 +16,18 @@ function client(): TauriSqlClient & {
 }
 
 describe("TauriSqliteDatabase", () => {
+  it("checks financial presence using a single native SELECT", async () => {
+    const native = client();
+    native.select.mockResolvedValue([{ found: 0 }]);
+    const repository = new SqliteLedgerRepository(new TauriSqliteDatabase(native));
+    await expect(repository.hasFinancialEntities()).resolves.toBe(false);
+    expect(native.select).toHaveBeenCalledTimes(1);
+    expect(native.execute).not.toHaveBeenCalled();
+    const statement = native.select.mock.calls[0]![0] as string;
+    for (const table of ["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions"]) {
+      expect(statement).toContain(`FROM ${table}`);
+    }
+  });
   it("advertises that transactions cannot span pooled IPC calls", () => {
     const database = new TauriSqliteDatabase(client());
 

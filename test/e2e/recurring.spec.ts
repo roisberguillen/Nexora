@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("le ricorrenze creano e modificano una proposta senza overflow", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Carica dati dimostrativi" }).click();
+  await expect(page.getByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
   await page.goto("/#recurring");
   await expect(page.getByRole("heading", { name: "Ricorrenze e allocazioni" })).toBeVisible();
@@ -82,7 +83,7 @@ test("le ricorrenze creano e modificano una proposta senza overflow", async ({ p
   await deleteAllocation.getByRole("button", { name: "Elimina piano" }).click();
   await expect(page.getByText("Piano eliminato.")).toBeVisible();
   await page.goto("/#transactions");
-  await page.getByRole("button", { name: "Nuovo movimento" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
   const transactionKind = page.locator('select[name="kind"]');
   if ((await transactionKind.count()) > 0) await transactionKind.selectOption("income");
   else await page.getByRole("radio", { name: "Entrata", exact: true }).check();

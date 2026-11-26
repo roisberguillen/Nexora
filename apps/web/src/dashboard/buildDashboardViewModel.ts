@@ -37,6 +37,7 @@ export interface DashboardLedgerData {
   readonly recurringRules?: readonly RecurringRule[];
   readonly transactionSplits?: readonly TransactionSplit[];
   readonly financialMonthStartDay?: number;
+  readonly selectedPeriod?: string;
 }
 export interface DashboardCounts {
   readonly accounts: number;
@@ -128,7 +129,7 @@ export function buildDashboardViewModel(
   today: Date = new Date(),
 ): DashboardViewModel {
   const financialMonthStartDay = data.financialMonthStartDay ?? 1;
-  const period = periodFor(today, financialMonthStartDay);
+  const period = data.selectedPeriod ?? periodFor(today, financialMonthStartDay);
   const previousPeriod = previousMonth(period);
   const monthlyTransactions = transactionsForPeriod(
     data.transactions,
@@ -388,7 +389,7 @@ function buildTopCategories(
       totals.set(item.id, (totals.get(item.id) ?? Money.zero(currency)).add(item.amount));
     }
   }
-  return [...totals.entries()]
+  const ranked = [...totals.entries()]
     .map(([id, amount]) => ({
       id,
       label:
@@ -414,8 +415,10 @@ function buildTopCategories(
         : right.amount.amountMinor > left.amount.amountMinor
           ? 1
           : -1,
-    )
-    .slice(0, 3);
+    );
+  if (ranked.length <= 3) return ranked;
+  const remaining = ranked.slice(3).reduce((sum, item) => sum.add(item.amount), Money.zero(currency));
+  return [...ranked.slice(0, 3), { id: "__other__", label: "Altre", amount: remaining, percentageOfExpenses: total.amountMinor > 0n ? Number((remaining.amountMinor * 10_000n) / total.amountMinor) / 100 : 0 }];
 }
 function buildActivity(
   transactions: readonly Transaction[],
