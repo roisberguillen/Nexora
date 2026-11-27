@@ -18,6 +18,9 @@ use tokio::sync::Mutex as AsyncMutex;
 use x509_parser::extensions::ParsedExtension;
 use x509_parser::prelude::parse_x509_certificate;
 
+const ISOLATED_TEST_ENV: &str = "NEXORA_TAURI_ISOLATED_TEST";
+const TEST_IDENTIFIER_PREFIX: &str = "com.rgpictures.nexora.test.";
+
 #[derive(Default)]
 struct NativeTransactionState {
     next_id: AtomicU64,
@@ -519,15 +522,36 @@ async fn phone_local_hub_stop(state: State<'_, LocalHubNativeState>) -> Result<(
     Ok(())
 }
 
+fn validate_runtime_database_identity(identifier: &str, isolated_test: bool) -> Result<(), String> {
+    if isolated_test && !identifier.starts_with(TEST_IDENTIFIER_PREFIX) {
+        return Err(
+            "Isolated Tauri tests require a temporary application identifier; refusing production storage."
+                .to_owned(),
+        );
+    }
+    Ok(())
+}
+
 fn database_path(app: &tauri::AppHandle, database_url: &str) -> Result<PathBuf, String> {
     let filename = validate_database_filename(database_url)?;
+    validate_runtime_database_identity(
+        app.config().identifier.as_str(),
+        std::env::var_os(ISOLATED_TEST_ENV).is_some(),
+    )?;
     let directory = app
         .path()
-        .app_data_dir()
-        .map_err(|error| format!("Could not resolve native app data directory: {error}"))?;
+        .app_config_dir()
+        .map_err(|error| format!("Could not resolve native app config directory: {error}"))?;
     fs::create_dir_all(&directory)
-        .map_err(|error| format!("Could not create native app data directory: {error}"))?;
+        .map_err(|error| format!("Could not create native app config directory: {error}"))?;
     Ok(directory.join(filename))
+}
+
+#[tauri::command]
+fn nexora_sql_verify_database_identity(app: tauri::AppHandle) -> Result<String, String> {
+    Ok(database_path(&app, "sqlite:nexora.db")?
+        .to_string_lossy()
+        .into_owned())
 }
 
 fn validate_database_filename(database_url: &str) -> Result<&str, String> {
@@ -723,6 +747,7 @@ pub fn run() {
             phone_local_hub_create_pairing_invite,
             pc_manager_stop,
             phone_local_hub_stop,
+            nexora_sql_verify_database_identity,
             nexora_sql_begin_transaction,
             nexora_sql_transaction_execute,
             nexora_sql_transaction_select,
@@ -743,7 +768,8 @@ mod tests {
 
     use super::{
         NativeHttpRequest, generate_phone_lan_identity, validate_database_filename,
-        validate_native_local_host_request, verify_certificate_fingerprint,
+        validate_native_local_host_request, validate_runtime_database_identity,
+        verify_certificate_fingerprint,
     };
     use std::net::IpAddr;
 
@@ -770,6 +796,13 @@ mod tests {
                 "{database_url}"
             );
         }
+    }
+
+    #[test]
+    fn isolated_runtime_rejects_the_production_identifier() {
+        assert!(validate_runtime_database_identity("com.rgpictures.nexora", true).is_err());
+        assert!(validate_runtime_database_identity("com.rgpictures.nexora.test.abc", true).is_ok());
+        assert!(validate_runtime_database_identity("com.rgpictures.nexora", false).is_ok());
     }
 
     #[test]

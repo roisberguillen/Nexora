@@ -2512,3 +2512,20 @@ Keep only the latest relevant evidence per completed phase.
   flow. The Settings regression test confirms `Connessione dispositivi` and `Local Hub` are not
   rendered. Full Vitest is `703 PASS / 4 SKIP`; full typecheck, lint, PWA build, orchestrator
   validation, manifest check and diff check pass. Local ledger and backup paths remain active.
+
+## BILRIVA-TAURI-ISOLATION — 2026-11-27
+
+- Added a test-only Tauri profile with identifier prefix `com.rgpictures.nexora.test.` and
+  relative SQLite URL `sqlite:nexora.db`. Runtime identity validation rejects the production
+  identifier or invalid configuration before `Database.load`; no production database content
+  was opened. The temporary database was created under `%APPDATA%\\com.rgpictures.nexora.test.<uuid>`.
+- `node --test scripts/tauri-isolation.test.mjs`: `3/3 PASS`.
+- `cargo test --manifest-path apps/web/src-tauri/Cargo.toml --locked --lib`: `6/6 PASS`.
+- `tsc --noEmit` for `packages/database-tauri` and `apps/web`: PASS; targeted ESLint and
+  Prettier: PASS; `cargo fmt --check`: PASS; `git diff --check`: PASS.
+- Real Tauri smoke with synthetic data: empty ledger and D302 observed, demo seed completed,
+  synthetic `1,23 €` movement persisted, Home period/KPI/chart state updated, and the same
+  temporary profile reloaded the movement and KPI after restart. Production database metadata
+  remained unchanged during the harness run.
+- Windows Narrator remains `MANUAL REVIEW REQUIRED`; native SQLite fault injection, HOME-007,
+  HOME-013, CP1/CP2/CP5 and Gate C are not closed by this evidence.

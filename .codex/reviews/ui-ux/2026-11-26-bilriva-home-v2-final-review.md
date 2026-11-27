@@ -169,6 +169,27 @@ HOME-013. Il lint globale continua a essere limitato da errori preesistenti sott
 `.agents/skills`; il lint circoscritto ai sorgenti modificati, typecheck, build, Vitest,
 Playwright, axe e responsive automatizzati sono quelli già riportati sopra.
 
+## Aggiornamento isolamento Tauri — 27 novembre 2026
+
+La verifica nativa è stata eseguita dallo stesso agente e resta quindi non indipendente.
+Il profilo temporaneo ha usato un identificatore `com.rgpictures.nexora.test.<uuid>` e il
+database relativo `sqlite:nexora.db` sotto `%APPDATA%\\com.rgpictures.nexora.test.<uuid>\\`.
+Il database personale di produzione non è stato aperto né modificato; il processo isolato ha
+monitorato dimensione e timestamp del percorso produttivo durante l’esecuzione.
+
+- Avvio Tauri reale: PASS limitato; ledger vuoto, D302, seed demo e Home caricati.
+- Movimento sintetico: PASS limitato; inserimento di `1,23 €`, aggiornamento dei KPI e del saldo.
+- Periodo e grafici: PASS limitato; cambio periodo, Barre/Torta e tabella accessibile osservati.
+- Riavvio: PASS limitato; movimento e KPI sono stati ricaricati dal database temporaneo.
+- Protezione identità: PASS; identificatore di produzione e configurazioni non valide sono rifiutati
+  prima dell’apertura SQLite, senza fallback silenziosi.
+- Test: isolamento Node 3/3, Rust 6/6, typecheck, ESLint, Prettier, `cargo fmt --check` e
+  `git diff --check` PASS. I percorsi SQLite di errore non sono stati iniettati nel processo nativo.
+
+Le riserve restano: Windows Narrator `MANUAL REVIEW REQUIRED`, HOME-007/HOME-013
+`TECHNICAL MAPPING — PENDING VERIFICATION`, CP1/CP2/CP5, Gate C, R1–R6 e scenari E2E
+non eseguiti. Questa evidenza non modifica retroattivamente l’accettazione della Home web.
+
 ## Stato corrente per validatore
 
 Acceptance scope: Home V2 web
@@ -176,21 +197,21 @@ Decisione corrente: ACCEPT WITH RESERVATIONS
 P0 correnti: Nessuno
 P1 correnti: Nessuno
 Difetti storici: i rilievi storici sono risolti o sostituiti dalle riserve correnti documentate.
-Prove mancanti: Narrator reale, Tauri nativo isolato, mapping tecnici HOME-007 e HOME-013
-Scope paths: apps/web/src, packages/database/src, packages/database-tauri/src, packages/domain/src/repositories, packages/ui/src, test/e2e, docs/ux/bilriva-v2, specs/001-bilriva-home-v2, scripts/validate-ui-ux-review, .codex/reviews/ui-ux
+Prove mancanti: Narrator reale, percorsi SQLite di errore nativi, mapping tecnici HOME-007 e HOME-013
+Scope paths: apps/web/src, apps/web/src-tauri/src, packages/database/src, packages/database-tauri/src, packages/domain/src/repositories, packages/ui/src, test/e2e, docs/ux/bilriva-v2, specs/001-bilriva-home-v2, scripts/validate-ui-ux-review, scripts/tauri-isolation, scripts/run-tauri-isolated, .codex/state, .codex/reviews/ui-ux, CHANGELOG.md
 
 Riserve aperte:
 - Narrator reale non verificato.
-- Tauri nativo non eseguito senza app-data temporanea dimostrabile.
+- I percorsi SQLite di errore non sono stati iniettati nativamente; la prova di isolamento e il riavvio del profilo temporaneo sono PASS limitato.
 - HOME-007 e HOME-013 restano `TECHNICAL MAPPING — PENDING VERIFICATION`.
 - CP1, CP2, CP5 e R1–R6 restano aperti; Home Gate C resta `Closed — Documentation Baseline Approved (with Reservations)`.
 - Gli scenari E2E saltati e il lint globale preesistente restano esplicitamente non risolti.
 
 | Area | ID | Esito corrente | Evidenza corrente |
 |---|---|---|---|
-| Universale | U-01 | PASS_LIMITATO | Home web e seed verificati nel perimetro autorizzato. |
+| Universale | U-01 | PASS_LIMITATO | Home web, seed e isolamento Tauri verificati nel perimetro autorizzato. |
 | Mobile | M-01 | PASS_LIMITATO | Navigazione e responsive coperti dai test automatizzati. |
-| Desktop | D-01 | PASS_LIMITATO | Home desktop verificata con smoke browser e E2E. |
+| Desktop | D-01 | PASS_LIMITATO | Home desktop verificata con smoke browser, avvio Tauri isolato e riavvio persistente. |
 | Tablet | T-01 | PASS_LIMITATO | Viewport tablet coperto dai controlli automatizzati. |
 | Visuale | V-01 | PASS_LIMITATO | Light osservato; Dark/System coperti automaticamente. |
 | Ricerca | R-01 | PASS_LIMITATO | Regressioni di shell e ricerca coperte dagli E2E. |

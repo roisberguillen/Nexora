@@ -76,8 +76,15 @@ export async function openTauriLedger(options: OpenTauriLedgerOptions = {}): Pro
 async function loadNativeDatabase(databaseUrl: string): Promise<TauriSqlClient> {
   try {
     const { default: Database } = await import("@tauri-apps/plugin-sql");
-    const database = (await Database.load(databaseUrl)) as TauriSqlClient;
     const { invoke } = await import("@tauri-apps/api/core");
+    const resolvedPath = await invoke<string>("nexora_sql_verify_database_identity");
+    if (typeof resolvedPath !== "string" || !resolvedPath.toLowerCase().endsWith("nexora.db")) {
+      throw new PersistenceError(
+        "native_sqlite_unavailable",
+        "The native SQLite path could not be verified before opening the database.",
+      );
+    }
+    const database = (await Database.load(databaseUrl)) as TauriSqlClient;
     const client = adaptTauriDatabase(database);
     return {
       ...client,

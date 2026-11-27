@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Tauri/SQLite: aggiunto un profilo di test isolato con guardia fail-closed sull’identificatore,
+  verifica del percorso prima dell’apertura del database e smoke nativo con persistenza sintetica
+  dopo riavvio; i dati di produzione non vengono usati nelle prove.
 - Rimosso dal prodotto attivo il Local Hub e il bootstrap del ledger remoto; Nexora usa soltanto
   l’archivio locale. Il Local Hub resta una funzione futura da riprogettare e sottoporre a revisione.
 
