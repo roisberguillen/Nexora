@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Nexora",
+  "productName": "BILRIVA",
   "version": "1.0.4",
   "identifier": "com.rgpictures.nexora",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Nexora",
+        "title": "BILRIVA",
         "width": 1280,
         "height": 800,
         "minWidth": 320,

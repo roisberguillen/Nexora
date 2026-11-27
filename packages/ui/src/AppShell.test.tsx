@@ -13,7 +13,7 @@ describe("AppShell", () => {
     );
 
     expect(screen.getByRole("navigation", { name: "Navigazione principale" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Nexora/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /BILRIVA/i })).toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveTextContent("Contenuto di prova");
     expect(screen.getByRole("combobox", { name: "Ricerca globale" })).toBeEnabled();
     expect(

@@ -51,10 +51,10 @@ export default defineConfig({
     VitePWA({
       registerType: "prompt",
       injectRegister: null,
-      includeAssets: ["icon.svg"],
+      includeAssets: ["brand/*.png"],
       manifest: {
-        name: "Nexora — Finanza personale",
-        short_name: "Nexora",
+        name: "BILRIVA — Finanza personale",
+        short_name: "BILRIVA",
         description: "Gestione finanziaria personale locale, privata e offline-first.",
         lang: "it",
         start_url: "/",
@@ -63,18 +63,8 @@ export default defineConfig({
         background_color: "#f8f9ff",
         theme_color: "#0e3ec7",
         icons: [
-          {
-            src: "/icon.svg",
-            sizes: "any",
-            type: "image/svg+xml",
-            purpose: "any",
-          },
-          {
-            src: "/icon.svg",
-            sizes: "any",
-            type: "image/svg+xml",
-            purpose: "maskable",
-          },
+          { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/brand/icon-positive-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
         ],
       },
       workbox: {

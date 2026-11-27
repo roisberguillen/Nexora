@@ -56,7 +56,7 @@ export function MobileNavigationSheet({
       >
         <div className="mobile-navigation-header">
           <div>
-            <span className="mobile-navigation-eyebrow">Nexora</span>
+            <span className="mobile-navigation-eyebrow">BILRIVA</span>
             <h2 id="mobile-navigation-title">Menu</h2>
           </div>
           <button className="icon-button" onClick={onClose} type="button">

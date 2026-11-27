@@ -19,7 +19,7 @@ describe("ErrorBoundary", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: "Nexora non è riuscita ad avviarsi" }),
+      screen.getByRole("heading", { name: "BILRIVA non è riuscita ad avviarsi" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("contenuto sensibile")).not.toBeInTheDocument();
     expect(onError).toHaveBeenCalledOnce();

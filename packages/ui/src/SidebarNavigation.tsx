@@ -115,11 +115,9 @@ export function SidebarNavigation({
     >
       <div className="sidebar-brand-row">
         <a className="brand" href="./#overview" onClick={onClose}>
-          <span aria-hidden="true" className="brand-mark">
-            N
-          </span>
+          <img className="brand-logo" src="/brand/symbol.png" alt="" />
           <span>
-            <strong>Nexora</strong>
+            <img className="brand-wordmark" src="/brand/wordmark.png" alt="BILRIVA" />
             <small>Finanza personale</small>
           </span>
         </a>

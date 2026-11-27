@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <span aria-hidden="true" className="brand-mark">
               N
             </span>
-            <h1>Nexora non è riuscita ad avviarsi</h1>
+            <h1>BILRIVA non è riuscita ad avviarsi</h1>
             <p>I dati locali non sono stati modificati. Ricarica l’applicazione per riprovare.</p>
             <button
               className="primary-button"

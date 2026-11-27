@@ -9,7 +9,7 @@ describe("renderPreMountError", () => {
     renderPreMountError(root);
 
     expect(root.querySelector("[role=alert]")).toHaveTextContent(
-      "Nexora non è riuscita ad avviarsi",
+      "BILRIVA non è riuscita ad avviarsi",
     );
     expect(root.querySelector("button")?.textContent).toBe("Ricarica applicazione");
   });

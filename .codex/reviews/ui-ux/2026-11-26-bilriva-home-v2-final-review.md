@@ -213,7 +213,7 @@ P0 correnti: Nessuno
 P1 correnti: Nessuno
 Difetti storici: i rilievi storici sono risolti o sostituiti dalle riserve correnti documentate.
 Prove mancanti: Narrator reale, percorsi SQLite di errore nativi, mapping tecnici HOME-007 e HOME-013, baseline visuale Linux e master variante C
-Scope paths: apps/web/src, apps/web/src-tauri/src, packages/database/src, packages/database-tauri/src, packages/domain/src/repositories, packages/ui/src, test/e2e, docs/ux/bilriva-v2, specs/001-bilriva-home-v2, scripts/validate-ui-ux-review, scripts/tauri-isolation, scripts/run-tauri-isolated, .codex/state, .codex/reviews/ui-ux, CHANGELOG.md
+Scope paths: apps/web/index.html, apps/web/vite.config.ts, apps/web/public/brand, apps/web/src-tauri/icons, apps/web/src-tauri/tauri.conf.json, apps/web/src, apps/web/src-tauri/src, packages/database/src, packages/database-tauri/src, packages/domain/src/repositories, packages/ui/src, test/e2e, docs/ux/bilriva-v2, specs/001-bilriva-home-v2, scripts/validate-ui-ux-review, scripts/tauri-isolation, scripts/run-tauri-isolated, .codex/state, .codex/reviews/ui-ux, CHANGELOG.md
 
 Riserve aperte:
 - Narrator reale non verificato.
@@ -236,3 +236,14 @@ Riserve aperte:
 | Accessibilità | A-01 | MANUAL_REVIEW_REQUIRED | Axe e focus automatici; Narrator reale ancora mancante. |
 | Finanza | FN-01 | PASS_LIMITATO | D302, Q02 e protezione seed verificati con dati sintetici. |
 | Performance | P-01 | PASS_LIMITATO | Prove sintetiche esistenti; dispositivi reali non attestati. |
+
+## Marchio Bilriva derivato dalla tavola
+
+La sola fonte disponibile è la tavola PNG fornita dall'utente. La variante C
+«Più decisa» è stata adottata per sidebar, favicon, manifest, avvio e icone
+Tauri. Gli asset sono derived from provided brand board e pending official
+vector master verification. Un master vettoriale indipendente non è disponibile.
+Il rendering a piccole dimensioni dipende dalla risoluzione della tavola.
+Le riserve e i checkpoint precedenti restano aperti.
+
+Verifica successiva: PWA offline OPFS e IndexedDB, 2 test Chromium superati. Avvio e packaging Tauri nativi e resa delle icone nei launcher rimangono da verificare.

@@ -62,7 +62,7 @@ export function StartupRecoveryScreen(props: StartupRecoveryScreenProps): ReactE
   return (
     <section aria-labelledby="startup-recovery-title" className="startup-recovery" role="alert">
       <h1 id="startup-recovery-title">
-        Nexora non riesce ad aprire i tuoi dati in questo momento.
+        BILRIVA non riesce ad aprire i tuoi dati in questo momento.
       </h1>
       <p>
         I tuoi dati non sono stati modificati. Puoi riprovare oppure avviare il recupero guidato.
