@@ -99,7 +99,7 @@
 .startup-recovery__actions button:first-child {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 .startup-recovery__actions button:hover:not(:disabled) {
   border-color: var(--color-primary);
@@ -107,7 +107,7 @@
 }
 .startup-recovery__actions button:first-child:hover:not(:disabled) {
   background: var(--color-primary-hover);
-  color: #fff;
+  color: var(--color-on-surface);
 }
 .startup-recovery__guidance {
   margin-top: 1.25rem;

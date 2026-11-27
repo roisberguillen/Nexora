@@ -198,6 +198,13 @@ non eseguiti. Questa evidenza non modifica retroattivamente l’accettazione del
 - La baseline Linux resta da acquisire su Linux. Il master della variante C resta da identificare. Il marchio condiviso resta fuori da questa accettazione.
 
 
+## Consolidamento Financial Precision globale — 27 novembre 2026
+
+- Palette CSS condivisa applicata a shell, navigazione, componenti e superfici web campionate. System segue il tema di sistema. Compatibilità di nexoraTokens, route e identificatori tecnici conservata.
+- Evidenze dell’estensione: smoke su 20 route e sei viewport, axe sulle nove superfici principali campionate, focus e tastiera, zoom 200%, flussi Conti e Prestiti–Investimenti–Home–Analisi, riapertura offline OPFS e IndexedDB e 54 test Vitest superati. Il flusso a 768 px è passato nella ripetizione isolata dopo il timeout in parallelo.
+- Conferma del consolidamento: build e typecheck web superati. Tre test Chromium a 1440 px superati per le baseline Windows di Home e Conti e i colori, gli stati dei controlli e le quattro serie in Barre/Torta.
+- L’accettazione resta circoscritta a Home V2 web con le riserve registrate. Le baseline Linux richiedono acquisizione su Linux. Master della variante C, verifiche native residue e prova Narrator restano aperti.
+
 ## Stato corrente per validatore
 
 Acceptance scope: Home V2 web

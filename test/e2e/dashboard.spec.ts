@@ -269,10 +269,10 @@ test("la dashboard sintetica è accessibile e responsive", async ({ page }) => {
       await navItems.nth(1).focus();
       await page.keyboard.press("Shift+Tab");
       await expect(navItems.first()).toBeFocused();
-      await expect(navItems.first()).toHaveCSS("outline-color", "rgb(238, 244, 255)");
+      await expect(navItems.first()).toHaveCSS("outline-color", "rgb(169, 228, 231)");
       await page.keyboard.press("Tab");
       await expect(navItems.nth(1)).toBeFocused();
-      await expect(navItems.nth(1)).toHaveCSS("outline-color", "rgb(238, 244, 255)");
+      await expect(navItems.nth(1)).toHaveCSS("outline-color", "rgb(169, 228, 231)");
     }
   }
 });
@@ -355,10 +355,10 @@ test("il focus della sidebar desktop rispetta il tema e la navigazione", async (
   const inactive = links.nth(2);
   await expect(active).toHaveAttribute("aria-current", "page");
   for (const [theme, scheme, color] of [
-    ["light", "light", "rgb(234, 241, 255)"],
-    ["system", "light", "rgb(234, 241, 255)"],
-    ["dark", "dark", "rgb(238, 244, 255)"],
-    ["system", "dark", "rgb(238, 244, 255)"],
+    ["light", "light", "rgb(11, 93, 107)"],
+    ["system", "light", "rgb(11, 93, 107)"],
+    ["dark", "dark", "rgb(169, 228, 231)"],
+    ["system", "dark", "rgb(169, 228, 231)"],
   ] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.evaluate((value) => {

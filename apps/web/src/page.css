@@ -627,7 +627,7 @@
 }
 
 .analytics-trend-chart > div.is-selected {
-  background: var(--color-surface-low);
+  background: var(--color-selected);
   outline: 2px solid var(--color-primary);
 }
 
@@ -668,7 +668,7 @@
 }
 
 .analytics-history-table tr.is-selected {
-  background: var(--color-surface-low);
+  background: var(--color-selected);
 }
 
 .analytics-empty {
@@ -799,13 +799,13 @@
 }
 
 .kind-badge.is-positive {
-  background: var(--color-success-container);
-  color: var(--color-success);
+  background: var(--color-card);
+  color: var(--color-positive);
 }
 
 .kind-badge.is-negative {
-  background: var(--color-danger-container);
-  color: var(--color-danger);
+  background: var(--color-card);
+  color: var(--color-negative);
 }
 
 .account-list {
@@ -850,11 +850,11 @@
 }
 
 .budget-card.is-warning .budget-progress > span {
-  background: var(--color-warning, #9b6b00);
+  background: var(--color-warning);
 }
 
 .budget-card.is-critical .budget-progress > span {
-  background: var(--color-warning, #9b6b00);
+  background: var(--color-warning);
 }
 
 .budget-card.is-over_budget .budget-progress > span {
@@ -1033,7 +1033,7 @@
 .primary-action {
   border: 1px solid var(--color-primary);
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
 }
 
 .primary-action:hover:not(:disabled) {
@@ -2401,24 +2401,10 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-surface: #101827;
-  --color-surface-low: #172235;
-  --color-surface-high: #243650;
-  --color-card: #182338;
-  --color-on-surface: #eef4ff;
-  --color-on-surface-muted: #b6c3d6;
-  --color-outline: #3c4c64;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     color-scheme: dark;
-    --color-surface: #101827;
-    --color-surface-low: #172235;
-    --color-surface-high: #243650;
-    --color-card: #182338;
-    --color-on-surface: #eef4ff;
-    --color-on-surface-muted: #b6c3d6;
-    --color-outline: #3c4c64;
   }
 }
 :root[data-text-scale="large"] {
@@ -2818,19 +2804,19 @@
 #overview .home-chart-pie { width: min(12rem, 80%); height: auto; }
 #overview .home-chart-key { display: inline-block; width: 0.75rem; height: 0.75rem; }
 #overview .chart-1 {
-  color: light-dark(#123b46, #8cb8be);
+  color: var(--color-chart-1);
 }
 
 #overview .chart-2 {
-  color: light-dark(#0f6b55, #6fd0a9);
+  color: var(--color-chart-2);
 }
 
 #overview .chart-3 {
-  color: light-dark(#a94438, #f09a8d);
+  color: var(--color-chart-3);
 }
 
 #overview .chart-4 {
-  color: light-dark(#5a6b70, #c9d5d6);
+  color: var(--color-chart-4);
 }
 
 #overview :is(.home-chart-bar, .home-chart-key) {
@@ -2846,31 +2832,19 @@
 /* FR-014 colors inherit the app's color-scheme and stay within the ready Home. */
 .main-content:has(#overview),
 #overview {
-  background: light-dark(#f7fafa, #0b1e24);
+  background: var(--color-surface);
 }
 
 #overview {
-  --color-surface-low: light-dark(#ffffff, #122c33);
-  --color-surface-high: light-dark(#e8f0f1, #1b3a42);
-  --color-card: light-dark(#ffffff, #122c33);
-  --color-on-surface: light-dark(#102a30, #e4f0f0);
-  --color-on-surface-muted: light-dark(#40565a, #b3c9c9);
-  --color-primary: light-dark(#123b46, #8cb8be);
-  --color-focus: light-dark(#0b5d6b, #a9e4e7);
-  --color-outline: light-dark(#a5bbbe, #49666b);
-  --color-success: light-dark(#0b5d4d, #79d2b7);
-  --color-success-container: light-dark(#e7f5ef, #17352f);
-  --color-warning: light-dark(#8a4b00, #f4c47a);
-  --color-warning-container: light-dark(#fff4db, #3a301f);
   color: var(--color-on-surface);
 }
 
 #overview :is(.financial-amount, .kind-badge).is-positive {
-  color: light-dark(#0f6b55, #6fd0a9);
+  color: var(--color-positive);
 }
 
 #overview :is(.financial-amount, .kind-badge).is-negative {
-  color: light-dark(#a94438, #f09a8d);
+  color: var(--color-negative);
 }
 
 #overview .kind-badge:is(.is-positive, .is-negative) {
@@ -2878,8 +2852,8 @@
 }
 
 #overview :is(.dashboard-feedback[role="alert"], .dashboard-feedback[data-feedback="error"], #period-error) {
-  background: light-dark(#fdecea, #3a2223);
-  color: light-dark(#b42318, #ffb4ab);
+  background: var(--color-danger-container);
+  color: var(--color-danger);
 }
 
 #overview #period-error {
@@ -2893,15 +2867,15 @@
 }
 
 #overview :is(.month-status.is-nessun-budget, .empty-dashboard:has(#home-unavailable-title)) {
-  background: light-dark(#e7f3f7, #18333d);
+  background: var(--color-info-container);
 }
 
 #overview .month-status.is-nessun-budget {
-  color: light-dark(#075985, #8cc9e8);
+  color: var(--color-info);
 }
 
 #overview :is(.home-period button, .home-period input, .home-expense-chart button, .home-period-popover) {
-  border-color: light-dark(#55777d, #8aaeb3);
+  border-color: var(--color-outline-strong);
 }
 
 #overview .home-period input {
@@ -2920,26 +2894,26 @@
 
 #overview .primary-action {
   background: var(--color-primary);
-  color: light-dark(#ffffff, #0b1e24);
+  color: var(--color-on-primary);
 }
 
 #overview :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):hover:where(:not(:disabled, [aria-pressed="true"], [aria-expanded="true"])) {
-  background: light-dark(#e8f0f1, #1b3a42);
+  background: var(--color-hover);
   color: var(--color-primary);
 }
 
 #overview :is(.home-period, .home-expense-chart) button:is([aria-pressed="true"], [aria-expanded="true"]) {
-  background: light-dark(#ddecee, #1f4650);
+  background: var(--color-selected);
 }
 
 #overview :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):active:not(:disabled) {
-  background: light-dark(#d9e6e8, #244a52);
+  background: var(--color-pressed);
   color: var(--color-on-surface);
 }
 
 #overview :is(.home-period button, .primary-action):disabled {
-  background: light-dark(#e7eff0, #20383d);
-  color: light-dark(#5b7074, #859da1);
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
   cursor: not-allowed;
   opacity: 1;
 }
@@ -3015,4 +2989,29 @@
     font-size: 2.75rem;
     line-height: 3rem;
   }
+}
+
+/* Shared controls need a perceivable boundary in both themes. */
+:is(.account-form, .transaction-filters, .settings-page, .global-search-dialog) :is(input, select, textarea),
+.secondary-action {
+  border-color: var(--color-outline-strong);
+}
+
+.primary-action:hover:not(:disabled) {
+  color: var(--color-on-surface);
+}
+
+:is(.primary-action, .secondary-action, .text-action):active:not(:disabled) {
+  background: var(--color-pressed);
+  color: var(--color-on-surface);
+}
+
+:is(.primary-action, .secondary-action, .text-action):disabled {
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
+  opacity: 1;
+}
+
+#analytics {
+  font-variant-numeric: tabular-nums;
 }

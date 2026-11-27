@@ -441,3 +441,31 @@ chiara e scura a 320, 375, 390, 768, 1024 e 1440 px. Il dataset dimostrativo
 esteso con una quarta categoria verifica tutte le serie in Barre e Torta.
 La baseline visiva Windows è stata aggiornata per il rendering di questa
 implementazione. Quella Linux richiede una nuova acquisizione su Linux.
+
+## P — Estensione Financial Precision alle superfici condivise
+
+Il nuovo mandato estende il mapping cromatico agli elementi condivisi. Il
+foglio UI possiede le coppie Light/Dark e System usa il `color-scheme`
+esistente. Gli alias CSS conservano i nomi ancora consumati da pagine e
+componenti. `nexoraTokens` conserva nome, export, tipi e valori.
+
+Sidebar, navigazione mobile, menu, card e tabelle usano i ruoli superficie
+e testo condivisi. I controlli con confini visibili usano il bordo funzionale
+e le card conservano il bordo decorativo. Focus e stati interattivi usano
+i rispettivi ruoli. I toni degli importi sono distinti da Success e Error.
+Il banner di rete esistente usa Offline. Il banner conflitti mantiene un
+ruolo di attenzione separato, con il comportamento operativo esistente.
+Le quattro serie della Home conservano assegnazione, colori e dati.
+
+Restano aperti i mapping HOME-007 e HOME-013, i checkpoint e le riserve
+documentate. Il master della variante C resta da identificare. Nome,
+favicon, manifest e asset nativi conservano il perimetro precedente.
+
+Lo smoke Chromium ha coperto 20 route su sei viewport, con i quattro casi
+di risoluzione del tema. Axe è stato rieseguito sulle nove superfici
+principali in Light desktop e System scuro mobile. Le regressioni Home e
+finanziarie, i due backend PWA offline e il focus della navigazione hanno
+superato le prove pertinenti. Il flusso C4.6 a 768 px è passato nella
+ripetizione isolata dopo il timeout in parallelo. Dopo il confronto dei
+diff visivi, le baseline Windows di Home e Conti sono state aggiornate
+e riverificate. Le baseline Linux richiedono acquisizione su Linux.
