@@ -61,7 +61,11 @@ export function Dashboard({
       <PeriodSelector period={model.period} label={primaryPeriodLabel} startDay={source?.financialMonthStartDay ?? 1} onChange={setPeriod} />
       {(source?.financialMonthStartDay ?? 1) !== 1 ? <p>{model.periodLabel}</p> : null}
       {totalResetReport ? (
-        <p className="dashboard-feedback" role="status">
+        <p
+          className="dashboard-feedback"
+          data-feedback={totalResetReport.local === "succeeded" ? "success" : "error"}
+          role="status"
+        >
           Ripristino locale {totalResetReport.local === "succeeded" ? "riuscito" : "non riuscito"}.
         </p>
       ) : null}
@@ -100,7 +104,7 @@ export function Dashboard({
                 supportingText="Differenza tra Entrate e Uscite del periodo."
                 tone={model.savings.amountMinor < 0n ? "negative" : "positive"}
               />
-              <p>
+              <p className="home-savings-rate">
                 {model.savingRatePercent === undefined
                   ? "Tasso non disponibile senza entrate"
                   : `Tasso di risparmio ${formatPercentage(model.savingRatePercent)}`}

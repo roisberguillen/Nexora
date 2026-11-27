@@ -409,3 +409,35 @@ degli hardcoded né un'autorizzazione a modificare ruoli, alias o valori. T008 r
 `CONDITIONAL — BLOCKED` fino al trattamento formale e alla decisione pertinente; T007 resta
 parimenti bloccato. Le verifiche contrasto, temi, focus, PWA, rollback e cross-screen non
 sono state eseguite. Nessun checkpoint CP1/CP2/CP5 è dichiarato globalmente superato.
+
+## O — Applicazione Financial Precision alla Home
+
+Il mandato successivo applica i valori FR-014 alla Home caricata. Il contenitore
+`#overview` risolve le coppie Light/Dark con il `color-scheme` già selezionato
+dall'applicazione. Il fondo di `main` si applica soltanto in presenza della Home.
+Card, testo, separatori e focus riusano le proprietà CSS esistenti nel solo
+perimetro Home. I pulsanti e il campo anno del periodo usano Border strong.
+Card e separatori usano Border subtle. Hover, pressed, selected e disabled usano
+le coppie documentate. Il testo primario è usato sullo stato pressed anche in
+Dark per garantire il contrasto. Le serie mantengono l'associazione ordinale.
+
+Gli importi e i badge di Entrata/Uscita usano Income/Expense. L'esito positivo
+del seed e del ripristino usa Success. Gli errori del seed, del ripristino e
+del periodo usano Error. Lo stato Budget usa Warning quando richiede
+attenzione o è fuori piano. Il contenitore informativo dell'archivio non
+verificabile usa la superficie Info con testo primario. Il banner Offline
+della shell resta fuori perimetro: l'associazione della coppia Offline a
+un indicatore Home dipende dal mapping operativo HOME-013.
+
+La variante C resta il riferimento approvato. L'inventario repository non
+identifica un master vettoriale con provenienza certa. Master, derivati e
+applicazione alla shell, al manifest e alle icone richiedono conferma di
+asset e perimetro. Ogni mapping esteso a consumer condivisi, nuovo alias
+o ritiro di token legacy resta soggetto a CP5. HOME-007, HOME-013, CP1,
+CP2, CP5, Gate C e R1–R6 conservano il rispettivo stato.
+
+La regressione Chromium copre Light, Dark e System con preferenza di sistema
+chiara e scura a 320, 375, 390, 768, 1024 e 1440 px. Il dataset dimostrativo
+esteso con una quarta categoria verifica tutte le serie in Barre e Torta.
+La baseline visiva Windows è stata aggiornata per il rendering di questa
+implementazione. Quella Linux richiede una nuova acquisizione su Linux.

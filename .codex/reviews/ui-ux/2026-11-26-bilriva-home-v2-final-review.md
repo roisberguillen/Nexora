@@ -190,6 +190,14 @@ Le riserve restano: Windows Narrator `MANUAL REVIEW REQUIRED`, HOME-007/HOME-013
 `TECHNICAL MAPPING — PENDING VERIFICATION`, CP1/CP2/CP5, Gate C, R1–R6 e scenari E2E
 non eseguiti. Questa evidenza non modifica retroattivamente l’accettazione della Home web.
 
+## Consolidamento Financial Precision — 27 novembre 2026
+
+- Il mapping FR-014 è circoscritto a `#overview` e al fondo del contenitore principale quando ospita la Home. La palette root, la shell e i componenti condivisi conservano i valori esistenti.
+- Evidenza della slice: Chromium a 320, 375, 390, 768, 1024 e 1440 px in Light, Dark, System chiaro e System scuro. Verificati quattro gruppi di spesa, axe, tastiera, zoom 200%, reflow di importi lunghi e riapertura PWA offline su OPFS e IndexedDB. Smoke di perimetro su otto schermate. Typecheck web, build e 35 test Vitest superati.
+- Consolidamento: due test Chromium superati a 1440 px, per colori, stati e quattro serie in Barre/Torta e per il confronto con la baseline Windows. SHA-256 baseline Windows: 890184E9E0141A50CE0380135C6D9BF4110D77BB403E52335EA7BA2711DEA4CD.
+- La baseline Linux resta da acquisire su Linux. Il master della variante C resta da identificare. Il marchio condiviso resta fuori da questa accettazione.
+
+
 ## Stato corrente per validatore
 
 Acceptance scope: Home V2 web
@@ -197,11 +205,12 @@ Decisione corrente: ACCEPT WITH RESERVATIONS
 P0 correnti: Nessuno
 P1 correnti: Nessuno
 Difetti storici: i rilievi storici sono risolti o sostituiti dalle riserve correnti documentate.
-Prove mancanti: Narrator reale, percorsi SQLite di errore nativi, mapping tecnici HOME-007 e HOME-013
+Prove mancanti: Narrator reale, percorsi SQLite di errore nativi, mapping tecnici HOME-007 e HOME-013, baseline visuale Linux e master variante C
 Scope paths: apps/web/src, apps/web/src-tauri/src, packages/database/src, packages/database-tauri/src, packages/domain/src/repositories, packages/ui/src, test/e2e, docs/ux/bilriva-v2, specs/001-bilriva-home-v2, scripts/validate-ui-ux-review, scripts/tauri-isolation, scripts/run-tauri-isolated, .codex/state, .codex/reviews/ui-ux, CHANGELOG.md
 
 Riserve aperte:
 - Narrator reale non verificato.
+- Baseline visuale Linux da acquisire sul sistema pertinente.
 - I percorsi SQLite di errore non sono stati iniettati nativamente; la prova di isolamento e il riavvio del profilo temporaneo sono PASS limitato.
 - HOME-007 e HOME-013 restano `TECHNICAL MAPPING — PENDING VERIFICATION`.
 - CP1, CP2, CP5 e R1–R6 restano aperti; Home Gate C resta `Closed — Documentation Baseline Approved (with Reservations)`.
@@ -213,7 +222,7 @@ Riserve aperte:
 | Mobile | M-01 | PASS_LIMITATO | Navigazione e responsive coperti dai test automatizzati. |
 | Desktop | D-01 | PASS_LIMITATO | Home desktop verificata con smoke browser, avvio Tauri isolato e riavvio persistente. |
 | Tablet | T-01 | PASS_LIMITATO | Viewport tablet coperto dai controlli automatizzati. |
-| Visuale | V-01 | PASS_LIMITATO | Light osservato; Dark/System coperti automaticamente. |
+| Visuale | V-01 | PASS_LIMITATO | Light e System scuro osservati, quattro combinazioni tema testate e baseline Windows verificata. Baseline Linux aperta. |
 | Ricerca | R-01 | PASS_LIMITATO | Regressioni di shell e ricerca coperte dagli E2E. |
 | Form | F-01 | PASS_LIMITATO | Selettore periodo e grafico commutabile verificati. |
 | Feedback | FB-01 | PASS_LIMITATO | Seed fallito e recovery `unknown` coperti dai test. |

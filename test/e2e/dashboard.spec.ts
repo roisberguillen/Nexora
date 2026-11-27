@@ -23,10 +23,65 @@ test("periodo e grafico mantengono i dati coerenti fra barre e torta", async ({ 
   await picker.getByRole("button", { name: "Applica" }).click();
   await expect(page.getByRole("button", { name: "luglio 2026" })).toBeVisible();
   await expect(table).toHaveText(values);
+
+  // A fourth expense category exercises the ordinal Other color in both representations.
+  await page.evaluate(() => { window.location.hash = "transactions"; });
+  await expect(page.locator("#main-content")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await page.getByRole("main").getByRole("button", { name: "Nuovo movimento" }).click();
+  const kind = page.locator('select[name="kind"]');
+  if (await kind.count()) {
+    await kind.selectOption("expense");
+  } else {
+    await page.getByRole("radio", { name: "Uscita", exact: true }).check();
+  }
+  await page.getByRole("textbox", { name: "Importo" }).fill("12,34");
+  await page.getByLabel("Data").fill("2026-07-16");
+  await page.getByLabel("Descrizione").fill("Quarta categoria sintetica");
+  await page.getByRole("button", { name: "Salva movimento" }).click();
+  await expect(page.locator('p.account-feedback[role="status"]')).toContainText("Movimento salvato");
+  await page.evaluate(() => { window.location.hash = "overview"; });
+  await expect(table.getByRole("rowheader", { name: "Altre" })).toBeVisible();
+
   for (const [theme, scheme] of [["light", "light"], ["dark", "dark"], ["system", "light"], ["system", "dark"]] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
+    const dark = scheme === "dark";
+    await expect(page.locator("#overview")).toHaveCSS("background-color", dark ? "rgb(11, 30, 36)" : "rgb(247, 250, 250)");
+    await expect(chart).toHaveCSS("background-color", dark ? "rgb(18, 44, 51)" : "rgb(255, 255, 255)");
+    const bars = chart.getByRole("button", { name: "Barre" });
+    await expect(bars).toHaveCSS("border-top-color", dark ? "rgb(138, 174, 179)" : "rgb(85, 119, 125)");
+    await expect(chart.getByRole("button", { name: "Torta" })).toHaveCSS("background-color", dark ? "rgb(31, 70, 80)" : "rgb(221, 236, 238)");
+    const series = dark
+      ? ["rgb(140, 184, 190)", "rgb(111, 208, 169)", "rgb(240, 154, 141)", "rgb(201, 213, 214)"]
+      : ["rgb(18, 59, 70)", "rgb(15, 107, 85)", "rgb(169, 68, 56)", "rgb(90, 107, 112)"];
+    for (const [index, color] of series.entries()) {
+      await expect(chart.locator(`.home-chart-segment.chart-${index + 1}`)).toHaveCSS("stroke", color);
+    }
+    await bars.hover();
+    await expect(bars).toHaveCSS("background-color", dark ? "rgb(27, 58, 66)" : "rgb(232, 240, 241)");
+    await page.mouse.down();
+    await expect(bars).toHaveCSS("background-color", dark ? "rgb(36, 74, 82)" : "rgb(217, 230, 232)");
+    await expect(bars).toHaveCSS("color", dark ? "rgb(228, 240, 240)" : "rgb(16, 42, 48)");
+    await page.mouse.up();
+    for (const [index, color] of series.entries()) {
+      await expect(chart.locator(`.home-chart-bar.chart-${index + 1}`)).toHaveCSS("background-color", color);
+    }
+    await expect(table.locator("td:last-child").first()).toHaveCSS("font-variant-numeric", "tabular-nums");
+    await expect(page.locator(".home-savings-rate")).toHaveCSS("font-variant-numeric", "tabular-nums");
     expect((await new AxeBuilder({ page }).include("#overview").analyze()).violations).toEqual([]);
+    await chart.getByRole("button", { name: "Torta" }).click();
+  }
+
+  await page.getByRole("button", { name: "luglio 2026" }).press("Enter");
+  await picker.getByRole("spinbutton", { name: "Anno" }).fill("0001");
+  await picker.getByRole("button", { name: "Gennaio" }).click();
+  await picker.getByRole("button", { name: "Applica" }).click();
+  const previous = page.getByRole("button", { name: "Periodo precedente" });
+  await expect(previous).toBeDisabled();
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await expect(previous).toHaveCSS("background-color", scheme === "dark" ? "rgb(32, 56, 61)" : "rgb(231, 239, 240)");
+    await expect(previous).toHaveCSS("color", scheme === "dark" ? "rgb(133, 157, 161)" : "rgb(91, 112, 116)");
   }
 });
 
@@ -206,8 +261,8 @@ test("la dashboard sintetica è accessibile e responsive", async ({ page }) => {
 
     const positive = page.locator("#overview .financial-amount.is-positive").first();
     const negative = page.locator("#overview .financial-amount.is-negative").first();
-    await expect(positive).toHaveCSS("color", "rgb(117, 217, 180)");
-    await expect(negative).toHaveCSS("color", "rgb(255, 180, 171)");
+    await expect(positive).toHaveCSS("color", "rgb(111, 208, 169)");
+    await expect(negative).toHaveCSS("color", "rgb(240, 154, 141)");
 
     const navItems = page.locator(".mobile-nav-item");
     if (await navItems.first().isVisible()) {
@@ -236,10 +291,10 @@ test("il focus dei collegamenti Home resta sopra la navigazione mobile", async (
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
 
   for (const [theme, scheme, color] of [
-    ["light", "light", "rgb(22, 72, 216)"],
-    ["system", "light", "rgb(22, 72, 216)"],
-    ["dark", "dark", "rgb(238, 244, 255)"],
-    ["system", "dark", "rgb(238, 244, 255)"],
+    ["light", "light", "rgb(11, 93, 107)"],
+    ["system", "light", "rgb(11, 93, 107)"],
+    ["dark", "dark", "rgb(169, 228, 231)"],
+    ["system", "dark", "rgb(169, 228, 231)"],
   ] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.reload();

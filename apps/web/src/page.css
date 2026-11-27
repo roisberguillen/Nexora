@@ -6,6 +6,10 @@
   margin-top: 1rem;
 }
 
+#overview .home-kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(22rem, (100% - 1rem) / 2)), 1fr));
+}
+
 #overview .home-savings {
   grid-column: 1 / -1;
   min-width: 0;
@@ -13,10 +17,6 @@
 
 #overview .home-savings > article {
   min-height: 12rem;
-}
-
-#overview .home-savings > p {
-  margin: 0.5rem 0 0;
 }
 
 #overview .home-kpi-grid > *,
@@ -69,19 +69,11 @@
   white-space: normal;
 }
 
-:root[data-theme="dark"] #overview :is(.eyebrow, .text-action) {
-  color: var(--color-on-surface);
-}
-
 :root[data-theme="dark"] :is(#budgets, #loans, #investments) :is(.accounts-heading, .account-management-panel .panel-heading) .eyebrow {
   color: var(--color-on-surface);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] #overview :is(.eyebrow, .text-action) {
-    color: var(--color-on-surface);
-  }
-
   :root[data-theme="system"] :is(#budgets, #loans, #investments) :is(.accounts-heading, .account-management-panel .panel-heading) .eyebrow {
     color: var(--color-on-surface);
   }
@@ -686,16 +678,6 @@
 }
 
 @media (max-width: 48rem) {
-  :root[data-theme="dark"] #overview .text-action:focus-visible {
-    outline-color: var(--color-on-surface);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root[data-theme="system"] #overview .text-action:focus-visible {
-      outline-color: var(--color-on-surface);
-    }
-  }
-
   #overview .activity-table td[data-label="Importo"] {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2822,7 +2804,7 @@
 #overview :is(.home-period, .home-expense-chart) button { padding: 0.45rem 0.75rem; border: 1px solid var(--color-outline); border-radius: var(--radius-sm); background: var(--color-card); color: var(--color-on-surface); font: inherit; cursor: pointer; }
 #overview :is(.home-period, .home-expense-chart) button[aria-pressed="true"] { border-color: var(--color-primary); font-weight: 800; text-decoration: underline; }
 #overview .home-period button:disabled { opacity: 0.55; cursor: not-allowed; }
-#overview .home-period-popover { position: absolute; z-index: 20; top: 100%; left: 0; width: min(26rem, calc(100vw - 2rem)); padding: 1rem; background: var(--color-card); border: 1px solid var(--color-outline); box-shadow: var(--shadow-floating); }
+#overview .home-period-popover { position: absolute; z-index: 20; top: 100%; left: 0; width: min(26rem, calc(100vw - 2rem)); padding: 1rem; background: var(--color-card); border: 1px solid var(--color-outline); }
 #overview .home-period-popover input { max-width: 7rem; }
 #overview .home-period-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin-block: 0.75rem; }
 #overview .home-period-months button { min-width: 0; overflow-wrap: anywhere; }
@@ -2835,18 +2817,202 @@
 #overview .home-chart-bar { min-height: 1rem; min-width: 2px; }
 #overview .home-chart-pie { width: min(12rem, 80%); height: auto; }
 #overview .home-chart-key { display: inline-block; width: 0.75rem; height: 0.75rem; }
-#overview .chart-1 { background: #123b46; stroke: #123b46; }
-#overview .chart-2 { background: #0f6b55; stroke: #0f6b55; }
-#overview .chart-3 { background: #a94438; stroke: #a94438; }
-#overview .chart-4 { background: #5a6b70; stroke: #5a6b70; }
-:root[data-theme="dark"] #overview .chart-1 { background: #8cb8be; stroke: #8cb8be; }
-:root[data-theme="dark"] #overview .chart-2 { background: #6fd0a9; stroke: #6fd0a9; }
-:root[data-theme="dark"] #overview .chart-3 { background: #f09a8d; stroke: #f09a8d; }
-:root[data-theme="dark"] #overview .chart-4 { background: #c9d5d6; stroke: #c9d5d6; }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] #overview .chart-1 { background: #8cb8be; stroke: #8cb8be; }
-  :root[data-theme="system"] #overview .chart-2 { background: #6fd0a9; stroke: #6fd0a9; }
-  :root[data-theme="system"] #overview .chart-3 { background: #f09a8d; stroke: #f09a8d; }
-  :root[data-theme="system"] #overview .chart-4 { background: #c9d5d6; stroke: #c9d5d6; }
+#overview .chart-1 {
+  color: light-dark(#123b46, #8cb8be);
 }
+
+#overview .chart-2 {
+  color: light-dark(#0f6b55, #6fd0a9);
+}
+
+#overview .chart-3 {
+  color: light-dark(#a94438, #f09a8d);
+}
+
+#overview .chart-4 {
+  color: light-dark(#5a6b70, #c9d5d6);
+}
+
+#overview :is(.home-chart-bar, .home-chart-key) {
+  background: currentColor;
+}
+
+#overview .home-chart-segment {
+  stroke: currentColor;
+}
+
 @media (max-width: 25rem) { #overview .home-period-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* FR-014 colors inherit the app's color-scheme and stay within the ready Home. */
+.main-content:has(#overview),
+#overview {
+  background: light-dark(#f7fafa, #0b1e24);
+}
+
+#overview {
+  --color-surface-low: light-dark(#ffffff, #122c33);
+  --color-surface-high: light-dark(#e8f0f1, #1b3a42);
+  --color-card: light-dark(#ffffff, #122c33);
+  --color-on-surface: light-dark(#102a30, #e4f0f0);
+  --color-on-surface-muted: light-dark(#40565a, #b3c9c9);
+  --color-primary: light-dark(#123b46, #8cb8be);
+  --color-focus: light-dark(#0b5d6b, #a9e4e7);
+  --color-outline: light-dark(#a5bbbe, #49666b);
+  --color-success: light-dark(#0b5d4d, #79d2b7);
+  --color-success-container: light-dark(#e7f5ef, #17352f);
+  --color-warning: light-dark(#8a4b00, #f4c47a);
+  --color-warning-container: light-dark(#fff4db, #3a301f);
+  color: var(--color-on-surface);
+}
+
+#overview :is(.financial-amount, .kind-badge).is-positive {
+  color: light-dark(#0f6b55, #6fd0a9);
+}
+
+#overview :is(.financial-amount, .kind-badge).is-negative {
+  color: light-dark(#a94438, #f09a8d);
+}
+
+#overview .kind-badge:is(.is-positive, .is-negative) {
+  background: var(--color-card);
+}
+
+#overview :is(.dashboard-feedback[role="alert"], .dashboard-feedback[data-feedback="error"], #period-error) {
+  background: light-dark(#fdecea, #3a2223);
+  color: light-dark(#b42318, #ffb4ab);
+}
+
+#overview #period-error {
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+#overview .month-status.is-fuori-piano {
+  background: var(--color-warning-container);
+  color: var(--color-warning);
+}
+
+#overview :is(.month-status.is-nessun-budget, .empty-dashboard:has(#home-unavailable-title)) {
+  background: light-dark(#e7f3f7, #18333d);
+}
+
+#overview .month-status.is-nessun-budget {
+  color: light-dark(#075985, #8cc9e8);
+}
+
+#overview :is(.home-period button, .home-period input, .home-expense-chart button, .home-period-popover) {
+  border-color: light-dark(#55777d, #8aaeb3);
+}
+
+#overview .home-period input {
+  padding: 0.35rem 0.5rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  color: var(--color-on-surface);
+  font: inherit;
+}
+
+#overview :is(.home-period, .home-expense-chart) button {
+  min-height: 2.75rem;
+}
+
+#overview .primary-action {
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #0b1e24);
+}
+
+#overview :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):hover:where(:not(:disabled, [aria-pressed="true"], [aria-expanded="true"])) {
+  background: light-dark(#e8f0f1, #1b3a42);
+  color: var(--color-primary);
+}
+
+#overview :is(.home-period, .home-expense-chart) button:is([aria-pressed="true"], [aria-expanded="true"]) {
+  background: light-dark(#ddecee, #1f4650);
+}
+
+#overview :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):active:not(:disabled) {
+  background: light-dark(#d9e6e8, #244a52);
+  color: var(--color-on-surface);
+}
+
+#overview :is(.home-period button, .primary-action):disabled {
+  background: light-dark(#e7eff0, #20383d);
+  color: light-dark(#5b7074, #859da1);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+#overview :is(button, input, a):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+#overview .home-savings-rate,
+#overview .home-expense-chart td:last-child,
+#overview .dashboard-compact-list small,
+#overview .dashboard-analytics-grid .panel-meta,
+#overview .home-position {
+  font-variant-numeric: tabular-nums;
+}
+
+#overview .home-savings {
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+#overview .home-savings > article {
+  border: 0;
+  background: transparent;
+}
+
+#overview .home-savings > .home-savings-rate {
+  margin: 0;
+  padding: 0 1.5rem 1.5rem;
+  color: var(--color-on-surface-muted);
+}
+
+#overview .home-kpi-grid .metric-value {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+}
+
+#overview .home-savings .metric-value {
+  font-size: 2rem;
+  line-height: 2.375rem;
+}
+
+#overview :is(.home-kpi-grid, .home-modules-grid, .dashboard-analytics-grid, .home-expense-chart) {
+  margin-top: 1.5rem;
+}
+
+#overview .home-expense-chart :is(th, td, .financial-amount) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (min-width: 48rem) {
+  #overview .home-kpi-grid .metric-value {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+
+  #overview .home-savings .metric-value {
+    font-size: 2.25rem;
+    line-height: 2.625rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  #overview .home-kpi-grid .metric-value {
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+  }
+
+  #overview .home-savings .metric-value {
+    font-size: 2.75rem;
+    line-height: 3rem;
+  }
+}
