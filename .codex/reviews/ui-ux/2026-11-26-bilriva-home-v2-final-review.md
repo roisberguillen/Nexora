@@ -247,3 +247,26 @@ Il rendering a piccole dimensioni dipende dalla risoluzione della tavola.
 Le riserve e i checkpoint precedenti restano aperti.
 
 Verifica successiva: PWA offline OPFS e IndexedDB, 2 test Chromium superati. Avvio e packaging Tauri nativi e resa delle icone nei launcher rimangono da verificare.
+
+## Verifica asset Bilriva — 27 novembre 2026
+
+La tavola PNG originale è accessibile e resta l'unica fonte; variante C adottata.
+Gli asset rimangono derived from provided brand board — pending official vector
+master verification. Corretti gli angoli del contenitore delle icone e il fondo
+della versione compatta. Superati build e typecheck web, 12 test componenti,
+quattro combinazioni Chromium Light/Dark/System con axe, e due test PWA offline
+OPFS/IndexedDB. Installazione PWA effettiva e Windows Narrator restano NOT RUN.
+La conferma del branding nativo e del packaging dipende dalla prova isolata.
+
+La prova Tauri isolata ha usato un identificatore temporaneo distinto dalla
+produzione, ma il runner è terminato con
+TAURI_ISOLATION_FAILURE=test_database_not_observed. Avvio nativo, branding
+della finestra, persistenza SQLite e packaging restano non attestati.
+
+Ripetizione successiva: Tauri isolato ha compilato e osservato il database
+temporaneo. Dopo un iniziale stato di recupero, Riprova ha aperto la Home;
+seed sintetico e rilettura dopo reload sono riusciti. Finestra e nome
+accessibile risultavano BILRIVA. Runner: TAURI_ISOLATION_RESULT=verified.
+Il server sulla porta 5173 era già attivo. Packaging, icona effettiva di
+finestra/eseguibile e installazione PWA restano NOT RUN. Workbox esclude
+la vecchia icon.svg e una cache nuova contiene le icone Bilriva.

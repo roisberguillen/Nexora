@@ -71,6 +71,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: false,
         globPatterns: ["**/*.{css,html,ico,js,png,svg,wasm,woff2}"],
+        globIgnores: ["**/icon.svg"],
         navigateFallbackDenylist: [/^\/google-drive-oauth-bridge\.html(?:\?.*)?$/],
         navigateFallback: "index.html",
         skipWaiting: false,
