@@ -10,3 +10,9 @@ This log records changes to the context synchronization layer, not every product
 - Added governance rules to `AGENTS.md`.
 - No application logic, financial behavior, persistence contract or design token was changed.
 - Live synchronization with the ChatGPT project remains unavailable until a connector is approved.
+
+## 2026-11-30 — BILRIVA V2 technical reconciliation
+
+- Published the static/documentary audit of Home V2, Design System and BILRIVA rebranding.
+- Preserved all Home reservations, deferred Local Hub state and technical identifiers.
+- No application code, tests, builds or runtime evidence were changed or newly claimed.

@@ -9,6 +9,8 @@ This file records pointers and bounded facts only; it does not duplicate roadmap
 - Context validator: `node scripts/context-sync.mjs`.
 - Synchronization mode: repository-local, read-only validation; no automatic document mutation.
 - ChatGPT project connector: not configured; live project synchronization is not claimed.
+- Latest BILRIVA V2 audit: `.codex/reviews/ui-ux/2026-11-30-bilriva-v2-technical-reconciliation.md`,
+  PASS WITH RESERVATIONS; no application changes authorized in that step.
 
 The current Git branch and SHA are execution metadata and must be read from GitHub Actions or
 Git directly, not copied into this document.
