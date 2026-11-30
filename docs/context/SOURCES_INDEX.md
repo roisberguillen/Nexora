@@ -14,5 +14,6 @@ This index points to authoritative sources; it does not replace them.
 | Source map | [`docs/CURRENT_SOURCES.md`](../CURRENT_SOURCES.md) | source-selection authority |
 | Context pointers | `PROJECT_CONTEXT.md`, `PROJECT_STATE.md`, `CHANGE_LOG.md` | navigational context only |
 | Latest audit | [BILRIVA V2 technical reconciliation](../../.codex/reviews/ui-ux/2026-11-30-bilriva-v2-technical-reconciliation.md) | static/documentary evidence only |
+| Operational handoff | [`.codex/handoff/LATEST.md`](../../.codex/handoff/LATEST.md) | latest published operational report |
 
 Historical or archived documents are evidence only and do not override the sources above.

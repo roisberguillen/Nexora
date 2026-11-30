@@ -11,5 +11,6 @@ Authoritative product and architecture detail remains in [`docs/CURRENT_SOURCES.
 Approved decisions remain in [`docs/DECISIONS_LOG.md`](../DECISIONS_LOG.md) and [`docs/adr/`](../adr/).
 Current implementation facts remain in [`.codex/state/`](../../.codex/state/).
 
-Proposals, reservations and historical reports are not approvals. The ChatGPT project is not
-automatically synchronized by this repository because no connector is configured here.
+Proposals, reservations and historical reports are not approvals. Repository-backed operational
+handoffs are indexed in [`.codex/handoff/LATEST.md`](../../.codex/handoff/LATEST.md). This supports
+direct repository access and on-request retrieval; it does not claim continuous monitoring.

@@ -8,7 +8,8 @@ This file records pointers and bounded facts only; it does not duplicate roadmap
 - Repository ownership map: see [`.codex/state/repository-map.md`](../../.codex/state/repository-map.md).
 - Context validator: `node scripts/context-sync.mjs`.
 - Synchronization mode: repository-local, read-only validation; no automatic document mutation.
-- ChatGPT project connector: not configured; live project synchronization is not claimed.
+- Operational handoff: see [`.codex/handoff/LATEST.md`](../../.codex/handoff/LATEST.md). This is
+  repository-backed direct access/on-request retrieval; continuous monitoring is not claimed.
 - Latest BILRIVA V2 audit: `.codex/reviews/ui-ux/2026-11-30-bilriva-v2-technical-reconciliation.md`,
   PASS WITH RESERVATIONS; no application changes authorized in that step.
 

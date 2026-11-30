@@ -16,3 +16,9 @@ This log records changes to the context synchronization layer, not every product
 - Published the static/documentary audit of Home V2, Design System and BILRIVA rebranding.
 - Preserved all Home reservations, deferred Local Hub state and technical identifiers.
 - No application code, tests, builds or runtime evidence were changed or newly claimed.
+
+## 2026-12-01 — Permanent operational handoff
+
+- Added the repository-backed `.codex/handoff/` channel with immutable historical reports and a `LATEST.md` pointer.
+- Clarified direct repository access, on-request retrieval and the absence of continuous monitoring claims.
+- Recorded the BILRIVA Passes 1, 2, 2.1 and 2.2 as evidence with their existing reservations; no product mapping was approved.

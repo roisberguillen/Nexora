@@ -13,5 +13,6 @@ Skills are procedural guidance, not product decisions. The router selects the ap
 | `nexora-backup` | encrypted backup and restore |
 | `nexora-sync` | Local Hub and offline operation synchronization |
 | `nexora-security` | security-sensitive review and escalation |
+| `commit-and-push` | publish completed, explicitly authorized work to origin |
 
 The complete skill instructions remain in [`.codex/skills/`](../../.codex/skills/).

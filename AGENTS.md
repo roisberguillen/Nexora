@@ -23,6 +23,8 @@ marcare il task BLOCKED e fermare l'autopilot. Fermarsi anche per le stop condit
 6. Per attività che modificano stato, specifiche, decisioni o documentazione autorevole,
    usare `.codex/skills/nexora-context-sync` all'inizio, dopo modifiche significative e
    prima della chiusura. La skill indicizza le fonti senza trasformare proposte in decisioni.
+7. Per ogni rapporto operativo autorizzato, pubblicare il rapporto tramite `.codex/handoff/`;
+   il rapporto non equivale all'approvazione dell'attività descritta e non abilita avanzamenti.
 6. Per attività che modificano stato, specifiche, decisioni o documentazione autorevole,
    usare `.codex/skills/nexora-context-sync` all'inizio, dopo modifiche significative e
    prima della chiusura. La skill indicizza le fonti senza trasformare proposte in decisioni.

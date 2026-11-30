@@ -17,3 +17,6 @@ Usare questa mappa dopo il router; non aprire tutte le fonti per ogni task.
 
 Il mockup legacy non è una fonte. I riferimenti storici a destinazioni eliminate descrivono solo
 decisioni di esclusione e non autorizzano implementazioni operative.
+
+I rapporti operativi pubblicati sono indicizzati in `.codex/handoff/LATEST.md`. GitHub è la fonte
+condivisa per il recupero diretto dei rapporti; il monitoraggio continuo non è implicato.

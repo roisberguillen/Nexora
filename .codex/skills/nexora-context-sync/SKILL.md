@@ -23,5 +23,9 @@ Use this skill for documentation, specification, decision, roadmap, state or gov
    application code unless the user explicitly authorizes those actions.
 8. Never include credentials, tokens, personal financial data or private exports.
 
+For explicitly authorized operational handoffs, write immutable reports under `.codex/handoff/reports/`
+and update `.codex/handoff/LATEST.md`. Separate direct repository access and on-request retrieval
+from continuous monitoring; do not claim monitoring unless an external mechanism is configured.
+
 The repository validator is `node scripts/context-sync.mjs` and the read-only CI workflow is
 `.github/workflows/nexora-context-sync.yml`.

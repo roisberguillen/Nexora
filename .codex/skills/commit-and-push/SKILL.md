@@ -14,6 +14,10 @@ After completing and validating an implementation:
 5. Push the current branch to `origin` with upstream tracking when needed.
 6. Report the commit hash, branch, remote URL, pushed status, and checks executed.
 
+For an explicitly authorized documentation-only operational handoff, stage only the handoff report,
+pointer and directly related governance documentation. Preserve pre-existing unrelated changes and
+never stage them. If push fails, report `HANDOFF NOT PUBLISHED` and retain the local report.
+
 For Nexora, default to committing directly to `main` only when the user asked to publish the completed implementation. Otherwise use a task branch and open a draft PR following the GitHub publishing workflow.
 
 Never force-push, rewrite history, publish secrets, or commit generated ignored files.
