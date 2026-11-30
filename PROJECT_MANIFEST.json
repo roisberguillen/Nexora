@@ -2478,6 +2478,11 @@
       "sha256": "c7ad817b7587185d0cb1229813ffafbb6989bbe43d6bb91d4c2b45f68c42f83a"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-11-30-nexora-context-sync.md",
+      "size": 2737,
+      "sha256": "7f2e349fbdb11fa2f177d47811d15aa0203a2a3ca56d245dfd416447878f20b5"
+    },
+    {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
       "size": 1359,
       "sha256": "60ed2b9d6fb167afff0ab6f6b59d6c26de03bec920ba86a94333515432935b87"
@@ -4768,19 +4773,34 @@
       "sha256": "e13afbc3fea436579ef7e1ba8d391204766021fb47ddae8348739aedf4c3eef2"
     },
     {
+      "path": "docs/context/CHANGE_LOG.md",
+      "size": 613,
+      "sha256": "a770f83d5279185f5e5de53b34d6552966d0f2dc652521ed16ab6e29e7224183"
+    },
+    {
+      "path": "docs/context/PROJECT_CONTEXT.md",
+      "size": 955,
+      "sha256": "17378d7c1e03158d425fb4fff14068128b8855c745f9e05584f7f9e9ac57073e"
+    },
+    {
+      "path": "docs/context/PROJECT_STATE.md",
+      "size": 890,
+      "sha256": "79646b43dc0f06239b32bcf7e111030518c9a0284337497a478b75e3645e7c4a"
+    },
+    {
       "path": "docs/context/SKILLS_INDEX.md",
       "size": 806,
       "sha256": "f0f749f3902506bf28876000f81b1747fd834e5f70bc8d1d1bc51d5c2552a5dc"
     },
     {
       "path": "docs/context/SOURCES_INDEX.md",
-      "size": 1204,
-      "sha256": "35e039397d1c24f6d85897ad8c5e76b4b1e137f6f7c61358e40fbeb44542244d"
+      "size": 1313,
+      "sha256": "1fefb848345aabb3ec58957a252887974653f2c60d98c08096a5faf6ec448371"
     },
     {
       "path": "docs/CURRENT_SOURCES.md",
-      "size": 1339,
-      "sha256": "1cfbaea58f0806a7be1ad18868fabac443b42d9dabe52e3de02a862ae752d179"
+      "size": 1478,
+      "sha256": "c0555d90675dad0a493a1bbc83f3fcf22d08db87f0155b608373cb883e27fffd"
     },
     {
       "path": "docs/DATA_DELETION_MODEL.md",
@@ -6184,8 +6204,8 @@
     },
     {
       "path": "scripts/context-sync.mjs",
-      "size": 1066,
-      "sha256": "55862ee71363511f5dfd93f3fd0437db7070ba18ecc2ca454d406542f2b00a4c"
+      "size": 1164,
+      "sha256": "92010c411627c9d0f4cdbb78c885f921f14a4b8f70013dada1f4fa8a115957fa"
     },
     {
       "path": "scripts/doctor.mjs",

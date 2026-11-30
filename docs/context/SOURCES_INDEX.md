@@ -12,5 +12,6 @@ This index points to authoritative sources; it does not replace them.
 | Sync | [`docs/SYNC_SPEC.md`](../SYNC_SPEC.md), ADR 0016 | Local Hub and operation sync |
 | Codex state | [`.codex/state/`](../../.codex/state/) | task facts and evidence |
 | Source map | [`docs/CURRENT_SOURCES.md`](../CURRENT_SOURCES.md) | source-selection authority |
+| Context pointers | `PROJECT_CONTEXT.md`, `PROJECT_STATE.md`, `CHANGE_LOG.md` | navigational context only |
 
 Historical or archived documents are evidence only and do not override the sources above.

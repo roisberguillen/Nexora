@@ -2,7 +2,7 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
-const required = ["AGENTS.md", "docs/CURRENT_SOURCES.md", "docs/context/SOURCES_INDEX.md", "docs/context/SKILLS_INDEX.md", ".codex/skills/nexora-context-sync/SKILL.md"];
+const required = ["AGENTS.md", "docs/CURRENT_SOURCES.md", "docs/context/PROJECT_CONTEXT.md", "docs/context/PROJECT_STATE.md", "docs/context/CHANGE_LOG.md", "docs/context/SOURCES_INDEX.md", "docs/context/SKILLS_INDEX.md", ".codex/skills/nexora-context-sync/SKILL.md"];
 const failures = [];
 for (const relative of required) {
   try { await access(path.join(root, relative)); } catch { failures.push(`missing required source: ${relative}`); }

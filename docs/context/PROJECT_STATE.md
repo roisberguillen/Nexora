@@ -1,0 +1,14 @@
+# Nexora Project State
+
+This file records pointers and bounded facts only; it does not duplicate roadmap evidence.
+
+- Active Codex task: see [`.codex/state/current-task.md`](../../.codex/state/current-task.md).
+- Roadmap status: see [`.codex/state/roadmap-progress.md`](../../.codex/state/roadmap-progress.md).
+- Test evidence: see [`.codex/state/test-evidence.md`](../../.codex/state/test-evidence.md).
+- Repository ownership map: see [`.codex/state/repository-map.md`](../../.codex/state/repository-map.md).
+- Context validator: `node scripts/context-sync.mjs`.
+- Synchronization mode: repository-local, read-only validation; no automatic document mutation.
+- ChatGPT project connector: not configured; live project synchronization is not claimed.
+
+The current Git branch and SHA are execution metadata and must be read from GitHub Actions or
+Git directly, not copied into this document.

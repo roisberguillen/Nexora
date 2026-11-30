@@ -56,3 +56,10 @@ project synchronization is not claimed. The workflow validates repository contex
 P0 aperti: Nessuno
 P1/P2 aperti: Nessuno nel perimetro; sincronizzazione live del progetto ChatGPT non configurata.
 Esito: PASS
+
+## Completamento della struttura documentale
+
+Sono stati aggiunti `PROJECT_CONTEXT.md`, `PROJECT_STATE.md` e `CHANGE_LOG.md` come indici
+di contesto navigazionali. Non duplicano roadmap, decisioni o test evidence e non contengono
+SHA autodescrittivi. Il validator ora verifica otto fonti richieste. Nessuna superficie UI,
+logica finanziaria o persistenza è stata modificata.
