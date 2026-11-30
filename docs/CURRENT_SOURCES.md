@@ -13,6 +13,7 @@ Usare questa mappa dopo il router; non aprire tutte le fonti per ogni task.
 | Backup | ADR 0011, 0015 e 0018 | file `.nexora` e cartella Google Drive scelta dall'utente |
 | Local Hub e sync | ADR 0016 | specifiche sync correnti; separato dal backup |
 | Lavoro Codex | `../AGENTS.md`, `.codex/orchestration/routing-policy.yaml` | skill e stato `.codex` pertinenti |
+| Indici di contesto | `context/SOURCES_INDEX.md`, `context/SKILLS_INDEX.md` | indici verificabili; non sostituiscono le fonti normative |
 
 Il mockup legacy non è una fonte. I riferimenti storici a destinazioni eliminate descrivono solo
 decisioni di esclusione e non autorizzano implementazioni operative.

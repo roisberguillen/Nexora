@@ -1,0 +1,35 @@
+name: Nexora Context Sync
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main, "codex/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: context-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+      - name: Validate context indexes
+        run: node scripts/context-sync.mjs
+      - name: Write execution summary
+        run: |
+          {
+            echo "## Nexora context sync"
+            echo "- Event: ${{ github.event_name }}"
+            echo "- Branch/ref: ${{ github.ref }}"
+            echo "- Received SHA: ${{ github.sha }}"
+            echo "- Mode: read-only"
+          } >> "$GITHUB_STEP_SUMMARY"

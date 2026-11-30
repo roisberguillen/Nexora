@@ -20,6 +20,12 @@ marcare il task BLOCKED e fermare l'autopilot. Fermarsi anche per le stop condit
 4. Per attività UI usare `docs/ux/MOCKUP_INTEGRATION.md` e il mockup Stitch ufficiale registrato
    nell'ADR 0019. Il mockup legacy è escluso.
 5. Leggere soltanto ADR e skill pertinenti al task classificato.
+6. Per attività che modificano stato, specifiche, decisioni o documentazione autorevole,
+   usare `.codex/skills/nexora-context-sync` all'inizio, dopo modifiche significative e
+   prima della chiusura. La skill indicizza le fonti senza trasformare proposte in decisioni.
+6. Per attività che modificano stato, specifiche, decisioni o documentazione autorevole,
+   usare `.codex/skills/nexora-context-sync` all'inizio, dopo modifiche significative e
+   prima della chiusura. La skill indicizza le fonti senza trasformare proposte in decisioni.
 
 ## Regole operative
 - Lavorare per milestone e vertical slice.

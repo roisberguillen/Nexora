@@ -3,6 +3,1211 @@
   "version": "1.0.4",
   "files": [
     {
+      "path": ".agents/skills/banner-design/references/banner-sizes-and-styles.md",
+      "size": 4993,
+      "sha256": "c8906fb1073a576ee8c680d9bc8586249cbc4ed36690da960d65a1c9c37143b7"
+    },
+    {
+      "path": ".agents/skills/banner-design/SKILL.md",
+      "size": 8326,
+      "sha256": "913d9c4b2a3b405d638d50131e0dd3fe2787c839423d79287b7858ac29255acc"
+    },
+    {
+      "path": ".agents/skills/brand/references/approval-checklist.md",
+      "size": 4245,
+      "sha256": "4bf8549687f53a7b9684005b4b87de93c26f018e00609b4c506a5812abd13d20"
+    },
+    {
+      "path": ".agents/skills/brand/references/asset-organization.md",
+      "size": 5110,
+      "sha256": "de98123417e9c5a1cc71a78131bba979c4c8ed2e5289e6c7a7f166576e488101"
+    },
+    {
+      "path": ".agents/skills/brand/references/brand-guideline-template.md",
+      "size": 3572,
+      "sha256": "392db8cf10fef492221c15a86e68590074bf5716de1f2982f41c01fbe30567cc"
+    },
+    {
+      "path": ".agents/skills/brand/references/color-palette-management.md",
+      "size": 4254,
+      "sha256": "c429298ffe3955edb8b22c9f51426fef75e83d02848cd4300e89c0d3fc34b44a"
+    },
+    {
+      "path": ".agents/skills/brand/references/consistency-checklist.md",
+      "size": 1926,
+      "sha256": "56d8b2d4852cda11e600adec4b9dd68fc89a1b8265382359953bec5c5e5e2c36"
+    },
+    {
+      "path": ".agents/skills/brand/references/logo-usage-rules.md",
+      "size": 5464,
+      "sha256": "044c5ddf30cfe0eea047451cfce6ea654939198ffdd8968a19161c97066a5a26"
+    },
+    {
+      "path": ".agents/skills/brand/references/messaging-framework.md",
+      "size": 1763,
+      "sha256": "24b2500a72867b55dd10f4bf359178b0eb347fddd852659ce47b69d9f597d4e6"
+    },
+    {
+      "path": ".agents/skills/brand/references/typography-specifications.md",
+      "size": 5042,
+      "sha256": "921c3d9e6ddfde2677b9a3e32eee94c7922f54f22c1f380c5ed2eb25a7d5bfa9"
+    },
+    {
+      "path": ".agents/skills/brand/references/update.md",
+      "size": 3365,
+      "sha256": "537cb55ebe260e1de127bd6288b19d8d7b15b6c893545442a58b739cbd342b37"
+    },
+    {
+      "path": ".agents/skills/brand/references/visual-identity.md",
+      "size": 1884,
+      "sha256": "63f0cfc5d95403d8e12aca4d839cc28471515574d9a431334bfbb96c15407c31"
+    },
+    {
+      "path": ".agents/skills/brand/references/voice-framework.md",
+      "size": 1997,
+      "sha256": "08c15ac79f81cd964c5efbe593131b61a093c7e1b060d5dd28b17f3cc5b331fb"
+    },
+    {
+      "path": ".agents/skills/brand/scripts/extract-colors.cjs",
+      "size": 9328,
+      "sha256": "36d21f3905e5762cfc8054b3f3b7276f6bc656884fe57c6bfa539526044778ed"
+    },
+    {
+      "path": ".agents/skills/brand/scripts/inject-brand-context.cjs",
+      "size": 9677,
+      "sha256": "5b98abdeb5c636f247102cd235f1d3421db7a4de53fd853360feaa0c471b5c96"
+    },
+    {
+      "path": ".agents/skills/brand/scripts/sync-brand-to-tokens.cjs",
+      "size": 9545,
+      "sha256": "390a760570fdba6d6ecfdfd8907fc802b64659b6178f8920349b0c6a2c822106"
+    },
+    {
+      "path": ".agents/skills/brand/scripts/tests/test_sync_brand_to_tokens.py",
+      "size": 1970,
+      "sha256": "0ace0cf7c6a8c12c0b9154f317e847b1084eb00b065b6f22431e37b7c7e948d6"
+    },
+    {
+      "path": ".agents/skills/brand/scripts/validate-asset.cjs",
+      "size": 10173,
+      "sha256": "4546c9109fb0f4f767426508cb29e60d02b301f8897cf16d8e378b7ce9d997fc"
+    },
+    {
+      "path": ".agents/skills/brand/SKILL.md",
+      "size": 2939,
+      "sha256": "6a450ee1a83a403d47cec2ede9030feb60a67a81fc425d2406e975339313bd44"
+    },
+    {
+      "path": ".agents/skills/brand/templates/brand-guidelines-starter.md",
+      "size": 6638,
+      "sha256": "d157a57b15f0b458c79636d11de42f3c89f03d8c0bbea1bdd3cf1c3542b2140d"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/BILRIVA-INTEGRATION.md",
+      "size": 2663,
+      "sha256": "e021223efd353236d6d7b8e58739d947cc858b12f58162eca78fb0fcc25aa905"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/accessibility.md",
+      "size": 1596,
+      "sha256": "1cb43ec768e800e31b8017d90a0ba0c050e3bc94d027cb2cac32c4b4834f1c0d"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/anti-checklist.md",
+      "size": 12417,
+      "sha256": "f9c5a255a98cc790b7e6190ee8653d4c3ef00ce096f0b93c9d3fe1e9ffb44f32"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/audit-checklist.md",
+      "size": 5148,
+      "sha256": "42dfa5637766c6868aea875b24b7ceab8a156ea91b79c0cf7233579992b46f4d"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/creation-gotchas.md",
+      "size": 2944,
+      "sha256": "c9869ee6f62ad53fd726ddef8ae0434259b104469ad2f84019bf6cb48540c07b"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/demo-shell.html",
+      "size": 13645,
+      "sha256": "a8434c6cd5e3738e3f223478c34c20f3224a380ce9b67525b3dc763431f69fd9"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/emil-kowalski.md",
+      "size": 6039,
+      "sha256": "aa0e77771a352fcecff8cd64b790ec8ec09a07befdbb2de145bb80d7755bd071"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/jakub-krehel.md",
+      "size": 4559,
+      "sha256": "7c996dbbe830f7dcebbf76ea46efcd1583ca5265db2f76291de5974674f43b51"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/jhey-tompkins.md",
+      "size": 5778,
+      "sha256": "dfcc542d5b86275bb24ab72a9feacc973927925c4f50dc2e4918a915df2e5a59"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/motion-cookbook.md",
+      "size": 16794,
+      "sha256": "1be5919557a16a0a85abfc74a3cca2181f23df16d960a38b8838d211f5408e27"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/output-format.md",
+      "size": 18386,
+      "sha256": "5c0f0f8adc1ff2a858666af592647e4889347c0a09a2105e7ac49645ae6ffde2"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/performance.md",
+      "size": 2005,
+      "sha256": "f82512adc9aca4de7b880f26a5ba4b487a839d9e85ead9be0acac80d52aedb2a"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/references/report-template.html",
+      "size": 63449,
+      "sha256": "08eaa17fa53ae9cff8554a04d253567ea9c9ec39d405d600ecb436bb2489392b"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/SKILL.md",
+      "size": 6838,
+      "sha256": "599f42dbf011df38f3fcaf1497533af447d91cf97443b92439455af103c25b2e"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/workflows/audit.md",
+      "size": 12336,
+      "sha256": "a570e7e112781b949da9ce5c1b3934b7c8a3128cc9cb96198293959e97a64d68"
+    },
+    {
+      "path": ".agents/skills/design-motion-principles/workflows/create.md",
+      "size": 4142,
+      "sha256": "8560fdf2476eeb783b7cf70feb750f5ab743fa644bb0d486388b762868785282"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-backgrounds.csv",
+      "size": 1038,
+      "sha256": "d1bb701b87bef493d72974d6fac1087c8ba4e2df14185fe3e0c36a13fe35f3d1"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-charts.csv",
+      "size": 8631,
+      "sha256": "12ef876cd76e67a6553444bfa2ebf1d5d4d6216289d34db052a6e87421135033"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-color-logic.csv",
+      "size": 877,
+      "sha256": "ea68c737075f1615b2a7e461e2878c06bfe8f803dcabfbcc2977ffe5f9ec9ded"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-copy.csv",
+      "size": 6427,
+      "sha256": "43152937a0e598b3fbfdd418684311c105d44e3c5b333703ddb0b8cb28e40658"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-layout-logic.csv",
+      "size": 981,
+      "sha256": "26b5b75782d5aba89836c0479acd3111cc69b67853db9c2259b30ac1e966bc62"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-layouts.csv",
+      "size": 8760,
+      "sha256": "95d558c1b7d2552d7a75402dc68facbd16125e574985851db5729d1145e14896"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-strategies.csv",
+      "size": 8232,
+      "sha256": "f656be0ab0b3a85fa7fc74202e9701a7236220412d67d5f63eb6dbb100bb2639"
+    },
+    {
+      "path": ".agents/skills/design-system/data/slide-typography.csv",
+      "size": 735,
+      "sha256": "b96cd11dd4ff1dea8a9454b0b9e898e7f82f9243182f8f237af1f2c9b8824ce5"
+    },
+    {
+      "path": ".agents/skills/design-system/references/component-specs.md",
+      "size": 6914,
+      "sha256": "b265d979a741dd748d4e595e6898ae430faeef4f6d13d7a634fa6241b91d2da4"
+    },
+    {
+      "path": ".agents/skills/design-system/references/component-tokens.md",
+      "size": 4986,
+      "sha256": "e27f8f5999badee425c98235eabbd2cb3ebe2a1a364766d5c7a6b3134ceaaec8"
+    },
+    {
+      "path": ".agents/skills/design-system/references/primitive-tokens.md",
+      "size": 4562,
+      "sha256": "91e6caa12646c08c8aadf8e09399aed65760a25c8d80595936d81a9131118fc3"
+    },
+    {
+      "path": ".agents/skills/design-system/references/semantic-tokens.md",
+      "size": 4245,
+      "sha256": "97e16d8061bbc22e82b51966a7015e3fc990932902e4647843506669a1cdebcc"
+    },
+    {
+      "path": ".agents/skills/design-system/references/states-and-variants.md",
+      "size": 4771,
+      "sha256": "8dacb95d57d4bb37d8a99cc55515ff26da272056f837d29abc74aedcaa3ba104"
+    },
+    {
+      "path": ".agents/skills/design-system/references/tailwind-integration.md",
+      "size": 5633,
+      "sha256": "6d01092db1479dbd2060567b4232bb2b4bc16e89730ab07e1f87a3e7f5c406b9"
+    },
+    {
+      "path": ".agents/skills/design-system/references/token-architecture.md",
+      "size": 5365,
+      "sha256": "925f4049c4c4313d9fd5df98cdfd52004112aca49fba1664ad85e76bc9dce4d3"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/embed-tokens.cjs",
+      "size": 2558,
+      "sha256": "23a9ce214e3c0d2fb4c5442b3bf1222c66721f7988a181ab29dcb549a5e5f511"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/fetch-background.py",
+      "size": 12287,
+      "sha256": "cecedad0a9054e6e65f31ab7ba7d07eb6af2179e237c5632bc962dad69fd6d66"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/generate-slide.py",
+      "size": 28595,
+      "sha256": "0463c98efea54870816925015fe5819e42a29aaba57408c2c38bacb33e2605b9"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/generate-tokens.cjs",
+      "size": 4968,
+      "sha256": "aac8a0f4ec4dccf0d371f9ee5a9111e44977bb0cad7e40a3754aba5571aa1231"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/html-token-validator.py",
+      "size": 11894,
+      "sha256": "9556a65e7aacda23388478294ee9a5cb84b315d964fbbf754aa0dcdbcfee58e6"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/search-slides.py",
+      "size": 9210,
+      "sha256": "fded9548bc1bbe1303da67fabe34006c6a7c57934c9d171ea3dc3eb5f6eee010"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/slide_search_core.py",
+      "size": 14756,
+      "sha256": "2464050ae338eb50728086046b644845fa7ae943f32efead3908fdbe1473edbe"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/slide-token-validator.py",
+      "size": 973,
+      "sha256": "66da5da5e8e659d405a89b342e13dd1e469e79726c46002d9d2368c3c7aaf945"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/tests/test_validate_tokens.py",
+      "size": 1619,
+      "sha256": "a32f34a9e89542a341b6ff3ee4392494b48dea622b22b99652d3cf0c1a1ee966"
+    },
+    {
+      "path": ".agents/skills/design-system/scripts/validate-tokens.cjs",
+      "size": 5942,
+      "sha256": "65f03a29290b9029d8cc27537701f226de7bcffc303b3bc361648fadfa09b77d"
+    },
+    {
+      "path": ".agents/skills/design-system/SKILL.md",
+      "size": 6875,
+      "sha256": "655468bb723a6bc9d17fcb09a6a005e10e313d63b879f4d74fb2abdc3041ae3f"
+    },
+    {
+      "path": ".agents/skills/design-system/templates/design-tokens-starter.json",
+      "size": 7184,
+      "sha256": "5444f477b06bab9c72e2cc289d4a9104efef653391c9639972bcb712d5f2d81e"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/assets/app.css",
+      "size": 15918,
+      "sha256": "16518c3a999fb81b2698137f1f743128c189272e8b1d411c4b02598c6755b67f"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/assets/base.css",
+      "size": 6520,
+      "sha256": "aa6ea21613c79e06e06dea3d33200c78590c89b0346bb976ec07947bb45ceafa"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/assets/base.js",
+      "size": 2162,
+      "sha256": "8d50416125596b84c0083d5d5ffba09add57db4b06cbf0eedac2d4999b7653bc"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/assets/charts.js",
+      "size": 58705,
+      "sha256": "89071120bd09eb276d9e568bab433ed035ea8b3a1b72750a1fa204a63e3d4ab4"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/assets/scenes/stage.css",
+      "size": 1141,
+      "sha256": "b5c587dac45ac6fcc34ae7cb4aa2b3e43797b2ef5d71fd32b48483bda3fca3e0"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/assets/scenes/stage.js",
+      "size": 7522,
+      "sha256": "3012ade75e01a9c0c81b5835a60e9ade965ed310cd58d85a7ad10e4ed4a1ad16"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/BILRIVA-INTEGRATION.md",
+      "size": 1794,
+      "sha256": "d97d0564d63ae87c753dca4eb1cabd9e67ae9f29304f1a79537aae03656e9fc4"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/evals/evals.json",
+      "size": 8198,
+      "sha256": "df0ee2a248cd5445c0e1600eb095dc0d43dd312f5b4bb4316a78471ae0d22a74"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/app.json",
+      "size": 74229,
+      "sha256": "3678ccbe1e8d05feff6d4f07fa16a0d610aefeea5e697e842a876713ba763cf5"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/directions.json",
+      "size": 61466,
+      "sha256": "d71e3824af33a92d9e1ca543e17f80baa5b7a30c815df5125cfe3300a14892c1"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/heroes.json",
+      "size": 108240,
+      "sha256": "98d5e01104412a5fb27936f9c686f3bc0a5f76ce0793186d3de46b982c65b172"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/motions.json",
+      "size": 9033,
+      "sha256": "51815dd09a823c829897f99ed9ea7dc5c35bd305ac989b8a0632ea6d42a3f08b"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/palettes.json",
+      "size": 34753,
+      "sha256": "a14be9f45baba848c53436f4aa44eb4f1925ad3e232c5d1dcddf4f565661a525"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/photos.json",
+      "size": 160632,
+      "sha256": "8fc3b76bca90f44675bd99d99bb4ce95b0756c6c5d4141b7e917d11d90e61520"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/sections.json",
+      "size": 276146,
+      "sha256": "7c2c8a470a22501176948661f803434db8c542a511281752c717252de80c1ad8"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/sites.json",
+      "size": 869073,
+      "sha256": "a2bc4d0cff8ebff481f0dfd4879c106d5e1e16cb3122f9ab3702184a5e1f3502"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/library/type.json",
+      "size": 82290,
+      "sha256": "01a36c53c4398f48ff945b0f31a256281c1c0c1075729747c11bec70867b6232"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/README.md",
+      "size": 5345,
+      "sha256": "5e33fd716b3e1ffaca9340f645d44c193f9b446107fa67f0cce498d33025672c"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/app-screens.md",
+      "size": 85358,
+      "sha256": "55e937ec30de605b53a11310b446f328a3ce7403de24fff008920a00be1a5ed4"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/colour.md",
+      "size": 6853,
+      "sha256": "6556bcc7eed48b7bc2d0d281c28bf57c1b75e94d7ca0bde49f5d9df8c6a09351"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/copy.md",
+      "size": 9436,
+      "sha256": "676edbe75d5f3cfd8a793010ea9f730525ae074b231a674c2426264d3398262e"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/critique.md",
+      "size": 11157,
+      "sha256": "9c2f4392674530b3f02ac529fba53d82ab37b85f401c4c1989fbe98d6217f0b4"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/imagery.md",
+      "size": 51025,
+      "sha256": "518def6b2c643b295e13e66b09b66f2e3fc1421d3cf6c7dbb1dc749097ad2ad9"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/layout.md",
+      "size": 18315,
+      "sha256": "40080640719b07737afb94a8868afef87767a1ab4892814d9b6882e2d283453b"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/motion.md",
+      "size": 55400,
+      "sha256": "79f94d8469898d2bf6186c198ad86ddf691a67c6536eaec36a4ec101285d9a37"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/research.md",
+      "size": 24262,
+      "sha256": "83433646a352cae588591e05bc0a75fe1deadff55ede8851bc8dd5dd483adfc5"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/scenes.md",
+      "size": 9817,
+      "sha256": "733ac7258a1a28f2f6ae8205bc36ba66c563594ad0a2e2f829c5eaaba3199a61"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/tells.md",
+      "size": 7420,
+      "sha256": "8e6de4411c43d3108f832b3f33bb1a2a838148a72b92a176df893b67d99a0da9"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/references/type.md",
+      "size": 8495,
+      "sha256": "6353ff1d0ce2f9913628c88fbcb7dad3cc3877e61196848bce99e33a17d20611"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/assets.mjs",
+      "size": 64522,
+      "sha256": "b4b4b99b5634735f5a0b4213169cda5240ee6bbed8ed8042ad1bcf2b6607c1fa"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/draw.mjs",
+      "size": 54140,
+      "sha256": "6c2047d207d2400d3b099956dfe2ac306203b614246e66bc8760212a7f797dbf"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/inspect.mjs",
+      "size": 27839,
+      "sha256": "9482c546288d4d5c738a915905959e99394551ec27bc202ed443af12a02bd1f7"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/lib/app-draw.mjs",
+      "size": 14715,
+      "sha256": "aa0802d341d19b53ec14ec21746e428be49a8ec3ed7b30253194105fc18a8df6"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/lib/cdp.mjs",
+      "size": 11920,
+      "sha256": "320fb75c6454a97b88458e5c33559a1188042aa0041bd5eff53455900236c88a"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/lib/probe.mjs",
+      "size": 81280,
+      "sha256": "c14fd0bed7727855a1f3fcf5ade945fba97f314562fd7430354168b2da25433b"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/lib/rules.mjs",
+      "size": 37284,
+      "sha256": "5de058543b3bd6f3dd2f85ff1c1e5e1f91918ba9f4454e7ee0b8934c607982f9"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/lint.mjs",
+      "size": 11747,
+      "sha256": "05f2fae2f56fc051b539cdbacb43a6f78fbbfb9644bb74aa11be472ff12dcaf5"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/scripts/scenes.mjs",
+      "size": 8980,
+      "sha256": "234ec582e2b841457c33033feeeba8535f9ac285495a74d08dc533a1566c90d5"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/SKILL.md",
+      "size": 38458,
+      "sha256": "d955dae4ba8ab2d994f4bb06b4bf412a1d9875433a8597939c391f4bae91dd7a"
+    },
+    {
+      "path": ".agents/skills/design/data/cip/deliverables.csv",
+      "size": 13385,
+      "sha256": "229912f35c2f5a790508ddd62270cc7a92a84694027025ea5a30f1fb5ba84b70"
+    },
+    {
+      "path": ".agents/skills/design/data/cip/industries.csv",
+      "size": 4935,
+      "sha256": "729b1dea6d6f39b0bc22a1e659584e7ca5cead75841146d599c9f8dc00d4da46"
+    },
+    {
+      "path": ".agents/skills/design/data/cip/mockup-contexts.csv",
+      "size": 5205,
+      "sha256": "15d61cef16e6746d5aa665976f4de8074fedb64bfc5c7313a40eec1112a1d499"
+    },
+    {
+      "path": ".agents/skills/design/data/cip/styles.csv",
+      "size": 5967,
+      "sha256": "4e7f9e209bc90b60df62fd9843a1a73b365e54161dbd820b82817a8e512af4c4"
+    },
+    {
+      "path": ".agents/skills/design/data/icon/styles.csv",
+      "size": 2250,
+      "sha256": "a4aa7d326ffe1e50961eb70e25a6351f45c0247cd245461fa1a27cdc72f903b4"
+    },
+    {
+      "path": ".agents/skills/design/data/logo/colors.csv",
+      "size": 10674,
+      "sha256": "d60218f0705bb0f0b892a10468a5c8d9a44eef3d0262ef8df8970ba3fbab567a"
+    },
+    {
+      "path": ".agents/skills/design/data/logo/industries.csv",
+      "size": 13274,
+      "sha256": "e58dda4b9d28851f70914f82c1d2a2cff626a991ca41076f64122f33cc8a6525"
+    },
+    {
+      "path": ".agents/skills/design/data/logo/styles.csv",
+      "size": 13678,
+      "sha256": "ea08bdfb7aa557f08d1b6299222423f948700f8e4029321acb58c8f83197bdf2"
+    },
+    {
+      "path": ".agents/skills/design/references/banner-sizes-and-styles.md",
+      "size": 4993,
+      "sha256": "c8906fb1073a576ee8c680d9bc8586249cbc4ed36690da960d65a1c9c37143b7"
+    },
+    {
+      "path": ".agents/skills/design/references/cip-deliverable-guide.md",
+      "size": 1735,
+      "sha256": "1424e120b967288e2334f24fcfa5cdc7f238420326a7444f4c5597efecfabc41"
+    },
+    {
+      "path": ".agents/skills/design/references/cip-design.md",
+      "size": 4589,
+      "sha256": "47a3b2e445bc07185edd0cd24ba8a417229baf86717dcdff7c4e403adbceb3f1"
+    },
+    {
+      "path": ".agents/skills/design/references/cip-prompt-engineering.md",
+      "size": 2493,
+      "sha256": "4bf3a0c858f38c230e43e872857b72d9eb692e066e8de5920da75aac733e753c"
+    },
+    {
+      "path": ".agents/skills/design/references/cip-style-guide.md",
+      "size": 2357,
+      "sha256": "f3e15408cd981e93804440c1159c12e02d001bc37a3945f455b3fc13729ed4e1"
+    },
+    {
+      "path": ".agents/skills/design/references/design-routing.md",
+      "size": 5826,
+      "sha256": "32914a913f4f20d4cb1e497e5a87cfc04b71af4e6d75db72ecf50e4f060201c8"
+    },
+    {
+      "path": ".agents/skills/design/references/icon-design.md",
+      "size": 4343,
+      "sha256": "39281931d070918b4e51ecd71054da99493cabe06a07dfa8f1f682e48637c83f"
+    },
+    {
+      "path": ".agents/skills/design/references/logo-color-psychology.md",
+      "size": 3341,
+      "sha256": "3fd0e93e24c3b2ea7f3be778e8f2d03b1c62c7c6eab3ade478c8fca332bff287"
+    },
+    {
+      "path": ".agents/skills/design/references/logo-design.md",
+      "size": 3163,
+      "sha256": "2e845fe165c845fd9582c1d74204fa31de607380982a6ea0b5f8db4e293afa3a"
+    },
+    {
+      "path": ".agents/skills/design/references/logo-prompt-engineering.md",
+      "size": 4314,
+      "sha256": "e50f55bf323263eb27b4cd4c5172383a787fb894581d5d2befb3f6e0180b253e"
+    },
+    {
+      "path": ".agents/skills/design/references/logo-style-guide.md",
+      "size": 3435,
+      "sha256": "611baa841eedab101f45c113c6bfbd4d7e16e859c9d6ebd2cf941827a6e8dd15"
+    },
+    {
+      "path": ".agents/skills/design/references/slides-copywriting-formulas.md",
+      "size": 2604,
+      "sha256": "03733d5916ab771834745550045b736deeb94a08226f2b200f7953009c35b219"
+    },
+    {
+      "path": ".agents/skills/design/references/slides-create.md",
+      "size": 153,
+      "sha256": "792d647a5d4f87d765cf417f7ac54dd0b2fc4d229cc23ea9df56282d4c1ee086"
+    },
+    {
+      "path": ".agents/skills/design/references/slides-html-template.md",
+      "size": 9004,
+      "sha256": "fd5b051a37365fc6059c75bb388ec6f64daf1bd9ae938b287b6d762dc83c0c35"
+    },
+    {
+      "path": ".agents/skills/design/references/slides-layout-patterns.md",
+      "size": 3691,
+      "sha256": "0a967ca3bd829d3234e6f1802bade6c76447fabbaddbc8117c41adbae7dfb6df"
+    },
+    {
+      "path": ".agents/skills/design/references/slides-strategies.md",
+      "size": 2715,
+      "sha256": "27ee3e53ffa0ea679ec83ebeacb0bcfbce498df57277e99f574b9c139dc44286"
+    },
+    {
+      "path": ".agents/skills/design/references/slides.md",
+      "size": 1742,
+      "sha256": "5630d5daec947ff58ab1ac97c7a1ee77a21cf6f5dce5155535b65d291691979f"
+    },
+    {
+      "path": ".agents/skills/design/references/social-photos-design.md",
+      "size": 11251,
+      "sha256": "2544c143ff3a4471a775e2271797a3871480f94de91b267178da92e8952192a0"
+    },
+    {
+      "path": ".agents/skills/design/scripts/cip/core.py",
+      "size": 8062,
+      "sha256": "78a78a51f12d2382b2854414df395dc62b68532626ef724ddd5de713507911e4"
+    },
+    {
+      "path": ".agents/skills/design/scripts/cip/generate.py",
+      "size": 19430,
+      "sha256": "2745040c9b534cf4113d2f7f4d7a52bc96a9fbfa12204c4f8460be4e15449069"
+    },
+    {
+      "path": ".agents/skills/design/scripts/cip/render-html.py",
+      "size": 13941,
+      "sha256": "a49a89a017ea4a2c492438055f05dfba3dfb4f91563f5f913359939beeaeccab"
+    },
+    {
+      "path": ".agents/skills/design/scripts/cip/search.py",
+      "size": 4524,
+      "sha256": "6619fbbe71983003a858c5eb79bc59c607b342610a1178b6976c687c2932161b"
+    },
+    {
+      "path": ".agents/skills/design/scripts/icon/generate.py",
+      "size": 17151,
+      "sha256": "1a6be99dc233f6d9f8b558c26148203418be5b47c677cd83e48e41e78e38780c"
+    },
+    {
+      "path": ".agents/skills/design/scripts/logo/core.py",
+      "size": 6023,
+      "sha256": "4f8b36ffe538e5995d0e0b740053a0899a1adf445ffdf484bd47f94e71ade8d0"
+    },
+    {
+      "path": ".agents/skills/design/scripts/logo/generate.py",
+      "size": 14630,
+      "sha256": "6e4358f21cd85fec51c8d01b03e3696d6db180815309d7e10a19c623d4d4462c"
+    },
+    {
+      "path": ".agents/skills/design/scripts/logo/search.py",
+      "size": 4745,
+      "sha256": "693b3a1824831f120d4c60ed72477847604da1f6b654343381f8e9d3800a28f2"
+    },
+    {
+      "path": ".agents/skills/design/SKILL.md",
+      "size": 12322,
+      "sha256": "413f4ab913d07f7fd92acbadc25d71aad63443be0c40d11234944aea688603b6"
+    },
+    {
+      "path": ".agents/skills/slides/references/copywriting-formulas.md",
+      "size": 2604,
+      "sha256": "03733d5916ab771834745550045b736deeb94a08226f2b200f7953009c35b219"
+    },
+    {
+      "path": ".agents/skills/slides/references/create.md",
+      "size": 153,
+      "sha256": "792d647a5d4f87d765cf417f7ac54dd0b2fc4d229cc23ea9df56282d4c1ee086"
+    },
+    {
+      "path": ".agents/skills/slides/references/html-template.md",
+      "size": 9004,
+      "sha256": "fd5b051a37365fc6059c75bb388ec6f64daf1bd9ae938b287b6d762dc83c0c35"
+    },
+    {
+      "path": ".agents/skills/slides/references/layout-patterns.md",
+      "size": 3691,
+      "sha256": "0a967ca3bd829d3234e6f1802bade6c76447fabbaddbc8117c41adbae7dfb6df"
+    },
+    {
+      "path": ".agents/skills/slides/references/slide-strategies.md",
+      "size": 2715,
+      "sha256": "27ee3e53ffa0ea679ec83ebeacb0bcfbce498df57277e99f574b9c139dc44286"
+    },
+    {
+      "path": ".agents/skills/slides/SKILL.md",
+      "size": 1137,
+      "sha256": "2b90bdaf63f231919a01f4962f374ecd84af101a7e7545f8d9c68e049025accb"
+    },
+    {
+      "path": ".agents/skills/speckit-analyze/SKILL.md",
+      "size": 12035,
+      "sha256": "fad1c37a451e017995b15fc3eefe243274642fbb3ff7c8a5ab021908df71aa93"
+    },
+    {
+      "path": ".agents/skills/speckit-checklist/SKILL.md",
+      "size": 22657,
+      "sha256": "5c1dce9333a2b733422e2dc75de7fc4d63ba91a460833d14ef3966a672328b9d"
+    },
+    {
+      "path": ".agents/skills/speckit-clarify/SKILL.md",
+      "size": 19707,
+      "sha256": "1e9de2b2a673c923f7ca650fc40e4d5f24654163c577e0f1ceb70edfaa08114b"
+    },
+    {
+      "path": ".agents/skills/speckit-constitution/SKILL.md",
+      "size": 10520,
+      "sha256": "ff6604c8424d4f4edf80f19ccfda1ede1a1dc5091a397cc1f0078a0bc3b0a538"
+    },
+    {
+      "path": ".agents/skills/speckit-converge/SKILL.md",
+      "size": 13455,
+      "sha256": "369e168cbcc9f903d1b8f3f360a32d24a7ebf3d07066b8676032cffcafbebd9e"
+    },
+    {
+      "path": ".agents/skills/speckit-implement/SKILL.md",
+      "size": 13083,
+      "sha256": "4d58a80ede8d837798d13a838b83a88fd4335104d0806d27f8018664a1ee0b85"
+    },
+    {
+      "path": ".agents/skills/speckit-plan/SKILL.md",
+      "size": 8239,
+      "sha256": "0834b2298c078b0a89ee64a3e47e140cc9b31c4049492bd504491199a0fe3e73"
+    },
+    {
+      "path": ".agents/skills/speckit-specify/SKILL.md",
+      "size": 18638,
+      "sha256": "a505028de7f6489878696d6656c7d057f3a66119ebb8c0cc82d69fabb7b344ff"
+    },
+    {
+      "path": ".agents/skills/speckit-tasks/SKILL.md",
+      "size": 11582,
+      "sha256": "1e1d18b34e39d62d6388297f035505905741b07973102e0d44aa8647d85ab093"
+    },
+    {
+      "path": ".agents/skills/speckit-taskstoissues/SKILL.md",
+      "size": 8637,
+      "sha256": "47d5a13f2a39f2e40d8915feef7ff08cd36e08b176c7f28d107758e9e983b4d2"
+    },
+    {
+      "path": ".agents/skills/ui-styling/LICENSE.txt",
+      "size": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/canvas-design-system.md",
+      "size": 7888,
+      "sha256": "f5de85ff39d9f3a8275c4164b921ba72d5e1d34b8d7a9243d9ee34b3870a4f5f"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/shadcn-accessibility.md",
+      "size": 9976,
+      "sha256": "a22cd4ccf82b635b2b2c4f12416a0c4f7edcd825d219d6089450fa797a0d9511"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/shadcn-components.md",
+      "size": 11155,
+      "sha256": "79c4f91cbf68993a43fa3a95889c35db73de45bdd3dfd83a6830863c01aa598a"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/shadcn-theming.md",
+      "size": 8672,
+      "sha256": "d17d641474221123ff0e0288043ca2f2dab3ac96908a19eed28d82f9e58865ed"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/tailwind-customization.md",
+      "size": 10171,
+      "sha256": "4c5adeed6263a274f74f6eb2c816ca420fd6ef4f35683582988bacd404799afe"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/tailwind-responsive.md",
+      "size": 8270,
+      "sha256": "8d00ae620df26daea4623c7bf996d6e612e09d359305fcfa2b40cab757ed840c"
+    },
+    {
+      "path": ".agents/skills/ui-styling/references/tailwind-utilities.md",
+      "size": 9980,
+      "sha256": "aba1c40ef84f43beea142ae310371e332541f39d973df90a71f1854823effda1"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/requirements.txt",
+      "size": 444,
+      "sha256": "09402d2d274248e18bb5fd0a0267fd7cbf99b7a2440e73e87f054aa8f259f9da"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/shadcn_add.py",
+      "size": 8799,
+      "sha256": "0c11d28ce9f12217df2c3306f24ae1f73527d5116db63707ab55cbe1a8bcf28c"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/tailwind_config_gen.py",
+      "size": 14418,
+      "sha256": "2e264ec871499681aecd6111f60743fba31b5ceb7e9ccb2b71b7346039285f89"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/tests/coverage-ui.json",
+      "size": 35121,
+      "sha256": "33bdc1f5998db9a38cac8e6128a82711f8f8b65fbb3dcb0c1680ae260441cbce"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/tests/requirements.txt",
+      "size": 52,
+      "sha256": "80846c98ee02a7e9651ec4eee6709f840b785646b469aad5284ab7ab9b344f17"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/tests/test_shadcn_add.py",
+      "size": 9919,
+      "sha256": "35f60ac5d74c4a7f950854a0337883c3e8dd812c58fcf6c5153876e43a6effa2"
+    },
+    {
+      "path": ".agents/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py",
+      "size": 14658,
+      "sha256": "4efa59fdbe318d55e6a452d85401db5d1aa4504f93739878bb40d8bb504af585"
+    },
+    {
+      "path": ".agents/skills/ui-styling/SKILL.md",
+      "size": 10045,
+      "sha256": "f8b6c3832d2af51f67b3932e3c4a79bcd8a8596cc61ce1547a686fc951e5c62d"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/BILRIVA-INTEGRATION.md",
+      "size": 2695,
+      "sha256": "fa8a8dd506552ee20eb047badff1d795f7eb363170812473ee3b816506c809ed"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/app-interface.csv",
+      "size": 11046,
+      "sha256": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/catalog-summary.json",
+      "size": 2392,
+      "sha256": "65fe0b64480a8a827738297d0a64ca55c627d4afcb774fe4555c59cea8dd6905"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/charts.csv",
+      "size": 23365,
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/colors.csv",
+      "size": 37940,
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/data-provenance.json",
+      "size": 36686,
+      "sha256": "e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/google-font-licenses.json",
+      "size": 433127,
+      "sha256": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/google-fonts.csv",
+      "size": 747241,
+      "sha256": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/icons.csv",
+      "size": 57945,
+      "sha256": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/landing.csv",
+      "size": 25449,
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/motion.csv",
+      "size": 14679,
+      "sha256": "381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json",
+      "size": 823933,
+      "sha256": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/products.csv",
+      "size": 75623,
+      "sha256": "42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/react-performance.csv",
+      "size": 15080,
+      "sha256": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/angular.csv",
+      "size": 19863,
+      "sha256": "704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/astro.csv",
+      "size": 14591,
+      "sha256": "2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/avalonia.csv",
+      "size": 27327,
+      "sha256": "442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/flutter.csv",
+      "size": 14192,
+      "sha256": "64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv",
+      "size": 16551,
+      "sha256": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/javafx.csv",
+      "size": 33577,
+      "sha256": "2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv",
+      "size": 12295,
+      "sha256": "699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/laravel.csv",
+      "size": 20163,
+      "sha256": "854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+      "size": 18687,
+      "sha256": "ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv",
+      "size": 24106,
+      "sha256": "c36ee8470926b4a0748d241363c71664c9969c2edbc62f7f72de0db73880fac6"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv",
+      "size": 23014,
+      "sha256": "3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/react-native.csv",
+      "size": 14049,
+      "sha256": "ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/react.csv",
+      "size": 19036,
+      "sha256": "2d2b9c198e875106a30f7ee68341a9ee0033cad60a7e130cf23152783e08aeda"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/shadcn.csv",
+      "size": 23184,
+      "sha256": "e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/svelte.csv",
+      "size": 15078,
+      "sha256": "f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/swiftui.csv",
+      "size": 15323,
+      "sha256": "bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/threejs.csv",
+      "size": 46051,
+      "sha256": "97542e0ba34915a0ff7578be20e1619495df47c95c8c1c39b83e3785e1de771f"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/uno.csv",
+      "size": 30091,
+      "sha256": "a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/uwp.csv",
+      "size": 24692,
+      "sha256": "c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/vue.csv",
+      "size": 12813,
+      "sha256": "b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/winui.csv",
+      "size": 27890,
+      "sha256": "e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/stacks/wpf.csv",
+      "size": 24158,
+      "sha256": "9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/styles.csv",
+      "size": 149478,
+      "sha256": "a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/typography.csv",
+      "size": 49997,
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/ui-reasoning.csv",
+      "size": 77360,
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/data/ux-guidelines.csv",
+      "size": 27516,
+      "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/core.cpython-314.pyc",
+      "size": 50513,
+      "sha256": "e1b3181bde516cd36e64181a84f27f97a37086a181549433332dbbb450e91eea"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/design_system.cpython-314.pyc",
+      "size": 100063,
+      "sha256": "544d11ed3634ce85e50cdb17293b7bb3493474ad21c234d22c2212e6be3e66d1"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/reasoning_contract.cpython-314.pyc",
+      "size": 8366,
+      "sha256": "3930fca82038df7c058efa3f5f949dfda8308c63474f04446d20417aabaae971"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/core.py",
+      "size": 41234,
+      "sha256": "e544826963efefce3c59b65e18d83d92a5baf571f05458025bf1fa9021eced42"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/design_system.py",
+      "size": 70737,
+      "sha256": "1f7bad0452306feeec549ad32cff3d2183e48a8f08876da7b5971c2d5e23b790"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py",
+      "size": 5824,
+      "sha256": "b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/search.py",
+      "size": 9123,
+      "sha256": "8373e2dd2d560d9853ec116140de0e0d5bee45a6abe5e041173c84e1c36a7f87"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json",
+      "size": 1079,
+      "sha256": "22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json",
+      "size": 1772,
+      "sha256": "c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv",
+      "size": 480,
+      "sha256": "4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json",
+      "size": 328,
+      "sha256": "30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json",
+      "size": 97,
+      "sha256": "6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv",
+      "size": 495,
+      "sha256": "68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json",
+      "size": 571,
+      "sha256": "ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json",
+      "size": 370,
+      "sha256": "500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json",
+      "size": 87,
+      "sha256": "d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json",
+      "size": 81,
+      "sha256": "1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json",
+      "size": 89436,
+      "sha256": "38398452985116e74e31bd6bccca0f4decd1bbfe4eebc1ac99f7a1836baaf77f"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json",
+      "size": 36734,
+      "sha256": "e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json",
+      "size": 5079,
+      "sha256": "9d738e11c6b82fecc8d0946e7b38515518ded5ed3294a7eb19a021c4edb5b57d"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py",
+      "size": 19466,
+      "sha256": "3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py",
+      "size": 8954,
+      "sha256": "3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_core.py",
+      "size": 16680,
+      "sha256": "3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py",
+      "size": 19513,
+      "sha256": "0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py",
+      "size": 7690,
+      "sha256": "517ba1ba6195c94811126d1162139c51aff77fc68c3e320c7bb6c1e89e76bc9b"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py",
+      "size": 8170,
+      "sha256": "904f90bc6d364763673fa6067d98a4227d535760fa8b6d26abe22208176997ca"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py",
+      "size": 8430,
+      "sha256": "2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py",
+      "size": 7425,
+      "sha256": "cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py",
+      "size": 5874,
+      "sha256": "b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py",
+      "size": 7699,
+      "sha256": "becc5fa40e7516613d4e9930f226aa483e3796090c17cb16542c93d1927e680d"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/validate_data.py",
+      "size": 52064,
+      "sha256": "718ad4cbb227436015c9c2bc80fc583d6ed738b01c1a940ef85e350780d99f58"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/SKILL.md",
+      "size": 55451,
+      "sha256": "e5baf9400d4347e5ed3eb1f6b99cd0b9ba545b8b0e507aabb2b87397bbf73ea1"
+    },
+    {
       "path": ".codex/agents/domain-architect.md",
       "size": 183,
       "sha256": "20d081f3fa7e15486c9b503daeeb7ccd3b4c73966d52b8ef7077bb6bf2a93f6f"
@@ -38,6 +1243,11 @@
       "sha256": "f4ecdc80b64f58697a47ddd48ae253c965a3d58c827a7a3d4381f518ac67a9f4"
     },
     {
+      "path": ".codex/orchestration/bilriva-ui-ux-workflow.md",
+      "size": 8508,
+      "sha256": "34a08094404ac9ee90b6e42973cb90a3099a5d5f7f454fc4eb08ce5e6c30bda5"
+    },
+    {
       "path": ".codex/orchestration/escalation-policy.md",
       "size": 869,
       "sha256": "0c45e46919d50a4cdad553c29cb22bd8702f5e53de996f16fa0ecc84a7f7a783"
@@ -54,13 +1264,13 @@
     },
     {
       "path": ".codex/orchestration/routing-policy.yaml",
-      "size": 12223,
-      "sha256": "b16d3224dd91f91a768e525bbb1b1ac1a148779a0c97daf73b4afdc8b55a24d5"
+      "size": 12935,
+      "sha256": "0fdd251467034b28b2fb766a9bb446960aab973d420bce68ea887e52d127bb01"
     },
     {
       "path": ".codex/orchestration/task-classifier.md",
-      "size": 859,
-      "sha256": "cba7d164a7576158bc6089b75e034c95fe5670cc9f2796fcfed6c7d4fe9c899e"
+      "size": 1515,
+      "sha256": "3242c04e9489a17b3f9a8b6b612dcc49e6c214adcc8a412a684691480f8a6b94"
     },
     {
       "path": ".codex/orchestration/token-budget-policy.md",
@@ -1183,6 +2393,91 @@
       "sha256": "4b70a36a6a72f66e23dc2e793641560670c9e45b1c2e3bd5ea29d00d74896501"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-10-22-bilriva-awesome-claude-design.md",
+      "size": 1334,
+      "sha256": "e9fc33f175e716bcb6e99760c98ce0099ec0ac55a82059092a040ac40eaf5366"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-22-bilriva-design-motion-principles.md",
+      "size": 1399,
+      "sha256": "7326d5426e772fdd6b0b42d43fe92f9db8b0ef80ec56310dd4ba0335e56a650c"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-22-bilriva-speckit-constitution.md",
+      "size": 1343,
+      "sha256": "8c13fbe29e8650bb58387d15ec5c7ff2482cf7e04409c4d9e0f85b3ae239bb03"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-22-bilriva-taste-skill.md",
+      "size": 1335,
+      "sha256": "6ec294d6f1c5d5a4e5f0a68f261affdd62288c5398c0dcbf0df673c4d9b80494"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-22-bilriva-ui-ux-pro-max.md",
+      "size": 1449,
+      "sha256": "6ee6712b7332ff3bc4bd0242e4e3de9bb42de8ed6625fea3025dc8ed7fefaa4d"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-23-bilriva-orchestration.md",
+      "size": 1260,
+      "sha256": "864c5871e7c31317e2cd689d2b15101b3b2cbbcdf18b2489705e7bf327773b12"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-23-bilriva-router-classification.md",
+      "size": 1299,
+      "sha256": "0e057af7033b48c04070357636662552709fc8c333fa9e5e7ef103459c7b0571"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-23-bilriva-router-coordinated-exclusions.md",
+      "size": 1353,
+      "sha256": "ce9eaab2c1134b2883a9613a85b7d23d35ec5c3c46dfe2a3999277fd410aec91"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-23-bilriva-workflow-approval.md",
+      "size": 4348,
+      "sha256": "6d7e075fb04a964e9719b6c0c61c5b99b115f39574c2c6ee7a06acc23bb9cb42"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-23-bilriva-workflow-linking.md",
+      "size": 1251,
+      "sha256": "7f0a982da1bba71f62a5d7f2425711bb8b5737afbfce94f62f3e3717a478452d"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-24-bilriva-design-token-decision-register.md",
+      "size": 4850,
+      "sha256": "975e665bdc73cfb365062e74e830707b27c2090bf3ff1e9bee6830686d3cf10d"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-24-bilriva-home-v2-gate-c.md",
+      "size": 3749,
+      "sha256": "cbe4d61a5fa14d50dfe1b95a322a10c392efd49b263bd967b374c3bbd58276b8"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-31-bilriva-design-token-ds-tok-006-008.md",
+      "size": 9880,
+      "sha256": "15b5711fc77921ab032d190da66745e28ec28b723d94fb7cef33ed466ecffd75"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-10-31-bilriva-design-token-ds-tok-009-011.md",
+      "size": 11166,
+      "sha256": "d8b61fc0ca1928da030c9c72d8d834f6fbf3cf722be44e09a250f48029ce95b6"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-11-01-bilriva-design-token-ds-tok-012-015.md",
+      "size": 10555,
+      "sha256": "773146ab7484b43d6f58842d6be889563009e8461dbc7559c8240f814917fd33"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-11-03-bilriva-home-v2-speckit-checkpoint.md",
+      "size": 3679,
+      "sha256": "360d7a6fd718b810dc4fd1b1215898b9190e9c143f6694d50fcab0bce84d9531"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-11-26-bilriva-home-v2-final-review.md",
+      "size": 20492,
+      "sha256": "c7ad817b7587185d0cb1229813ffafbb6989bbe43d6bb91d4c2b45f68c42f83a"
+    },
+    {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
       "size": 1359,
       "sha256": "60ed2b9d6fb167afff0ab6f6b59d6c26de03bec920ba86a94333515432935b87"
@@ -1324,8 +2619,8 @@
     },
     {
       "path": ".codex/skills/mockup-to-ui/SKILL.md",
-      "size": 737,
-      "sha256": "2523060470f5e8001098245a74a6f098f744f5fc1286ff5af50029b70fac0e06"
+      "size": 1453,
+      "sha256": "d0cb74f1a25fe592452b17692f75e65fafde6ee315e8219444463be74c07a668"
     },
     {
       "path": ".codex/skills/nexora-backup/agents/openai.yaml",
@@ -1336,6 +2631,11 @@
       "path": ".codex/skills/nexora-backup/SKILL.md",
       "size": 895,
       "sha256": "13fdb35b29642b67884694d6a0d2cd694829143fb3f00bb15c1bdbbd2f3198cd"
+    },
+    {
+      "path": ".codex/skills/nexora-context-sync/SKILL.md",
+      "size": 1685,
+      "sha256": "4f37cb96814ba048a779117e55c85a57ecc2ae83159af4d360a7e2d20eca94e1"
     },
     {
       "path": ".codex/skills/nexora-database/agents/openai.yaml",
@@ -1409,8 +2709,8 @@
     },
     {
       "path": ".codex/skills/nexora-ui/SKILL.md",
-      "size": 890,
-      "sha256": "3817aea34024907f13111a48089e2b0d8a3e25df5bb0427f18ffe9ee312faba7"
+      "size": 1599,
+      "sha256": "cfa65ac6af1ca81babdb99e5917310be027554cc4f8aa4295165b5de5c15eb6a"
     },
     {
       "path": ".codex/skills/quality-gates/SKILL.md",
@@ -1679,8 +2979,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 216248,
-      "sha256": "2ad71fab43bf737c59b23b72920265ca5b96195717442a77ebf21e50e68c1c54"
+      "size": 217470,
+      "sha256": "585c5f9559b928e9ce4418c9babe01d89645435f0188132d3adc6425f4d527a3"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -1691,6 +2991,16 @@
       "path": ".codex/state/ui-ux-review.md",
       "size": 366,
       "sha256": "4f1a58927834b50049a373f9e20151432a7f8f473953be0aa6ca3cef2a854d3c"
+    },
+    {
+      "path": ".codex/templates/bilriva-motion-audit.md",
+      "size": 2323,
+      "sha256": "b7bd4393f6a7d575e283ae1e1f91234fab7aecfaffd1bd7c1a6c91f301035919"
+    },
+    {
+      "path": ".codex/templates/bilriva-ui-ux-brief.md",
+      "size": 2041,
+      "sha256": "50344d598285c5fa938ee456a07312a12d4b43825d482d00fc7b12fb5d4e98dd"
     },
     {
       "path": ".codex/templates/c3-screen-audit.md",
@@ -1738,6 +3048,11 @@
       "sha256": "6c5a3f85cde23650ff7919ba0979d5f53bc9209f562457269f2be3c7ddd3f92a"
     },
     {
+      "path": ".github/workflows/nexora-context-sync.yml",
+      "size": 839,
+      "sha256": "7b662f960b4727c17df0a5eff868a519ed6c830ba9e926dc1ccb11151c0bd983"
+    },
+    {
       "path": ".gitignore",
       "size": 746,
       "sha256": "0f77d8924eeb8994efec6907a67ef09f7fdf6bc218206b1cde50b36d89b35ddb"
@@ -1768,9 +3083,114 @@
       "sha256": "1ed88d3b99eced8dc3b6f58f26645466dd1ceaca6c5a9b818531c941ac28e55b"
     },
     {
+      "path": ".specify/.gitignore",
+      "size": 586,
+      "sha256": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
+    },
+    {
+      "path": ".specify/feature.json",
+      "size": 55,
+      "sha256": "6b898371ca7daf1597b2e3cb7ee53ae5447d01600763c48c07c10014e809ec30"
+    },
+    {
+      "path": ".specify/init-options.json",
+      "size": 195,
+      "sha256": "5177b57771694de4bc106e5e1bd0d3893f7abfc57f5ec61e0ee88c0a993c44a4"
+    },
+    {
+      "path": ".specify/integration.json",
+      "size": 362,
+      "sha256": "85ed4bddfa2e2a48482cc6c2ef94088ad8f820893c1c2c8baa84c2fe48dc010d"
+    },
+    {
+      "path": ".specify/integrations/codex.manifest.json",
+      "size": 1283,
+      "sha256": "240b32f109fa5a791a1316ba66b19fc203d02a2443f86c1701381400377dbf91"
+    },
+    {
+      "path": ".specify/integrations/speckit.manifest.json",
+      "size": 1516,
+      "sha256": "2b91f7a3072be906439e046b886d59a5e0fca80cdf4c803753def6e683af06a9"
+    },
+    {
+      "path": ".specify/memory/.constitution-template.json",
+      "size": 103,
+      "sha256": "8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711"
+    },
+    {
+      "path": ".specify/memory/constitution.md",
+      "size": 11471,
+      "sha256": "27a0ed19e296ee40dc298e8e8adbef2f3a8c0279321ec9a05d62fe351143f715"
+    },
+    {
+      "path": ".specify/scripts/powershell/check-prerequisites.ps1",
+      "size": 6974,
+      "sha256": "057404ffc15acea9afeb169d9c3942de4940c7ee6f889a1ae423a24133e15340"
+    },
+    {
+      "path": ".specify/scripts/powershell/common.ps1",
+      "size": 35296,
+      "sha256": "8b188a9c3a2e979cfcb874acc4452175c00e9095cb0caef18374ea0cfbc384c0"
+    },
+    {
+      "path": ".specify/scripts/powershell/create-new-feature.ps1",
+      "size": 14876,
+      "sha256": "481c7368541a816b1679e5ed65fa9e5aea84b09f8be3a02ff8a340e3b48dd58a"
+    },
+    {
+      "path": ".specify/scripts/powershell/resolve-template.ps1",
+      "size": 889,
+      "sha256": "e49c565a09902e4ebd4b5a51c4e014d5067fdee5b1592f15cb44ef31f430d745"
+    },
+    {
+      "path": ".specify/scripts/powershell/setup-plan.ps1",
+      "size": 3062,
+      "sha256": "5939ef98418e8dc8cc722ef53ba359fc814f3d2a9fd7620f04e8d145a7041f1a"
+    },
+    {
+      "path": ".specify/scripts/powershell/setup-tasks.ps1",
+      "size": 3892,
+      "sha256": "578c19c7fa196327c1c6791e3179accffab049fe62851961139d67bd699f336e"
+    },
+    {
+      "path": ".specify/templates/checklist-template.md",
+      "size": 2033,
+      "sha256": "70bbc48e884fab372ffb09e83e78ff983e28b69caebf8cd9964a02b6836683ac"
+    },
+    {
+      "path": ".specify/templates/constitution-template.md",
+      "size": 2346,
+      "sha256": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3"
+    },
+    {
+      "path": ".specify/templates/plan-template.md",
+      "size": 3682,
+      "sha256": "a828ad6206526574ab3fc99be6d0154588cb1c9774c5919d71b81ab5b2dbffa0"
+    },
+    {
+      "path": ".specify/templates/spec-template.md",
+      "size": 4556,
+      "sha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e"
+    },
+    {
+      "path": ".specify/templates/tasks-template.md",
+      "size": 9171,
+      "sha256": "b0f527d41e546af0c31903e04f9b20965b6b497b573792198f663a64ce128863"
+    },
+    {
+      "path": ".specify/workflows/speckit/workflow.yml",
+      "size": 2118,
+      "sha256": "177761c5e7df28126beea043b5cb45aeaf7958090c022dc11ac71399422fcfbc"
+    },
+    {
+      "path": ".specify/workflows/workflow-registry.json",
+      "size": 369,
+      "sha256": "1d8c2e58a699ec184b7cc9c402e7f20225b19ded44f4704909c743bcb8ce9cce"
+    },
+    {
       "path": "AGENTS.md",
-      "size": 3891,
-      "sha256": "b8dba9188ccd45833c7d12a0dd6ad2da5b9c0071b6b3252f31832b9b91f570f5"
+      "size": 4435,
+      "sha256": "f5569fdb72388889bb6548abfa4c5ab26bbbb3f041fd5496735f04221327bebe"
     },
     {
       "path": "apps/local-host/package.json",
@@ -1834,13 +3254,68 @@
     },
     {
       "path": "apps/web/index.html",
-      "size": 639,
-      "sha256": "7a47c3cdcde4645219d8b585dbb7134cf0c74d97d1fc1e779eff8fe0c458c41b"
+      "size": 709,
+      "sha256": "df0e202b10e1b017e8be7bf0025b8591728f7585a5713f158fc358f8fba20e8c"
     },
     {
       "path": "apps/web/package.json",
       "size": 993,
       "sha256": "5794f3effb92edd8dee52836ff9fd56643308f9a2f7ecb66db294c591a20a1fd"
+    },
+    {
+      "path": "apps/web/public/brand/compact.png",
+      "size": 3367,
+      "sha256": "db8fc708d7e6dc70e5436d48bbb40723911b8dd7896e6f0d82ec8fbfa04a0cf3"
+    },
+    {
+      "path": "apps/web/public/brand/horizontal.png",
+      "size": 3297,
+      "sha256": "f5bc980ff4ff902a968fcb3ad34f827837bc0ad1107fe504ada88e20954a6225"
+    },
+    {
+      "path": "apps/web/public/brand/icon-16.png",
+      "size": 425,
+      "sha256": "ebe255741a5c8725d58559e84ab21b149a6efadd2c73d1ebe03daf515ca558a9"
+    },
+    {
+      "path": "apps/web/public/brand/icon-180.png",
+      "size": 4003,
+      "sha256": "f9f9f60b6034b85fa8860f79f0b2feb983a43500daf250ed18ece6f4b48e1183"
+    },
+    {
+      "path": "apps/web/public/brand/icon-192.png",
+      "size": 4379,
+      "sha256": "897a24b30d2ee6363c3f5583357cf82445f141f14f12f43c41c419e13d835efe"
+    },
+    {
+      "path": "apps/web/public/brand/icon-32.png",
+      "size": 736,
+      "sha256": "f065e9bf3284056527bc1dac8a94e87464af47f8277e8e429ba3936bb8a3e8b6"
+    },
+    {
+      "path": "apps/web/public/brand/icon-48.png",
+      "size": 1090,
+      "sha256": "b81f37d5c751f779117d744ea0bc51815a8e8ffd91bd44e96a91ecc653e8791f"
+    },
+    {
+      "path": "apps/web/public/brand/icon-negative-512.png",
+      "size": 14860,
+      "sha256": "3831b5f7266d320e8b0e001125292863dbbf4464c8c7e603386f1aa9fe8fbc31"
+    },
+    {
+      "path": "apps/web/public/brand/icon-positive-512.png",
+      "size": 15010,
+      "sha256": "f4187586b4e0b623448d783b580e20555a270b94a0c9a696eca4002daab57141"
+    },
+    {
+      "path": "apps/web/public/brand/symbol.png",
+      "size": 2088,
+      "sha256": "6e8c5b8816715d47ad417c6545ed98d9bb1207013bbfadcbc78acead9af6c481"
+    },
+    {
+      "path": "apps/web/public/brand/wordmark.png",
+      "size": 1257,
+      "sha256": "fbf78e534a1e662441381526d470ce08027d0541fc1516109fa6a9b7bc6a520a"
     },
     {
       "path": "apps/web/public/google-drive-oauth-bridge.html",
@@ -1894,23 +3369,23 @@
     },
     {
       "path": "apps/web/src-tauri/icons/128x128.png",
-      "size": 1623,
-      "sha256": "f55fdec6adac98a959ab382206fa2471fb56eac30ad2b1f03f4db89ce1bbb5de"
+      "size": 4273,
+      "sha256": "cf6456ef727984610ad8f08f4d45778e9bd8bdc63d9ee8fc49d2a4d92b208012"
     },
     {
       "path": "apps/web/src-tauri/icons/128x128@2x.png",
-      "size": 3105,
-      "sha256": "a95dddfce42e5b4b2da9e0e7c495d4e3978626df839abb81ac684037ad28a25e"
+      "size": 8930,
+      "sha256": "94158b7d5cb0cb3e21dae74c267372ae12332716096afbb72d7b81c0e25bb2f8"
     },
     {
       "path": "apps/web/src-tauri/icons/32x32.png",
-      "size": 548,
-      "sha256": "0a8df327a08bee7b97f7ea8b044d990cacd0c14d57135fb99ff5a8a3e86c4d81"
+      "size": 1079,
+      "sha256": "64479722be575a29b4f80928430d0b040035fb9d7f07b57dd8512b52fbb86f20"
     },
     {
       "path": "apps/web/src-tauri/icons/64x64.png",
-      "size": 886,
-      "sha256": "e9c47be113cf341810ac2b8bf80653c4bbb51fc2861a8a5b60734dcbb38220fb"
+      "size": 2133,
+      "sha256": "fa662591209bec8967f1ce84b2c16e230be9bf3745e463f840b0bd25a4fa21fb"
     },
     {
       "path": "apps/web/src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml",
@@ -1999,163 +3474,163 @@
     },
     {
       "path": "apps/web/src-tauri/icons/icon.icns",
-      "size": 40971,
-      "sha256": "bea5db244e22481b1319df357930d1e49816479ecd50f39f4dc0e59e07024dfe"
+      "size": 123104,
+      "sha256": "32e47685bac00dbd66597fba986dce0ac69df3b80a97214828976bcc5a426b22"
     },
     {
       "path": "apps/web/src-tauri/icons/icon.ico",
-      "size": 7207,
-      "sha256": "246d1611372264722c8dc742f1afe8fef53618ebc3a41f48a16bfb950c3bb701"
+      "size": 16862,
+      "sha256": "47921ccf3c3e1c7bb475ee52d9337d5b0e7cd52442d38251f85d0b455940671d"
     },
     {
       "path": "apps/web/src-tauri/icons/icon.png",
-      "size": 6193,
-      "sha256": "7c245472e8c7155c34bf67339776cf6dc72bc6fa481c5d2001661b92c043504f"
+      "size": 15126,
+      "sha256": "b73dd5ef726db50fd2bae4e854ff4f2c4533c2b34395d769345e0c52600296e3"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-20x20@1x.png",
-      "size": 403,
-      "sha256": "d92d50123a9bb08051f7e0f6c716a5e4b8327457f2720876dc3c28d8e2e29fc4"
+      "size": 584,
+      "sha256": "b8e66e8b32657e22186d635099d9bb30f67645b7b159fafdd04878d91221783b"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-20x20@2x-1.png",
-      "size": 674,
-      "sha256": "2f57f1b7a189271edff52ba7cd76553937c612c66ef81b52fd2785402a9aac27"
+      "size": 1086,
+      "sha256": "b767eacac43d71dbaab02c8c89159bbd397c25f710a86fd4dec33f5a56f7bbad"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-20x20@2x.png",
-      "size": 674,
-      "sha256": "2f57f1b7a189271edff52ba7cd76553937c612c66ef81b52fd2785402a9aac27"
+      "size": 1086,
+      "sha256": "b767eacac43d71dbaab02c8c89159bbd397c25f710a86fd4dec33f5a56f7bbad"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-20x20@3x.png",
-      "size": 845,
-      "sha256": "03f15fca9e732a2e74a091e4febb4ab7e9c16de6b8bf683879af6ade1fd34705"
+      "size": 1667,
+      "sha256": "3605a0bd5608ed4d830968c789ed0ed8444bbaf72c8223dbf38f11c2a54e5eb3"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-29x29@1x.png",
-      "size": 505,
-      "sha256": "c93952a14becfe0e704c55575e36266ea6da39e5713130cfc394d2a22da5bd96"
+      "size": 789,
+      "sha256": "726acc02afd876a584e46d0550c435472aeb4b349d1927d55c39ea36868a3e9d"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-29x29@2x-1.png",
-      "size": 848,
-      "sha256": "413d40d6c7ac47ab5937da36c66bc4f005f101b2ed428a1943cc165a571da8ca"
+      "size": 1524,
+      "sha256": "78d6ac9da3aec27b0d2e2bd1ea2b11f2e2c897463d67f3093e9ee8502dc2439a"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-29x29@2x.png",
-      "size": 848,
-      "sha256": "413d40d6c7ac47ab5937da36c66bc4f005f101b2ed428a1943cc165a571da8ca"
+      "size": 1524,
+      "sha256": "78d6ac9da3aec27b0d2e2bd1ea2b11f2e2c897463d67f3093e9ee8502dc2439a"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-29x29@3x.png",
-      "size": 1180,
-      "sha256": "3c5744a5b9cdd5569bac78977ebfed5e01e4b11c39e93b757ffa9dbfcc6bb541"
+      "size": 2336,
+      "sha256": "31c735c70a58c555b7e6d4c2cfe10f55e9af8633c3a9423832ae861198698948"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-40x40@1x.png",
-      "size": 674,
-      "sha256": "2f57f1b7a189271edff52ba7cd76553937c612c66ef81b52fd2785402a9aac27"
+      "size": 1086,
+      "sha256": "b767eacac43d71dbaab02c8c89159bbd397c25f710a86fd4dec33f5a56f7bbad"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-40x40@2x-1.png",
-      "size": 1089,
-      "sha256": "1f1b033885ee18a574d3a76ad17c903d27010474bf640ce1e654c329698bbb22"
+      "size": 2131,
+      "sha256": "b641ba4fb5fde0d5581288b16d27b751e870cb366eab0a0b620f85d75a65b7db"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-40x40@2x.png",
-      "size": 1089,
-      "sha256": "1f1b033885ee18a574d3a76ad17c903d27010474bf640ce1e654c329698bbb22"
+      "size": 2131,
+      "sha256": "b641ba4fb5fde0d5581288b16d27b751e870cb366eab0a0b620f85d75a65b7db"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-40x40@3x.png",
-      "size": 1562,
-      "sha256": "067e29df673f07a6ec1e0d76a7921240fb044735931748c9e7f73e7efdf0f2d3"
+      "size": 3152,
+      "sha256": "dd8ca570a03b7d03d9999ae79826440b77208d23a83df98a0f929ca81dc776b8"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-512@2x.png",
-      "size": 16741,
-      "sha256": "1dde31aa812e873b0a4e2829b20719eab81fc8204167b7008bd838fa7b05ea52"
+      "size": 50351,
+      "sha256": "aa07ace38430d366b06fa8b9a718b1514f111db5941f9dc14882847fdb5fbcee"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-60x60@2x.png",
-      "size": 1562,
-      "sha256": "067e29df673f07a6ec1e0d76a7921240fb044735931748c9e7f73e7efdf0f2d3"
+      "size": 3152,
+      "sha256": "dd8ca570a03b7d03d9999ae79826440b77208d23a83df98a0f929ca81dc776b8"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-60x60@3x.png",
-      "size": 2226,
-      "sha256": "cbd65b21ba6403bdb3438a69423d4539ed4e63805dcb2cba43f240e16a3c7101"
+      "size": 4874,
+      "sha256": "18c5de6384ea49eadc170371142e7660acc29d8dd27f7c22225d0ba573614de3"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-76x76@1x.png",
-      "size": 1089,
-      "sha256": "65bc8e83dcd2cae56f76e3ba625e9c2d14a4e8d7dfa3197f3d270c7a9931de00"
+      "size": 2053,
+      "sha256": "27a4e4f7a3b9af7d00327e0b0c134fe2dd6a9bb9343ed731933f91c80d7a906d"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-76x76@2x.png",
-      "size": 1905,
-      "sha256": "f399ab24420370ce1f4ff4ca74c53b9455d8c9b7a951af16d602f604d98e2124"
+      "size": 4012,
+      "sha256": "a865972e1d3524a55d87dedcb60ea0e97529002505f8b2343e93fc30b1ca484d"
     },
     {
       "path": "apps/web/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
-      "size": 2031,
-      "sha256": "958ba46119435ec4a016a5766ebe159d94a7d297d1a324d888d06559b82bfb92"
+      "size": 4448,
+      "sha256": "44e4df1ae30a0ee19bd8ee066672e05e8428fc5f11117850c10bc70556a4589a"
     },
     {
       "path": "apps/web/src-tauri/icons/Square107x107Logo.png",
-      "size": 1381,
-      "sha256": "b8a83653845c2a85ce091265e1df2249b7e24a401f5be9941643e984ff199543"
+      "size": 3568,
+      "sha256": "14ba02cc7d7676621d1651e75a67698d6dea862b11405b09d0efd4dcfd146a2d"
     },
     {
       "path": "apps/web/src-tauri/icons/Square142x142Logo.png",
-      "size": 1785,
-      "sha256": "c36a7a3d20fe92c436f01366212b2a83b172d2bad4940b1bc1104308914d5bfb"
+      "size": 4779,
+      "sha256": "fe35be189608560e83e2be234063b73a4051c380d3b0c39901518cd74051c9e5"
     },
     {
       "path": "apps/web/src-tauri/icons/Square150x150Logo.png",
-      "size": 1952,
-      "sha256": "7fe8a15a18432b28fb15cb111bf6fb6037c73277de68cb5302c4987434e26cf4"
+      "size": 5017,
+      "sha256": "72a8cc474b3ac1ffebc13d7710ebf9b2f1797f8685bae50ecc6e71c0a23e170b"
     },
     {
       "path": "apps/web/src-tauri/icons/Square284x284Logo.png",
-      "size": 3479,
-      "sha256": "7e3cf6a8ddabe4cacc631decc661cddb4d6819099821f13596fd1e4407a10bef"
+      "size": 9962,
+      "sha256": "ae09024eeb42dac66f382afd315ffc4b5a5831701e23a69d8398f1ddae2f84b9"
     },
     {
       "path": "apps/web/src-tauri/icons/Square30x30Logo.png",
-      "size": 462,
-      "sha256": "19292f775e11e8bdf6aab01167ade5384706f32b41c7b4492718b3638cb2b2d9"
+      "size": 950,
+      "sha256": "d60345787794e38f58886da16dacf889f8908ed3649148254f9488efa04b93af"
     },
     {
       "path": "apps/web/src-tauri/icons/Square310x310Logo.png",
-      "size": 3592,
-      "sha256": "92a8021614ac32fd5b719749ce5401890a5e1489a9ff0210d721db740f18624e"
+      "size": 11142,
+      "sha256": "1e47c333d277f563aa0a82cd053eb933766479f19c36a10071dfb03af375a4b9"
     },
     {
       "path": "apps/web/src-tauri/icons/Square44x44Logo.png",
-      "size": 703,
-      "sha256": "807012847d42bfe1c03f114880d6a0bf23c12f2a8a3fc3b992c5082a9eff013d"
+      "size": 1512,
+      "sha256": "effca658a9eb73afdea5ce24b3c1651367170bea2770244020f0d92497980a5d"
     },
     {
       "path": "apps/web/src-tauri/icons/Square71x71Logo.png",
-      "size": 975,
-      "sha256": "90d2c9ed859c1a23c1ec1d4dc39b8f04e29903217d330bba6f2b9e8ac367e71f"
+      "size": 2394,
+      "sha256": "85d3f0da016146576f23188184d1a7e1efd402ca4d5ee9012d9cac6f5143985f"
     },
     {
       "path": "apps/web/src-tauri/icons/Square89x89Logo.png",
-      "size": 1222,
-      "sha256": "f60d19ea71b95b28aa2c8ff39018962aee2dbbf1eddb5cd658a2c1ac8270add6"
+      "size": 3005,
+      "sha256": "d888c3060bc61c8283a60de42b218b00221280606533e0978b0dd8c56624ac98"
     },
     {
       "path": "apps/web/src-tauri/icons/StoreLogo.png",
-      "size": 754,
-      "sha256": "7368af74d8b90c86db90ad875265e109bb178fa355b497455348a19263f2c095"
+      "size": 1666,
+      "sha256": "533d5b35d2c9719ac2c105f6ac707c67b33591831db528084e0f817bea214397"
     },
     {
       "path": "apps/web/src-tauri/src/lib.rs",
-      "size": 31338,
-      "sha256": "8f410290d832e4135d2077182d97e7b33a20bf1aaa30ec1f09adff7afb52d24f"
+      "size": 32653,
+      "sha256": "11dba8cd29937d2f6f3f92d4647f6cf70852f1f78250445494077fa55a2f4f6c"
     },
     {
       "path": "apps/web/src-tauri/src/main.rs",
@@ -2164,8 +3639,8 @@
     },
     {
       "path": "apps/web/src-tauri/tauri.conf.json",
-      "size": 1192,
-      "sha256": "595e2171099503e49acbdd123119a395f95130a94f0cf2e0eb479c4addd86d8e"
+      "size": 1194,
+      "sha256": "fc163c521f543534f066c04d714fc6dba0af28ae38855b59341922718b843cbd"
     },
     {
       "path": "apps/web/src/accounts/accountCommands.test.ts",
@@ -2214,23 +3689,23 @@
     },
     {
       "path": "apps/web/src/App.test.tsx",
-      "size": 11184,
-      "sha256": "b56ddf49605acf784df11d4653f77ef14504fd06285daa8c83b31187f1f3761b"
+      "size": 14255,
+      "sha256": "9da8d3fe580c03e4744189d0527452184e12c77b25c2a22cc8fdfbc9af105a58"
     },
     {
       "path": "apps/web/src/App.tsx",
-      "size": 43816,
-      "sha256": "860b18ba47574aedb7f78ba8e763c7a348907f0640585d4d0a8aee093596c7de"
+      "size": 48490,
+      "sha256": "a4d6636c9bdef315b1e1bf3440009485b8ff9ddcd3056b17ee6576917cc3ff7c"
     },
     {
       "path": "apps/web/src/appModels.test.ts",
-      "size": 593,
-      "sha256": "9e15528093d695cb0a35b428f04ccec92d1fcf747f011b8dc005ab2faa6cd663"
+      "size": 4677,
+      "sha256": "6f87e29087772dc3842dc55ab70afecf536eec5a01d1e71a026cdb0d9c96e183"
     },
     {
       "path": "apps/web/src/appModels.ts",
-      "size": 3585,
-      "sha256": "ea1ff196683c90cc176e4b49541190766d12829665dfc50d84bed8c9303fd852"
+      "size": 5358,
+      "sha256": "a5dad4ec79814125d72b537972332668bae6430ab059e745c1c6339e050447af"
     },
     {
       "path": "apps/web/src/appVersion.test.ts",
@@ -2379,23 +3854,43 @@
     },
     {
       "path": "apps/web/src/dashboard/buildDashboardViewModel.test.ts",
-      "size": 9843,
-      "sha256": "1785a164f9cdfb80f603278fab09b2a65bc9e25ec2b6d7e109fdc98ca64b92ec"
+      "size": 12084,
+      "sha256": "143fee92adee3d51ca884e9d1312714043b7ac1eb9cf493e39b4ee351d8f205e"
     },
     {
       "path": "apps/web/src/dashboard/buildDashboardViewModel.ts",
-      "size": 18541,
-      "sha256": "cd8ad226d9b0bff6b978b41bdb81a93b5fa9b92b07f938e6b9142e86f1fdfc22"
+      "size": 18945,
+      "sha256": "157e918fcee44dfb08e681ae8706d0065da765cbca07c78d571f46206a9b306a"
     },
     {
       "path": "apps/web/src/dashboard/Dashboard.test.tsx",
-      "size": 2853,
-      "sha256": "40428216259de955bcb604f54f11e0b82b4045c9fbb4c3514151104e1337bdaf"
+      "size": 6856,
+      "sha256": "fc4b7783b89e2c11a5b9b0af9a5a7447deaafd789832523379d42c0b94666360"
     },
     {
       "path": "apps/web/src/dashboard/Dashboard.tsx",
-      "size": 16593,
-      "sha256": "7c3c548c4129498f3b239c8e544e7a72eada8c988c6431a60d43f24d3e11c394"
+      "size": 20749,
+      "sha256": "822baa24a5d89af5b7d8cba43e75451f94f9dbfded8e60bf9422833248c6eb38"
+    },
+    {
+      "path": "apps/web/src/dashboard/ExpenseChart.test.tsx",
+      "size": 1514,
+      "sha256": "63e5b4509616eddd837f699a9edd368999065958884dbcd468b7c1200a0b4eab"
+    },
+    {
+      "path": "apps/web/src/dashboard/ExpenseChart.tsx",
+      "size": 3004,
+      "sha256": "0cad64fc247a7a8e2d11afa0fb0dee9dcaf9198d599dc4acae737c69e87afd86"
+    },
+    {
+      "path": "apps/web/src/dashboard/PeriodSelector.test.tsx",
+      "size": 1477,
+      "sha256": "eef313849928773cdc1230ddeab6f2caa9aa03ca055a305a948ecac7e1fc671e"
+    },
+    {
+      "path": "apps/web/src/dashboard/PeriodSelector.tsx",
+      "size": 4830,
+      "sha256": "3a3be47bbc8aba54becba02b3d5d85cbf9217ddbe254c5ffbce01ee439002422"
     },
     {
       "path": "apps/web/src/dashboard/trendBar.ts",
@@ -2589,8 +4084,8 @@
     },
     {
       "path": "apps/web/src/page.css",
-      "size": 52065,
-      "sha256": "0064f27f4c44822c220f97fa6c7f754f98763e775e95837b1b94efe5749cb42e"
+      "size": 62072,
+      "sha256": "a06be0ef347d442b7148b4aed45f51dec36e239e624dd19c66746705295c58c4"
     },
     {
       "path": "apps/web/src/persistence/openPwaLedger.test.ts",
@@ -2624,8 +4119,8 @@
     },
     {
       "path": "apps/web/src/pwa/pwa.css",
-      "size": 567,
-      "sha256": "02fd53a97d89bc17073da03297fcec5077578f3793047b062aa8630fd99ff118"
+      "size": 639,
+      "sha256": "c3d6c754124e0d31f162b6d5c07a98372f59481fffc5018743a1ec269366fbce"
     },
     {
       "path": "apps/web/src/pwa/PwaUpdateNotice.test.tsx",
@@ -2824,13 +4319,13 @@
     },
     {
       "path": "apps/web/src/startup/PreMountError.test.ts",
-      "size": 506,
-      "sha256": "405c1fc5bd2ea839b56cd9a26bb5f8a0f5108c30ad2bc34f5fe3df84405a5db6"
+      "size": 507,
+      "sha256": "eb231a072ca5ca1778a1836ce6c25944bbba667e6816f8f40007d43a6bcef13e"
     },
     {
       "path": "apps/web/src/startup/PreMountError.ts",
-      "size": 854,
-      "sha256": "c71a6bc6f6f58f06cda8b7e542dad37f22980f0d35c3d7425d7a7847ecaf13d0"
+      "size": 860,
+      "sha256": "5d6a9fa1aa8b1e03ccd129815b6b14e806af4fcc7bceafca1a29a1559b1cfc8b"
     },
     {
       "path": "apps/web/src/startup/RecoveryBackupVerification.test.ts",
@@ -2844,8 +4339,8 @@
     },
     {
       "path": "apps/web/src/startup/startup.css",
-      "size": 3619,
-      "sha256": "8675dec33e42fcd6c771648fbc9c15b10b296d43785999f4e3be979412fec08b"
+      "size": 3657,
+      "sha256": "5ff561f0046bb6619ad7f7c1c1d030953126101052093bcb3bb8fc1606da4c9f"
     },
     {
       "path": "apps/web/src/startup/StartupBootstrap.test.ts",
@@ -2919,8 +4414,8 @@
     },
     {
       "path": "apps/web/src/startup/StartupRecoveryScreen.tsx",
-      "size": 5198,
-      "sha256": "c8bd1c53ad4e68bbcb5339df1d8687aa7127bb44a8ea0f850ea6ab3f18c62c96"
+      "size": 5199,
+      "sha256": "e588e06babeb03b7fe26dc0abab92d98e68beaef4aec4c9e357bd49216deffaa"
     },
     {
       "path": "apps/web/src/startup/StorageDiscovery.test.ts",
@@ -3044,8 +4539,8 @@
     },
     {
       "path": "apps/web/src/transactions/transactions.css",
-      "size": 14920,
-      "sha256": "0efe6a3ce60c8768834fd61e9894dbafa4abe22efd89cbcf8532baa325e05428"
+      "size": 15081,
+      "sha256": "ac17cbf02b56058452e174bbf21ee37da2352f2a5d24294e7be31aa2d3d53e12"
     },
     {
       "path": "apps/web/src/transactions/TransactionsPage.test.tsx",
@@ -3089,13 +4584,13 @@
     },
     {
       "path": "apps/web/vite.config.ts",
-      "size": 2845,
-      "sha256": "9a333b2034f98e8b0812afa940c99afc8ec8b57b27d0d15bc976f7c7ba6514e5"
+      "size": 2794,
+      "sha256": "1480fbb86f09d23513821aee4181525fb41286c3b573723747739380d36a2647"
     },
     {
       "path": "CHANGELOG.md",
-      "size": 71878,
-      "sha256": "f8b3a48ab7f0e4de93f4d8d26688b68692f6e3fef7ecb60ea451f84965901f81"
+      "size": 72145,
+      "sha256": "f8c348a74d1c607935815dae0241e667b5a89d72d7f05ac5822976ddc011b089"
     },
     {
       "path": "design/mockup/README.md",
@@ -3271,6 +4766,16 @@
       "path": "docs/CONTEXT.md",
       "size": 1420,
       "sha256": "e13afbc3fea436579ef7e1ba8d391204766021fb47ddae8348739aedf4c3eef2"
+    },
+    {
+      "path": "docs/context/SKILLS_INDEX.md",
+      "size": 806,
+      "sha256": "f0f749f3902506bf28876000f81b1747fd834e5f70bc8d1d1bc51d5c2552a5dc"
+    },
+    {
+      "path": "docs/context/SOURCES_INDEX.md",
+      "size": 1204,
+      "sha256": "35e039397d1c24f6d85897ad8c5e76b4b1e137f6f7c61358e40fbeb44542244d"
     },
     {
       "path": "docs/CURRENT_SOURCES.md",
@@ -3503,6 +5008,21 @@
       "sha256": "0de0680c35d83fc020115180b36a9b33f3611dbd9a342d25377dc964796f9440"
     },
     {
+      "path": "docs/ux/bilriva-v2/brand-assets.md",
+      "size": 3426,
+      "sha256": "098cfcfdad85c8743a089bfbcd3b4c939210c2edec6292cb74634d2aecd0d4e6"
+    },
+    {
+      "path": "docs/ux/bilriva-v2/design-token-decision-register.md",
+      "size": 38699,
+      "sha256": "92488518d1789a6e1ea57be7a10d4058b5ca4031b8e52e6deae051c02f2e70dc"
+    },
+    {
+      "path": "docs/ux/bilriva-v2/home-v2-mapping-decision-register.md",
+      "size": 39042,
+      "sha256": "b2d2ce7862c562ac164e8409b9d5e9a526182077ac300fecd2f8354ddb09c21a"
+    },
+    {
       "path": "docs/ux/C3_SCREEN_AUDIT_FRAMEWORK.md",
       "size": 7940,
       "sha256": "4a5d6c064c1294312a0b95a9d25f1af9dc588b9b8deb863d283d95a15ff5c0f6"
@@ -3536,6 +5056,46 @@
       "path": "docs/ux/PRIMARY_FLOWS.md",
       "size": 1313,
       "sha256": "efc6af4fb5f1b383191abd28ce4ac4e4e2da287c2758367255bc84bd6dd7c969"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/3-designer-debate.md",
+      "size": 4052,
+      "sha256": "8c38e4b7142b2e665e0613298eec92f4e0924982154babf43c00d399c44eee19"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/audit-live-site.md",
+      "size": 2942,
+      "sha256": "5fa0baddc8784610b01ed26dcee0c928dacf80c7c0741b1fc75a0d42f4d214b5"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/LICENSE",
+      "size": 1070,
+      "sha256": "d116e214adbcab1c96e680695bcda5c629f00d72425f83e18770ce5e156c17d4"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/mercury-x-linear.md",
+      "size": 8654,
+      "sha256": "9ae6c28c8735d325000278131004e17ac91e37dbc2d9162dc77f8096129b9e33"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/mercury.md",
+      "size": 3896,
+      "sha256": "04179ca7c1826bd8cb43dd7379839aa5d6da75c366089a833c61cb3f30887ec9"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/posthog.md",
+      "size": 3681,
+      "sha256": "59f9c3dddacefde2b78477dc683fdcb3a1378ec2a42ea1e31ac5a1e8a0d69b0a"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/provenance.md",
+      "size": 923,
+      "sha256": "80db17dd8319ad9ebf39d94c04c8c5e8f11564fa29d2257b9b27e13cc7d2f4d0"
+    },
+    {
+      "path": "docs/ux/references/awesome-claude-design/README.md",
+      "size": 1491,
+      "sha256": "5bbdfa2a402d5ec41bb35d572919c5eb1b5879459d31fe9b840401c60ad91ed0"
     },
     {
       "path": "docs/ux/STITCH_SCREEN_MATRIX.md",
@@ -3649,13 +5209,13 @@
     },
     {
       "path": "packages/database-tauri/src/openTauriLedger.ts",
-      "size": 4139,
-      "sha256": "24f63ab2c91306b2dfbff0a6260fe2e55f744f781b210d15a80d5c36cdd8e673"
+      "size": 4493,
+      "sha256": "f5ea38c035c0f535ab19398b33f355030262d486e2b936d4866688cc242bca87"
     },
     {
       "path": "packages/database-tauri/src/TauriSqliteDatabase.test.ts",
-      "size": 3836,
-      "sha256": "6aff3a1e4dc8f1463b20882e30a0d7a5d77d97d6fba69b6e98f7e07cc9b53f26"
+      "size": 4576,
+      "sha256": "56483e715a3042af728f14bfeeb72b4457d1d01370aedab3612e30dee30d731a"
     },
     {
       "path": "packages/database-tauri/src/TauriSqliteDatabase.ts",
@@ -3744,8 +5304,8 @@
     },
     {
       "path": "packages/database/src/in-memory/InMemoryLedgerRepository.ts",
-      "size": 46981,
-      "sha256": "e89675309b877379982ce21dee6d8ee44317de9d0db91682e3d2a408465a0b6a"
+      "size": 48870,
+      "sha256": "189cba2046242820d2234e41467ac5f61574a9e65b89901db541d3cfbc173c18"
     },
     {
       "path": "packages/database/src/index.ts",
@@ -3754,13 +5314,13 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbLedgerRepository.test.ts",
-      "size": 45777,
-      "sha256": "4b527bf9068c4dbe6e74814c7773b8dc08c831c4aeba610aaa264a049b1e22a1"
+      "size": 50244,
+      "sha256": "657510635e4f5c91ab3a004d7b7f1227f09e236bdaccf37d023c5eb22d73aa26"
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbLedgerRepository.ts",
-      "size": 107088,
-      "sha256": "fd5dfd69cc67eee0e90e71c7cf5b21a7bd05d1e0685c7353fdcaa8edf688b408"
+      "size": 109700,
+      "sha256": "62ae6fcc4c0beaebd1b6eec77a204de12efa346880e43f7daeeb53c63a612c8f"
     },
     {
       "path": "packages/database/src/indexeddb/openIndexedDbLedger.ts",
@@ -3964,13 +5524,13 @@
     },
     {
       "path": "packages/database/src/seed/demoLedgerSeed.test.ts",
-      "size": 5256,
-      "sha256": "63a809d47cf36a6efd21d1bce1d2fd10f1316759e3256f206ff30c8fcb527288"
+      "size": 6018,
+      "sha256": "7148880379d0421ee97875b4ef9a873128eba7c8c64455cc7bd6fe9d2e79a36d"
     },
     {
       "path": "packages/database/src/seed/demoLedgerSeed.ts",
-      "size": 14310,
-      "sha256": "2de86a8993d8c8e9d36081f95e6cff5a0ae9a1b1b2d01753c7961a11747189b0"
+      "size": 7064,
+      "sha256": "460bf2d047cb7d647419d12ca0400d81df183781385ab8b31ae397cfcc04f0a0"
     },
     {
       "path": "packages/database/src/seed/DemoSeedError.ts",
@@ -3994,13 +5554,13 @@
     },
     {
       "path": "packages/database/src/sqlite/SqliteLedgerRepository.test.ts",
-      "size": 42867,
-      "sha256": "3551169e66de41c1fdab5d9abc046eb8ce34d8956381225b27cb9c9f61873b85"
+      "size": 48317,
+      "sha256": "eac9e1008b077b14f4bc8cacbd757c4f4b6cdda373bea14a292f3dae5f4466f8"
     },
     {
       "path": "packages/database/src/sqlite/SqliteLedgerRepository.ts",
-      "size": 112596,
-      "sha256": "7dca67bbc94142b00d2d35d884dbaf33248e489ad34079f7079f74f68ed5be61"
+      "size": 116358,
+      "sha256": "8527b0f414d05412c6122af6371472f2718cba7d9594d702627922d075d85263"
     },
     {
       "path": "packages/database/tsconfig.json",
@@ -4164,8 +5724,8 @@
     },
     {
       "path": "packages/domain/src/repositories/LedgerRepository.ts",
-      "size": 6416,
-      "sha256": "d1af946ee6bd64071905a6dcaf15fd88e24a9b0a8d008381e83aa69a4001fa07"
+      "size": 7296,
+      "sha256": "a919ed78fcc889c53fe4742d19541193649cc059733100f8795d74409e56f976"
     },
     {
       "path": "packages/domain/src/services/accountHierarchy.test.ts",
@@ -4434,23 +5994,23 @@
     },
     {
       "path": "packages/ui/src/AppShell.test.tsx",
-      "size": 9445,
-      "sha256": "7c35762665472f1e4748105a56606da683898d4e4bd14d9b9b7557b06f5a0d60"
+      "size": 9345,
+      "sha256": "bd64f2c1abe96d4c50e96eb790fbede1aabba8b19b2c9f9803f9da24c0b74171"
     },
     {
       "path": "packages/ui/src/AppShell.tsx",
-      "size": 6044,
-      "sha256": "ac039d178bf28b83dc3515d7b3e97296c416dd55ec24c3f2c69551cf3756036b"
+      "size": 5348,
+      "sha256": "b697190f5a71651c414a0f622d78a5d4b1e93798e2b97aff3c2724a74f366514"
     },
     {
       "path": "packages/ui/src/ErrorBoundary.test.tsx",
-      "size": 810,
-      "sha256": "c120f956e482f0426f13841ec9be10cc57b4726689e55a9c1e06ba94c2163e87"
+      "size": 811,
+      "sha256": "9309361ac68ccf21b45f64caa2fd9510a843b59ef07adaf300638ab66053b075"
     },
     {
       "path": "packages/ui/src/ErrorBoundary.tsx",
-      "size": 1420,
-      "sha256": "48fabe26256dd080fd8ef644a87d96430f08f3166787e6f5a4f05061b0942d88"
+      "size": 1421,
+      "sha256": "ee5fa1504b1e0c3c8d485475bca57b855f6b9e9e88c7c8d9205776f179dc8733"
     },
     {
       "path": "packages/ui/src/FinancialAmount.test.tsx",
@@ -4489,8 +6049,8 @@
     },
     {
       "path": "packages/ui/src/MobileBottomNavigation.tsx",
-      "size": 1586,
-      "sha256": "4f8c0b0e454c075021aff1c7d7a28d23eda84aff83195a6f9001235e16b2269e"
+      "size": 1745,
+      "sha256": "afec45cb890b48d6ec4ff7c6306c91bd314d6a5f7c03dfd4e713a859dc6259f5"
     },
     {
       "path": "packages/ui/src/MobileHeader.tsx",
@@ -4499,8 +6059,8 @@
     },
     {
       "path": "packages/ui/src/MobileNavigationSheet.tsx",
-      "size": 3403,
-      "sha256": "4966f84b4754b500ca8d0631b5141e842824cddf473ef9fe29ed0954f914d4ea"
+      "size": 3404,
+      "sha256": "beec7c83a18314dfd819b52534bf2887baa430bd21fdc2b750f83d28bc7a2196"
     },
     {
       "path": "packages/ui/src/NavIcon.test.tsx",
@@ -4529,13 +6089,13 @@
     },
     {
       "path": "packages/ui/src/SidebarNavigation.tsx",
-      "size": 5268,
-      "sha256": "dcdc40aef89f2bd818973d687b9f4834a346e6ec256d7b3eaff204ad415ac4ed"
+      "size": 5305,
+      "sha256": "9c4dee4d3ae18756a853ea5aac598b19d0d5c3cef7ca623943b19765d381d755"
     },
     {
       "path": "packages/ui/src/styles.css",
-      "size": 24554,
-      "sha256": "dec5d3d2d3c18cc564ea6d67dd26ff0008d771141d0fd25569db61ff04c9ef55"
+      "size": 28334,
+      "sha256": "e66eaf86a801bbdbf2a1fd5a8f652569d16f0173fdc481038936f7481fb57caf"
     },
     {
       "path": "packages/ui/src/SyncConflictBanner.test.tsx",
@@ -4609,18 +6169,23 @@
     },
     {
       "path": "scripts/codex-orchestrator.mjs",
-      "size": 21523,
-      "sha256": "e369cc07026168adf368b7c55fb2f2dcca68d7427b173c22c2329fe8b0ea4663"
+      "size": 23416,
+      "sha256": "aef4efea241b737b80b1c22d67df9bf3912fdfcd786ca192647210eed5f9b8b2"
     },
     {
       "path": "scripts/codex-orchestrator.test.mjs",
-      "size": 5086,
-      "sha256": "259fb36241d0be040418d3ebb2c9be8e0fc95f1d9774ab1332232a560ffea3e7"
+      "size": 15049,
+      "sha256": "a61fbbd896a8501ff66ffe8466cb1ea6c1d34357bba0f8d0b4f3deb581a4a86e"
     },
     {
       "path": "scripts/configure-android-signing.mjs",
       "size": 3480,
       "sha256": "e6c9a1681eb9eee9401937ab02f028d7c72790170e287e4d7585921400f7460c"
+    },
+    {
+      "path": "scripts/context-sync.mjs",
+      "size": 1066,
+      "sha256": "55862ee71363511f5dfd93f3fd0437db7070ba18ecc2ca454d406542f2b00a4c"
     },
     {
       "path": "scripts/doctor.mjs",
@@ -4633,24 +6198,59 @@
       "sha256": "904be7a861ac0c1362a4d4671146e780ad9780dfc59a2b1ace6c990db336c0ae"
     },
     {
+      "path": "scripts/run-tauri-isolated.mjs",
+      "size": 3280,
+      "sha256": "45b1c67a79a817a0eb62ab68178a6de3dcc10c1adce178119739ab97b300c2f1"
+    },
+    {
       "path": "scripts/setup-git-hooks.mjs",
       "size": 732,
       "sha256": "2b6a2978198c26b9b8d51dea49f3b66b66989485928c27dd2d168c7584e55228"
     },
     {
+      "path": "scripts/tauri-isolation.mjs",
+      "size": 4574,
+      "sha256": "b4fa0001af5a425d8b4e49c5bfc30facfaca122fd5e204c3fbb8aafa663c6f99"
+    },
+    {
+      "path": "scripts/tauri-isolation.test.mjs",
+      "size": 1939,
+      "sha256": "8ea239bfb29eb99784b2e806c1b42afd868ecc3fd0b674d14d3ed435387656a5"
+    },
+    {
       "path": "scripts/validate-ui-ux-review.mjs",
-      "size": 3383,
-      "sha256": "5f277237c9eadae2cfb6349d713a2cc4812177784fae0291841a6db20fe3c6a2"
+      "size": 6760,
+      "sha256": "931a593a1bb8a33267c0d95349a20043eda9ab8431ad116dc24b16514a29cca2"
     },
     {
       "path": "scripts/validate-ui-ux-review.test.mjs",
-      "size": 2173,
-      "sha256": "be46306f4514ea5c8d08201074e6ba2cee8fc15988723bb12509d2f68feda8b8"
+      "size": 6577,
+      "sha256": "37e0b6be1828d8576b8b9886aa637519943d5e2447991330877374498b27c19b"
     },
     {
       "path": "scripts/verify-project.sh",
       "size": 263,
       "sha256": "09cf7da5878e096cf99f40480c8d2c10ef0bc0b9b48dcd60777d1b73a190e246"
+    },
+    {
+      "path": "specs/001-bilriva-home-v2/checklists/requirements.md",
+      "size": 2290,
+      "sha256": "a3afce667d8f2a92729d4e19ce52d29bda5f3c28e1d202e669b95e200cb772ac"
+    },
+    {
+      "path": "specs/001-bilriva-home-v2/plan.md",
+      "size": 52644,
+      "sha256": "eacfe5540c9f9ee8d5fdb6a231ec2100a2252a534cfb1451022eec93cd83a393"
+    },
+    {
+      "path": "specs/001-bilriva-home-v2/spec.md",
+      "size": 117142,
+      "sha256": "748ecc20d9a67fa6952a102ea9f46aad1b2f2cef6a4031c6516d9710c0cf0185"
+    },
+    {
+      "path": "specs/001-bilriva-home-v2/tasks.md",
+      "size": 72439,
+      "sha256": "d591a73f4eb26ee63482623a9814bf233ef38dfa1d4e00a1fe302f5e22736fce"
     },
     {
       "path": "test/benchmarks/hardeningBenchmark.test.ts",
@@ -4659,8 +6259,8 @@
     },
     {
       "path": "test/e2e/accounts.spec.ts",
-      "size": 4621,
-      "sha256": "03f127164b074a1c6a73a7e30334d7a3f0529cad9bd38ceb156211e94582d8b1"
+      "size": 4716,
+      "sha256": "a2060b2cbfbc5414dc37397d77e1baf0db4201d7db629a6b711b993697de2d6f"
     },
     {
       "path": "test/e2e/accounts.spec.ts-snapshots/accounts-1440-chromium-1440-linux.png",
@@ -4669,13 +6269,13 @@
     },
     {
       "path": "test/e2e/accounts.spec.ts-snapshots/accounts-1440-chromium-1440-win32.png",
-      "size": 123296,
-      "sha256": "81f91609b7c3f585463fba75afaffe8e61acc38ea957c4462a1125f4778866fc"
+      "size": 122187,
+      "sha256": "46839a77eb71c7d075a4f121e55232cf75646b1ceb5e53305169883c97d3f6fd"
     },
     {
       "path": "test/e2e/app-shell.spec.ts",
-      "size": 3975,
-      "sha256": "096b3067a3f225b27bbed17e56293090edbea351a561eb88d45bbfa3d1860d32"
+      "size": 3931,
+      "sha256": "48bdbb79e9a20c8a5b6ab1727c1663c00fba81739a06ecb6cedccf98e92ca60d"
     },
     {
       "path": "test/e2e/atomic-rollback.spec.ts",
@@ -4694,18 +6294,18 @@
     },
     {
       "path": "test/e2e/budgets.spec.ts",
-      "size": 3294,
-      "sha256": "cfafa854bc06045c2f9440deee1dde3d82e271b20de43df16c01140b7d11d196"
+      "size": 3389,
+      "sha256": "7b6081610cb941f22b3fe1c626c29e1aa3fe50458e63521e08e20e9315c89767"
     },
     {
       "path": "test/e2e/c3-accounts-audit.spec.ts",
-      "size": 3475,
-      "sha256": "66730b0ed5e035ed08c7328b3ec85bc31a6f096decc040410e85cfc60f85ff7e"
+      "size": 3570,
+      "sha256": "4d9626204d2ba198f0b79c1a762c422908ad976062684808fd5a0a4f89a3abe7"
     },
     {
       "path": "test/e2e/c3-dashboard-audit.spec.ts",
-      "size": 3310,
-      "sha256": "0a176fae172e9fd19256dc760326177c0ad991211a312fe775b2ad1fa0f5c7f3"
+      "size": 3440,
+      "sha256": "4ae49871faaf81068143f3d6b2d0a2bf4ebbbbdcddf4c0596ba96c0b5454ee1b"
     },
     {
       "path": "test/e2e/c3-notifications-audit.spec.ts",
@@ -4719,23 +6319,23 @@
     },
     {
       "path": "test/e2e/c3-security-app-lock.spec.ts",
-      "size": 3570,
-      "sha256": "69c96dbc4b503c2f3fedb7c33be737746dcdab7ecb06473325c0fb917debf36b"
+      "size": 3569,
+      "sha256": "92a050d2fccd5ddafe753d47444878359ce9a967b5dd626eb5a2e167bee6265b"
     },
     {
       "path": "test/e2e/c3-shell-audit.spec.ts",
-      "size": 4042,
-      "sha256": "92637084b56e4d9259805283b32e55fe16709ac93da70de37ec9e551b781fffb"
+      "size": 4035,
+      "sha256": "a14422b0d9d5ab0c31b78818fab25ad70bc95e805c509ed83eefaf4fdbd9ec47"
     },
     {
       "path": "test/e2e/c4-app-lock-settings-recovery-flow.spec.ts",
-      "size": 9252,
-      "sha256": "07fcb516f7a76d264e878d59458956ac26e8b2a7eb11c772dafc4ab9b2e49b94"
+      "size": 9347,
+      "sha256": "c6eb684d8ed503951669eb7b37fcff76a0bc360bbf98e2f00f32562c6e1e56cd"
     },
     {
       "path": "test/e2e/c4-backup-restore-drive-flow.spec.ts",
-      "size": 13034,
-      "sha256": "bfe9b57a63a0a278a0700c5fe6164977716d4360e6751c4b4ceb8f8252bfb369"
+      "size": 13100,
+      "sha256": "bd9f006e3aa8df75e1dcefb50d45a9c30eb1151a263b2b7f757a884ccd7fd136"
     },
     {
       "path": "test/e2e/c4-bank-statement-import-export-flow.spec.ts",
@@ -4744,38 +6344,38 @@
     },
     {
       "path": "test/e2e/c4-classification-search-journal-flow.spec.ts",
-      "size": 22889,
-      "sha256": "a4e5892df7e1a93b05c14de78507ad6273a3ba5b9be584d1362875fbf29ba58b"
+      "size": 23238,
+      "sha256": "8faf3981e5fad8f3ed9da5c06bff1f5a8404904253b4328b561b0ea6593a6a24"
     },
     {
       "path": "test/e2e/c4-first-start-account-flow.spec.ts",
-      "size": 10457,
-      "sha256": "33e61fcb32525ea0765f12509377bff902bed5c71256efd86c374e158f303eeb"
+      "size": 10649,
+      "sha256": "95c172dbc8fe4ec54c5353574000e98adf37d5d57116ca68a216380be7610a26"
     },
     {
       "path": "test/e2e/c4-income-expense-flow.spec.ts",
-      "size": 15306,
-      "sha256": "83f29ad9f65c1a1fa41711f3ee8f0bf698810352ffe9f99844d8e09cf1b41e43"
+      "size": 15759,
+      "sha256": "f2fa6593d4c6bbdb91f68efcd4e6a43369e514bc21422ff4d364dbf77c4ec8a2"
     },
     {
       "path": "test/e2e/c4-loans-investments-dashboard-analytics-flow.spec.ts",
-      "size": 14902,
-      "sha256": "6b3d35a46d13edf99f22e7104b7ea926b8dd0f1976131f3172576957d58f5aff"
+      "size": 14911,
+      "sha256": "2269c859fd0cde4fdbda2d706da32e82effd971de4356c68062a7dca750c9ea8"
     },
     {
       "path": "test/e2e/c4-money-manager-xlsx-migration-flow.spec.ts",
-      "size": 15273,
-      "sha256": "a922aa0fb36a6c7ab1441f75c5b485ea802b503f7007bebb923db5385127a138"
+      "size": 15283,
+      "sha256": "22f8b4970eb24ef65e1bd1422149d10d2cacf35e03d4de6fab68b7469ebfee74"
     },
     {
       "path": "test/e2e/c4-recurring-allocation-notifications-flow.spec.ts",
-      "size": 12842,
-      "sha256": "aba5851729e77d36f4610168b2153a4896e69fcafcca02ed484eec3345ded901"
+      "size": 12896,
+      "sha256": "97d9d385d30cc995341feb441f1ca448b36579db44b621348c417cafeb3f0994"
     },
     {
       "path": "test/e2e/c4-transfer-flow.spec.ts",
-      "size": 16035,
-      "sha256": "c570d4e4fffdd8f2ee75eb9ab080fec81e0a2f99ea156048abdf0179d75cc31e"
+      "size": 16418,
+      "sha256": "abc31232592f4766b6d89b89d32ff0f88903ad9bce2fbc524a1c6b7caffcd831"
     },
     {
       "path": "test/e2e/categories.spec.ts",
@@ -4784,8 +6384,8 @@
     },
     {
       "path": "test/e2e/dashboard.spec.ts",
-      "size": 1764,
-      "sha256": "ed51efc5788c852f05cc06e5b48efaf06b58077620e19fbf3c3ed20a64fcf6f6"
+      "size": 19637,
+      "sha256": "d84488c7d3d6742bf25906d8252b263d6e4d1b1dae761502f6dbc082284c030d"
     },
     {
       "path": "test/e2e/dashboard.spec.ts-snapshots/dashboard-1440-chromium-1440-linux.png",
@@ -4794,13 +6394,13 @@
     },
     {
       "path": "test/e2e/dashboard.spec.ts-snapshots/dashboard-1440-chromium-1440-win32.png",
-      "size": 223345,
-      "sha256": "2ab06d69ac538c600cc7bcd09eaff4b718342043399fc3ca3fb2952fcfdda7c3"
+      "size": 330151,
+      "sha256": "ae75d2e843139fef7e9aad4efb5c509422d01b3461f410c3723ca2af5f317edd"
     },
     {
       "path": "test/e2e/exports.spec.ts",
-      "size": 3588,
-      "sha256": "c29603a55c33e2d03f17322e65a1e7c4d4031d6f8a9e5cf495a5c932101a588e"
+      "size": 3778,
+      "sha256": "f3316176dad8c87046b3b8d2edd2d759bd154c36ba6ce2253eac7cff0746ddfc"
     },
     {
       "path": "test/e2e/fixtures/atomic-rollback.ts",
@@ -4834,8 +6434,8 @@
     },
     {
       "path": "test/e2e/global-search.spec.ts",
-      "size": 5352,
-      "sha256": "2072b7ceb7ffe2f13fb824fb3114a4454662bc296cf6cf15f9188bed53f03e72"
+      "size": 5732,
+      "sha256": "42b7aae99bd39cab2e153dac9fca67d47909384f7165003c838acf3a8c2d2914"
     },
     {
       "path": "test/e2e/google-drive-onboarding.spec.ts",
@@ -4844,8 +6444,8 @@
     },
     {
       "path": "test/e2e/imports.spec.ts",
-      "size": 9536,
-      "sha256": "35965018c13fd3fd5b3c2317a92815e602f484efb79124ac1a9109a794fabc6b"
+      "size": 10011,
+      "sha256": "1d7b732f0fa869c5f7352f5674871f115b2b50ebab0e21de601b1d166272a8b9"
     },
     {
       "path": "test/e2e/indexeddb-performance.spec.ts",
@@ -4879,23 +6479,23 @@
     },
     {
       "path": "test/e2e/phase-12-surfaces.spec.ts",
-      "size": 2839,
-      "sha256": "a31a17a792deef74fcd67c8342e7ff2adf872bd81d4a5d16deac55080d36c988"
+      "size": 2934,
+      "sha256": "7ce2ddf6c7b8a8606a5d67f88ae39ba0442a368feda371e36f1057c86b717965"
     },
     {
       "path": "test/e2e/pilot-ledger-flow.spec.ts",
-      "size": 1987,
-      "sha256": "1a7416f2d92dde4b5de7bc73d76a63dad8628041e25b57b13d10744663b4b31d"
+      "size": 2102,
+      "sha256": "f134759341553dca95c03c9bd00a6650a94df57e3a9a32a2d690cc4b05b4dc56"
     },
     {
       "path": "test/e2e/pwa-persistence.spec.ts",
-      "size": 4416,
-      "sha256": "257d757166aa281e9b5bc4929c794b4f9cc9feb6e1842b927cebdd306bcb0397"
+      "size": 4610,
+      "sha256": "900e6e0549cee69d6646275c88d5b12b0fa10b38df52fae7044472bb57f739bc"
     },
     {
       "path": "test/e2e/recurring.spec.ts",
-      "size": 7228,
-      "sha256": "aff1aa386839163b2ad1f4c5b77c5df94cbe2f33e4bee07ec5addebd062c3a22"
+      "size": 7341,
+      "sha256": "4db2876ade6469238adf24a645e173ebcb51d99e5417f49bd55226eb77ce829c"
     },
     {
       "path": "test/e2e/startup-multitab.spec.ts",
@@ -4914,18 +6514,18 @@
     },
     {
       "path": "test/e2e/startup.spec.ts",
-      "size": 1248,
-      "sha256": "804913e6a73cd76350d9ef34c629de49863b644f5fd4407f9d9adb3c085ced67"
+      "size": 1236,
+      "sha256": "b9b348ccfe561d517cd27707855a9ca4fdd36398f40c57549f5abd7212efc8f5"
     },
     {
       "path": "test/e2e/tags.spec.ts",
-      "size": 4176,
-      "sha256": "86b37cb8b7314527ecf9cd8df8b09397b84e24f8ceb9173d041bc95b91c97733"
+      "size": 4194,
+      "sha256": "4eb97e53d8d795d4201253e4d688f2ead0f64ab7867fc19c33d2411fd5b963b6"
     },
     {
       "path": "test/e2e/transactions.spec.ts",
-      "size": 20294,
-      "sha256": "768ebd384b1e65e627151a39c0dd3bc0e1f48f11bb2190392f5895a60e3a8851"
+      "size": 20474,
+      "sha256": "296e4c8c15c847118450a98657c324e6791205d3a5a2e3258ec50b11a752c182"
     },
     {
       "path": "test/project-privacy.test.ts",
