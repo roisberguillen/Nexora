@@ -52,6 +52,8 @@ Handoff 9.2.1: adapter implementato con integrazione UI ancora bloccata; nessun 
 
 Passo 9.2.2: adapter rettificato; lettura riuscita e stabilità locale non certificano la coerenza dello snapshot, disponibilità finanziaria individuale aggiunta, integrazione UI e indicatore offline ancora sospesi.
 
+Handoff 9.2.2: trust rectification pubblicata; adapter corretto ma non integrato, nessuna modifica shared.
+
 ## Passo 9.1 — HOME-007
 
 La presentazione delle percentuali delle categorie Home ora applica arrotondamento BigInt half-up a due decimali nel view-model, senza modificare il formatter globale. Test mirati 28/28 e build web verdi; HOME-007 e CP3 restano sottoposti ad approvazione formale.
