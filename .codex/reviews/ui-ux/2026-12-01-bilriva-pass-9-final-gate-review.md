@@ -1,0 +1,37 @@
+# UI/UX review — BILRIVA Passo 9 final gate preparation
+
+Manifest: nexora-ui-ux-mobile-desktop/v1
+Data: 2026-12-01
+Schermata: Home V2 final gate evidence
+Route: `overview`, shell and PWA
+Flusso principale: traceability, integrated regressions and CP8 decision package
+Reviewer/fase: Codex — Passo operativo 9
+Modifiche: handoff-only; no application changes
+
+## Verifiche
+
+| Area | ID | Esito | Evidenza / N.A. |
+| --- | --- | --- | --- |
+| Universale | U-01 | PASS | Baseline/context and current regression evidence reconciled. |
+| Mobile | M-01 | PASS | Prior six-viewport evidence retained. |
+| Desktop | D-01 | PASS | Current 1440 regression 5/5. |
+| Tablet | T-01 | PASS | Prior 768 evidence retained. |
+| Visuale | V-01 | PASS | Financial Precision/PWA correction evidence. |
+| Ricerca | R-01 | N/A | Fuori perimetro. |
+| Form | F-01 | N/A | Fuori perimetro. |
+| Feedback | FB-01 | PASS | Startup/offline/status evidence. |
+| Accessibilità | A-01 | PASS | Prior axe/keyboard/popover evidence; AT pending. |
+| Finanza | FN-01 | PASS | BigInt/persistence/chart chain reconciled; HOME-007 pending. |
+| Performance | P-01 | N/A | Detailed performance/CLS assigned residual. |
+
+## Decisione
+
+P0 correnti: Nessuno
+P1 correnti: HOME-007 percentage presentation; HOME-013/CP4; official/native/PWA runtime reservations
+P0 aperti: Nessuno
+P1/P2 aperti: CP1–CP8, R1–R6, two Spec Kit checklist items.
+
+## Esito finale
+
+Esito: PASS
+Decisione complessiva: PASS WITH RESERVATIONS.
