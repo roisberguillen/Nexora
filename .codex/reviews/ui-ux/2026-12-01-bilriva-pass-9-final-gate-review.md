@@ -46,6 +46,8 @@ Passo 9.1.2: rettifica documentale HOME-013 consolidata; indicatore offline limi
 
 Passo 9.2: implementazione HOME-013 bloccata in gate preliminare; nessuna modifica applicativa, shared o visuale pubblicata.
 
+Passo 9.2.1: adapter operativo Home puro aggiunto e testato; non integrato nella UI, indicatore offline sospeso e componenti shared invariati.
+
 ## Passo 9.1 — HOME-007
 
 La presentazione delle percentuali delle categorie Home ora applica arrotondamento BigInt half-up a due decimali nel view-model, senza modificare il formatter globale. Test mirati 28/28 e build web verdi; HOME-007 e CP3 restano sottoposti ad approvazione formale.
