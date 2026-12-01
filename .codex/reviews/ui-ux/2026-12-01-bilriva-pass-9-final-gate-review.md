@@ -42,6 +42,8 @@ Passo 9.1.1: ExpenseChart presenta le percentuali categoria con due decimali fis
 
 Handoff 9.1.1: contratto HOME-013 proposto con matrici complete; CP4 e T033 restano pending.
 
+Passo 9.1.2: rettifica documentale HOME-013 consolidata; indicatore offline limitato a ledger verificato offline, senza modifiche applicative o shared.
+
 ## Passo 9.1 — HOME-007
 
 La presentazione delle percentuali delle categorie Home ora applica arrotondamento BigInt half-up a due decimali nel view-model, senza modificare il formatter globale. Test mirati 28/28 e build web verdi; HOME-007 e CP3 restano sottoposti ad approvazione formale.
