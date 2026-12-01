@@ -58,6 +58,8 @@ Passo 9.2.3: guardie D5–D9 rettificate nell’adapter locale; 18 scenari coper
 
 Handoff 9.2.3: proposta cross-backend di coerenza pubblicata; nessuna modifica shared o integrazione Home eseguita.
 
+Passo 9.2.4: contratto A+C e preparazione CP1 documentati; nessuna implementazione shared o integrazione Dashboard.
+
 ## Passo 9.1 — HOME-007
 
 La presentazione delle percentuali delle categorie Home ora applica arrotondamento BigInt half-up a due decimali nel view-model, senza modificare il formatter globale. Test mirati 28/28 e build web verdi; HOME-007 e CP3 restano sottoposti ad approvazione formale.
