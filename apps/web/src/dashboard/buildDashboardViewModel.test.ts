@@ -89,6 +89,35 @@ describe("buildDashboardViewModel", () => {
     expect(next.expense.amountMinor).toBe(0n);
     expect(next.topExpenseCategories).toHaveLength(0);
   });
+  it("rounds Home category percentages half-up from minor units", () => {
+    const categories = ["a", "b"].map((id) => Category.create({ id, name: id.toUpperCase(), kindScope: "expense" }));
+    const model = buildDashboardViewModel(
+      {
+        ...minimalData([
+          transaction("a", "expense", 1n, "2026-08-10", "a"),
+          transaction("b", "expense", 2n, "2026-08-10", "b"),
+        ], [], [account()], categories),
+        selectedPeriod: "2026-08",
+      },
+      "EUR",
+      DASHBOARD_TEST_TODAY,
+    );
+    expect(model.topExpenseCategories.map((item) => item.percentageOfExpenses)).toEqual([66.67, 33.33]);
+
+    const rounded = buildDashboardViewModel(
+      {
+        ...minimalData([
+          transaction("a", "expense", 1n, "2026-08-10", "a"),
+          transaction("b", "expense", 31n, "2026-08-10", "b"),
+        ], [], [account()], categories),
+        selectedPeriod: "2026-08",
+      },
+      "EUR",
+      DASHBOARD_TEST_TODAY,
+    );
+    expect(rounded.topExpenseCategories.find((item) => item.id === "a")?.percentageOfExpenses).toBe(3.13);
+    expect(rounded.topExpenseCategories.find((item) => item.id === "b")?.percentageOfExpenses).toBe(96.88);
+  });
   it("include expected, booked e reconciled nei KPI ed esclude cancelled e expected dal budget", () => {
     const statuses = ["expected", "booked", "reconciled", "cancelled"] as const;
     const movements = statuses.map((status) =>

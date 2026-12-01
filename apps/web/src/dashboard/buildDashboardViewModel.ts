@@ -365,6 +365,14 @@ function buildTopCategories(
   categories: readonly Category[],
   currency: string,
 ): DashboardCategorySummary[] {
+  const percentageOfTotal = (amountMinor: bigint, totalMinor: bigint): number => {
+    if (totalMinor <= 0n) return 0;
+    const scaled = amountMinor * 10_000n;
+    const quotient = scaled / totalMinor;
+    const remainder = scaled % totalMinor;
+    const rounded = quotient + (remainder * 2n >= totalMinor ? 1n : 0n);
+    return Number(rounded) / 100;
+  };
   const splitByTransaction = new Map<string, TransactionSplit[]>();
   for (const split of splits)
     splitByTransaction.set(split.transactionId, [
@@ -404,10 +412,7 @@ function buildTopCategories(
               categories,
             ),
       amount,
-      percentageOfExpenses:
-        total.amountMinor > 0n
-          ? Number((amount.amountMinor * 10_000n) / total.amountMinor) / 100
-          : 0,
+      percentageOfExpenses: percentageOfTotal(amount.amountMinor, total.amountMinor),
     }))
     .sort((left, right) =>
       right.amount.amountMinor === left.amount.amountMinor
@@ -418,7 +423,7 @@ function buildTopCategories(
     );
   if (ranked.length <= 3) return ranked;
   const remaining = ranked.slice(3).reduce((sum, item) => sum.add(item.amount), Money.zero(currency));
-  return [...ranked.slice(0, 3), { id: "__other__", label: "Altre", amount: remaining, percentageOfExpenses: total.amountMinor > 0n ? Number((remaining.amountMinor * 10_000n) / total.amountMinor) / 100 : 0 }];
+  return [...ranked.slice(0, 3), { id: "__other__", label: "Altre", amount: remaining, percentageOfExpenses: percentageOfTotal(remaining.amountMinor, total.amountMinor) }];
 }
 function buildActivity(
   transactions: readonly Transaction[],
