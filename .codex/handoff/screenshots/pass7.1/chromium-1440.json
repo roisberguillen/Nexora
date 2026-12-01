@@ -1,0 +1,259 @@
+{
+  "initial": "Luglio",
+  "monthCount": 12,
+  "right": "Agosto",
+  "end": "Dicembre",
+  "home": "Gennaio",
+  "tempSelected": "true",
+  "appliedBefore": "luglio 2026",
+  "escapeFocus": null,
+  "error": "Inserisci un anno e un periodo supportati.",
+  "errorOpen": true,
+  "periodAfterError": "luglio 2026",
+  "contrast": [
+    {
+      "selector": "#overview",
+      "color": "rgb(16, 42, 48)",
+      "background": "rgb(247, 250, 250)",
+      "border": "rgb(16, 42, 48)",
+      "outline": "rgb(16, 42, 48)"
+    },
+    {
+      "selector": ".home-expense-chart",
+      "color": "rgb(16, 42, 48)",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(165, 187, 190)",
+      "outline": "rgb(16, 42, 48)"
+    },
+    {
+      "selector": ".home-period button",
+      "color": "rgb(16, 42, 48)",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(85, 119, 125)",
+      "outline": "rgb(16, 42, 48)"
+    }
+  ],
+  "targets": [
+    {
+      "name": "Finanza personale",
+      "width": 164,
+      "height": 44
+    },
+    {
+      "name": "Home",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Movimenti",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Conti",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Budget",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Ricorrenze e allocazioni",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Prestiti",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Investimenti",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Analisi",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Diario finanziario",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Categorie",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Tag",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Importa",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Esporta",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Backup",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Notifiche",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Impostazioni e cestino",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Profilo",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "Privacy e sicurezza",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "name": "‹",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "luglio 2026",
+      "width": 110.53125,
+      "height": 44
+    },
+    {
+      "name": "›",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": null,
+      "width": 112,
+      "height": 33.1875
+    },
+    {
+      "name": "Gennaio",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Febbraio",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Marzo",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Aprile",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Maggio",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Giugno",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Luglio",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Agosto",
+      "width": 92.5,
+      "height": 44
+    },
+    {
+      "name": "Settembre",
+      "width": 92.5,
+      "height": 56.375
+    },
+    {
+      "name": "Ottobre",
+      "width": 92.5,
+      "height": 56.375
+    },
+    {
+      "name": "Novembre",
+      "width": 92.5,
+      "height": 56.375
+    },
+    {
+      "name": "Dicembre",
+      "width": 92.5,
+      "height": 56.375
+    },
+    {
+      "name": "Annulla",
+      "width": 82.140625,
+      "height": 44
+    },
+    {
+      "name": "Applica",
+      "width": 82.671875,
+      "height": 44
+    },
+    {
+      "name": "Carica dati dimostrativi",
+      "width": 217.015625,
+      "height": 44
+    },
+    {
+      "name": "Barre",
+      "width": 68.71875,
+      "height": 44
+    },
+    {
+      "name": "Torta",
+      "width": 65.25,
+      "height": 44
+    },
+    {
+      "name": "Home",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "name": "Movimenti",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "name": "Analisi",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "name": "Menu",
+      "width": 0,
+      "height": 0
+    }
+  ],
+  "reducedMotion": "1e-05s"
+}
