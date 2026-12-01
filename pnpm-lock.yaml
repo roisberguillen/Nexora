@@ -186,6 +186,12 @@ importers:
         specifier: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
         version: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
 
+  packages/ledger-contracts:
+    dependencies:
+      '@nexora/domain':
+        specifier: workspace:*
+        version: link:../domain
+
   packages/ui:
     devDependencies:
       react:

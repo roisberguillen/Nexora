@@ -1,0 +1,15 @@
+{
+  "name": "@nexora/ledger-contracts",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --root ../.. packages/ledger-contracts/src/TransactionalReadPort.test.ts"
+  },
+  "dependencies": {
+    "@nexora/domain": "workspace:*"
+  }
+}
