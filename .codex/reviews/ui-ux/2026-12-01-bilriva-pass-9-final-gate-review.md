@@ -56,6 +56,8 @@ Handoff 9.2.2: trust rectification pubblicata; adapter corretto ma non integrato
 
 Passo 9.2.3: guardie D5–D9 rettificate nell’adapter locale; 18 scenari coperti, integrazione Dashboard e indicatore offline ancora sospesi.
 
+Handoff 9.2.3: proposta cross-backend di coerenza pubblicata; nessuna modifica shared o integrazione Home eseguita.
+
 ## Passo 9.1 — HOME-007
 
 La presentazione delle percentuali delle categorie Home ora applica arrotondamento BigInt half-up a due decimali nel view-model, senza modificare il formatter globale. Test mirati 28/28 e build web verdi; HOME-007 e CP3 restano sottoposti ad approvazione formale.
