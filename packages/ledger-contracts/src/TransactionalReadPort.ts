@@ -37,14 +37,25 @@ export interface LedgerCollectionMap {
 export type LedgerCollection = keyof LedgerCollectionMap;
 export type NonEmptyCollections = readonly [LedgerCollection, ...LedgerCollection[]];
 
-export interface TransactionalReadRequest<C extends NonEmptyCollections = NonEmptyCollections> {
-  readonly collections: C;
+type IsUnion<T, Whole = T> = T extends unknown ? ([Whole] extends [T] ? false : true) : never;
+type HasUnionMember<T extends readonly unknown[]> = T extends readonly [infer Head, ...infer Tail]
+  ? IsUnion<Head> extends true
+    ? true
+    : HasUnionMember<Tail>
+  : false;
+type IsPreciseCollections<C extends NonEmptyCollections> =
+  IsUnion<C> extends true ? false : HasUnionMember<C> extends true ? false : true;
+
+export interface TransactionalReadRequest<C extends NonEmptyCollections> {
+  readonly collections: IsPreciseCollections<C> extends true ? C : never;
   readonly historicalDataRequired: true;
 }
 
-export type BatchFor<C extends readonly LedgerCollection[]> = {
-  readonly [K in C[number]]: LedgerCollectionMap[K];
-};
+export type BatchFor<C extends readonly LedgerCollection[]> = C extends NonEmptyCollections
+  ? IsPreciseCollections<C> extends true
+    ? { readonly [K in C[number]]: LedgerCollectionMap[K] }
+    : never
+  : never;
 
 export interface TransactionalProvenance<C extends readonly LedgerCollection[]> {
   readonly backend: "opfs-sqlite-wasm" | "indexeddb" | "tauri-sqlite" | "in-memory";

@@ -1,5 +1,17 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-CONTRACT-HARDENING-2026-12-01`
+- Step: Passo operativo 9.2.7-A1
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-CONTRACT-HARDENING-2026-12-01.md`](reports/PASSO-9.2.7-A1-HOME013-CONTRACT-HARDENING-2026-12-01.md)
+- Baseline: `main` at `6d823ccd8770c1c6940fe4c29157440044212d7a`
+- HOME-013: contract hardening validated; producer/adapter runtime remains pending
+- Local Hub: deferred
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A-HOME013-LEDGER-CONTRACTS-IMPLEMENTATION-2026-12-01`
 - Step: Passo operativo 9
 - Status: `PASS WITH RESERVATIONS`

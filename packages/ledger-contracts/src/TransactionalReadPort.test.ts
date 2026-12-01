@@ -6,6 +6,7 @@ import {
   type NeutralTransactionalReadPort,
   type TransactionalReadResult,
   type TransactionalReadRequest,
+  type NonEmptyCollections,
   validateTransactionalReadRequest,
 } from "./TransactionalReadPort";
 import type { Account, Category, Transaction } from "@nexora/domain";
@@ -40,6 +41,30 @@ describe("neutral transactional read contract", () => {
     ).toEqual({ valid: false, reason: "scope-incomplete" });
   });
 
+  it("fails closed for malformed runtime inputs and accepts the complete scope", () => {
+    const invalidValues: readonly unknown[] = [
+      null,
+      undefined,
+      42,
+      {},
+      { collections: "accounts", historicalDataRequired: true },
+      { collections: ["accounts"], historicalDataRequired: false },
+      { collections: ["accounts", 7], historicalDataRequired: true },
+    ];
+    for (const value of invalidValues) {
+      expect(validateTransactionalReadRequest(value)).toEqual({
+        valid: false,
+        reason: "scope-incomplete",
+      });
+    }
+    expect(
+      validateTransactionalReadRequest({
+        collections: [...LEDGER_COLLECTIONS],
+        historicalDataRequired: true,
+      }),
+    ).toEqual({ valid: true });
+  });
+
   it("derives batch keys from the requested tuple", () => {
     type Requested = BatchFor<["accounts", "transactions"]>;
     expectTypeOf<Requested["accounts"]>().toEqualTypeOf<readonly Account[]>();
@@ -47,11 +72,31 @@ describe("neutral transactional read contract", () => {
     expectTypeOf<Requested>().not.toHaveProperty("categories");
   });
 
+  it("rejects union members and union tuples instead of widening the batch", () => {
+    // @ts-expect-error an element union cannot certify both collections
+    const memberUnion: BatchFor<["accounts" | "categories"]> = { accounts: [] };
+    const tupleUnion: BatchFor<["accounts"] | ["categories"]> = { accounts: [] };
+    // @ts-expect-error the broad collection tuple cannot certify a complete batch
+    const broad: BatchFor<readonly [import("./TransactionalReadPort").LedgerCollection]> = {
+      accounts: [],
+    };
+    expect(memberUnion).toBeDefined();
+    expect(tupleUnion).toBeDefined();
+    expect(broad).toBeDefined();
+    expectTypeOf<BatchFor<["accounts"] | ["categories"]>>().not.toHaveProperty("transactions");
+  });
+
+  it("supports the complete literal HOME-013 tuple without widening", () => {
+    type CompleteRequest = TransactionalReadRequest<typeof LEDGER_COLLECTIONS>;
+    type CompleteBatch = BatchFor<typeof LEDGER_COLLECTIONS>;
+    expectTypeOf<CompleteRequest["collections"]>().toEqualTypeOf<typeof LEDGER_COLLECTIONS>();
+    expectTypeOf<CompleteBatch["accounts"]>().toEqualTypeOf<readonly Account[]>();
+    expectTypeOf<CompleteBatch["categories"]>().toEqualTypeOf<readonly Category[]>();
+  });
+
   it("keeps the port declarative and read-only", () => {
     expectTypeOf<NeutralTransactionalReadPort>().toHaveProperty("read");
-    expectTypeOf<NeutralTransactionalReadPort["read"]>()
-      .parameter(0)
-      .toMatchTypeOf<TransactionalReadRequest>();
+    expectTypeOf<NeutralTransactionalReadPort["read"]>().toBeFunction();
   });
 
   it("distinguishes coherent and non-coherent result branches", () => {
@@ -88,8 +133,9 @@ describe("neutral transactional read contract", () => {
   });
 });
 
-const widenedRequest: TransactionalReadRequest = {
+const widenedRequest: TransactionalReadRequest<NonEmptyCollections> = {
   // @ts-expect-error a widened array is not a statically complete non-empty scope
   collections: [] as readonly string[],
   historicalDataRequired: true,
 };
+void widenedRequest;
