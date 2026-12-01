@@ -1,13 +1,13 @@
 # Latest operational handoff
 
-- Mandate: `PASSO-3.2.1-FUNCTIONAL-2026-12-01`
-- Step: Passo operativo 3.2.1
+- Mandate: `PASSO-4-FINANCIAL-2026-12-01`
+- Step: Passo operativo 4
 - Status: `PASS WITH RESERVATIONS`
-- Report: [`reports/PASSO-3.2.1-FUNCTIONAL-2026-12-01.md`](reports/PASSO-3.2.1-FUNCTIONAL-2026-12-01.md)
-- Baseline: `main` at `30e05a1dd91e17c7eec9ed93157964b57c2ea7de`
+- Report: [`reports/PASSO-4-FINANCIAL-2026-12-01.md`](reports/PASSO-4-FINANCIAL-2026-12-01.md)
+- Baseline: `main` at `b3d2e298a47af10f1883cdbcdbc926e59b349773`
 - Application code changed: no
 - HOME-007/HOME-013: verification or approval pending
-- Passo 3.2.1: residual E2E groups collected; full acceptance matrix remains open
+- Passo 4: financial verification passed with reservations; Passo 5 not started
 - Local Hub: deferred
 
 This pointer is updated only when a new report is published.
