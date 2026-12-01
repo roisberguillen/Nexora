@@ -7,6 +7,7 @@ Route: `overview`
 Flusso principale: approved static theme/background color alignment
 Reviewer/fase: Codex — Passo operativo 8.3
 Modifiche: only authorized manifest/meta values; no app tokens/components
+Commit scope: application diff limited to `apps/web/vite.config.ts` and `apps/web/index.html`.
 
 ## Verifiche
 

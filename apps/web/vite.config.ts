@@ -60,8 +60,8 @@ export default defineConfig({
         start_url: "/",
         scope: "/",
         display: "standalone",
-        background_color: "#f8f9ff",
-        theme_color: "#0e3ec7",
+        background_color: "#f7fafa",
+        theme_color: "#123b46",
         icons: [
           { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "/brand/icon-positive-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
