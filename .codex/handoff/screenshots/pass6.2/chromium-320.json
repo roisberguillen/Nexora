@@ -1,0 +1,393 @@
+{
+  "fixtureText": "Spese per categoria nel periodo Luglio 2026CategoriaImportoPercentuale Spese demo → Casa demo780,00 €87% Spese demo → Spesa quotidiana demo83,90 €9,4% Spese demo → Tempo libero demo32,50 €3,6%",
+  "themes": {
+    "light": {
+      "table": {
+        "x": 41,
+        "right": 279,
+        "width": 238,
+        "clientWidth": 238,
+        "scrollWidth": 238,
+        "scrollLeft": 0,
+        "maxScroll": 0,
+        "overflowX": "visible",
+        "whiteSpace": "normal"
+      },
+      "chart": {
+        "x": 16,
+        "right": 304,
+        "width": 288,
+        "clientWidth": 286,
+        "scrollWidth": 286,
+        "scrollLeft": 0,
+        "maxScroll": 0,
+        "overflowX": "auto",
+        "whiteSpace": "normal"
+      },
+      "ancestors": [
+        {
+          "tag": "TABLE",
+          "cls": "",
+          "box": {
+            "x": 41,
+            "right": 279,
+            "width": 238,
+            "clientWidth": 238,
+            "scrollWidth": 238,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "cls": "data-panel home-expense-chart",
+          "box": {
+            "x": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 286,
+            "scrollWidth": 286,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "auto",
+            "whiteSpace": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "cls": "dashboard-page",
+          "box": {
+            "x": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        },
+        {
+          "tag": "MAIN",
+          "cls": "main-content",
+          "box": {
+            "x": 0,
+            "right": 320,
+            "width": 320,
+            "clientWidth": 320,
+            "scrollWidth": 320,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 162.265625,
+          "right": 217.890625,
+          "width": 55.625,
+          "clientWidth": 56,
+          "scrollWidth": 56,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 217.890625,
+          "right": 279,
+          "width": 61.109375,
+          "clientWidth": 61,
+          "scrollWidth": 61,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        }
+      ],
+      "rows": [
+        {
+          "x": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        }
+      ],
+      "afterScroll": {
+        "scrollLeft": 0,
+        "scrollWidth": 286,
+        "clientWidth": 286
+      }
+    },
+    "dark": {
+      "table": {
+        "x": 41,
+        "right": 279,
+        "width": 238,
+        "clientWidth": 238,
+        "scrollWidth": 238,
+        "scrollLeft": 0,
+        "maxScroll": 0,
+        "overflowX": "visible",
+        "whiteSpace": "normal"
+      },
+      "chart": {
+        "x": 16,
+        "right": 304,
+        "width": 288,
+        "clientWidth": 286,
+        "scrollWidth": 286,
+        "scrollLeft": 0,
+        "maxScroll": 0,
+        "overflowX": "auto",
+        "whiteSpace": "normal"
+      },
+      "ancestors": [
+        {
+          "tag": "TABLE",
+          "cls": "",
+          "box": {
+            "x": 41,
+            "right": 279,
+            "width": 238,
+            "clientWidth": 238,
+            "scrollWidth": 238,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "cls": "data-panel home-expense-chart",
+          "box": {
+            "x": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 286,
+            "scrollWidth": 286,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "auto",
+            "whiteSpace": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "cls": "dashboard-page",
+          "box": {
+            "x": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        },
+        {
+          "tag": "MAIN",
+          "cls": "main-content",
+          "box": {
+            "x": 0,
+            "right": 320,
+            "width": 320,
+            "clientWidth": 320,
+            "scrollWidth": 320,
+            "scrollLeft": 0,
+            "maxScroll": 0,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 162.265625,
+          "right": 217.890625,
+          "width": 55.625,
+          "clientWidth": 56,
+          "scrollWidth": 56,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 217.890625,
+          "right": 279,
+          "width": 61.109375,
+          "clientWidth": 61,
+          "scrollWidth": 61,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 162.265625,
+          "width": 121.265625,
+          "clientWidth": 121,
+          "scrollWidth": 121,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        }
+      ],
+      "rows": [
+        {
+          "x": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        },
+        {
+          "x": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "scrollLeft": 0,
+          "maxScroll": 0,
+          "overflowX": "visible",
+          "whiteSpace": "normal"
+        }
+      ],
+      "afterScroll": {
+        "scrollLeft": 0,
+        "scrollWidth": 286,
+        "clientWidth": 286
+      }
+    }
+  }
+}
