@@ -1,0 +1,26 @@
+{
+  "theme": "system",
+  "resolvedScheme": "dark",
+  "headerBackground": "rgb(11, 30, 36)",
+  "bodyFont": "\"Inter Variable\", Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+  "amountFont": "\"JetBrains Mono Variable\", monospace",
+  "amountVariant": "tabular-nums",
+  "amountWeight": "750",
+  "amountLineHeight": "34px",
+  "fontsReady": "loaded",
+  "loadedFonts": [
+    "Inter Variable:unloaded",
+    "Inter Variable:unloaded",
+    "Inter Variable:unloaded",
+    "Inter Variable:unloaded",
+    "Inter Variable:unloaded",
+    "Inter Variable:unloaded",
+    "Inter Variable:loaded",
+    "JetBrains Mono Variable:unloaded",
+    "JetBrains Mono Variable:unloaded",
+    "JetBrains Mono Variable:unloaded",
+    "JetBrains Mono Variable:unloaded",
+    "JetBrains Mono Variable:unloaded",
+    "JetBrains Mono Variable:loaded"
+  ]
+}
