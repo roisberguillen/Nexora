@@ -62,6 +62,8 @@ Passo 9.2.4: contratto A+C e preparazione CP1 documentati; nessuna implementazio
 
 Passo 9.2.5: capacità transazionali esistenti consolidate e contratto CP1 pronto per revisione; nessuna implementazione eseguita.
 
+Passo 9.2.6: contratto TypeScript additivo applicativo pubblicato con nove collezioni; nessuna implementazione backend o integrazione UI.
+
 Passo 9.2.6: contratto TypeScript additivo `@nexora/application` con nove collezioni e risultati discriminati; nessuna implementazione backend o integrazione UI.
 
 ## Passo 9.1 — HOME-007
