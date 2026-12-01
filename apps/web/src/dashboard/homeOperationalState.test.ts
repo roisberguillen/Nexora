@@ -1,46 +1,54 @@
 import { describe, expect, it } from "vitest";
-import { deriveHomeOperationalState } from "./homeOperationalState";
+import { deriveHomeOperationalState, type HomeOperationalEvidence } from "./homeOperationalState";
 
-const ready = {
-  application: "ready" as const,
-  financialLedgerStatus: "non-empty" as const,
-  modelAvailable: true,
-  readSucceeded: true,
-  activeMutations: 0,
-  revisionMatches: true,
-  connectivity: "online" as const,
+const base: HomeOperationalEvidence = {
+  application: "ready", financialLedgerStatus: "non-empty", repositoryAvailable: true,
+  readSucceeded: true, modelAvailable: true, localStability: "stable", coherence: "not-demonstrated",
+  activeMutations: 0, revisionMatches: true, connectivity: "online",
 };
 
 describe("deriveHomeOperationalState", () => {
-  it("exposes a verified non-empty model only after a stable successful read", () => {
-    const state = deriveHomeOperationalState(ready);
-    expect(state.ledger).toEqual({ repository: "available", read: "verified", snapshot: "available", classification: "non-empty" });
-    expect(state.financialValues).toEqual({ status: "available", value: "model" });
+  it("keeps a successful non-empty read unverified without coherence evidence", () => {
+    const state = deriveHomeOperationalState(base);
+    expect(state.ledger.snapshot).toBe("unverified");
+    expect(state.ledger.classification).toBe("non-empty");
+    expect(state.financial.income).toEqual({ status: "unavailable", reason: "incoherent-snapshot" });
   });
 
-  it("keeps unknown and unavailable during a mutation", () => {
-    const state = deriveHomeOperationalState({ ...ready, activeMutations: 1 });
-    expect(state.ledger.read).toBe("unverified");
-    expect(state.ledger.classification).toBe("unknown");
-    expect(state.financialValues).toEqual({ status: "unavailable", reason: "mutation" });
+  it("allows verified classification only with explicit coherence evidence", () => {
+    const state = deriveHomeOperationalState({ ...base, coherence: "demonstrated" });
+    expect(state.ledger).toEqual({ repository: "available", read: "succeeded", snapshot: "verified", classification: "non-empty", localStability: "stable" });
+    expect(state.financial.expense.status).toBe("unavailable");
   });
 
-  it("does not convert an unverified empty observation into zero financial data", () => {
-    const state = deriveHomeOperationalState({ ...ready, financialLedgerStatus: "empty", readSucceeded: false });
-    expect(state.financialValues).toEqual({ status: "unavailable", reason: "read-error" });
-    expect(state.ledger.classification).toBe("unknown");
+  it("does not promote unknown or failed reads", () => {
+    const unknown = deriveHomeOperationalState({ ...base, financialLedgerStatus: "unknown" });
+    const failed = deriveHomeOperationalState({ ...base, readSucceeded: false });
+    expect(unknown.ledger.snapshot).toBe("unverified");
+    expect(failed.ledger).toMatchObject({ read: "failed", snapshot: "unavailable", classification: "unknown" });
   });
 
-  it("rejects obsolete revisions and keeps the browser signal independent", () => {
-    const state = deriveHomeOperationalState({ ...ready, revisionMatches: false, connectivity: "offline" });
-    expect(state.financialValues.status).toBe("unavailable");
+  it("keeps financial values individually unavailable during mutation or stale revision", () => {
+    const mutation = deriveHomeOperationalState({ ...base, activeMutations: 1 });
+    const stale = deriveHomeOperationalState({ ...base, revisionMatches: false });
+    expect(mutation.financial.savings).toEqual({ status: "unavailable", reason: "mutation" });
+    expect(stale.financial.categories).toEqual({ status: "unavailable", reason: "stale-revision" });
+  });
+
+  it("keeps connectivity and synchronization independent from financial trust", () => {
+    const state = deriveHomeOperationalState({ ...base, connectivity: "offline", synchronization: "not-configured" });
     expect(state.connectivity).toBe("offline");
     expect(state.synchronization).toBe("not-configured");
+    expect(state.financial.totalExpenses.status).toBe("unavailable");
   });
 
-  it("requires a model for an empty verified ledger", () => {
-    const state = deriveHomeOperationalState({ ...ready, financialLedgerStatus: "empty", modelAvailable: false });
-    expect(state.ledger.snapshot).toBe("unavailable");
-    expect(state.financialValues.status).toBe("unavailable");
+  it("supports independently available values without inventing missing ones", () => {
+    const state = deriveHomeOperationalState({
+      ...base,
+      coherence: "demonstrated",
+      financial: { income: { status: "available", value: { amountMinor: 100n } as never } },
+    });
+    expect(state.financial.income.status).toBe("available");
+    expect(state.financial.expense).toEqual({ status: "unavailable", reason: "missing-financial-evidence" });
   });
 });
