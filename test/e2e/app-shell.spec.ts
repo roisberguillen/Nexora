@@ -57,9 +57,9 @@ test("la ricerca resta evidenziata e coerente nel tema scuro", async ({ page }, 
 
   const header = page.locator(".top-header");
   const search = page.getByRole("combobox", { name: "Ricerca globale" });
-  await expect(header).toHaveCSS("background-color", "rgb(16, 24, 39)");
-  await expect(search).toHaveCSS("background-color", "rgb(24, 35, 56)");
-  await expect(search).toHaveCSS("border-top-color", "rgb(22, 72, 216)");
+  await expect(header).toHaveCSS("background-color", "rgb(11, 30, 36)");
+  await expect(search).toHaveCSS("background-color", "rgb(18, 44, 51)");
+  await expect(search).toHaveCSS("border-top-color", "rgb(140, 184, 190)");
   await search.focus();
   await expect(search).toHaveCSS("box-shadow", /0px 0px 0px 4px/);
 });
