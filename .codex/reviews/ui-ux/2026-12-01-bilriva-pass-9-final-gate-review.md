@@ -38,6 +38,8 @@ Decisione complessiva: PASS WITH RESERVATIONS.
 
 Handoff Passo 9.1: dossier HOME-013 pubblicato; CP4 e T033 restano pending.
 
+Passo 9.1.1: ExpenseChart presenta le percentuali categoria con due decimali fissi (`it-IT`); test componente e regressioni matematiche verdi. HOME-007/CP3 restano pending approval.
+
 ## Passo 9.1 — HOME-007
 
 La presentazione delle percentuali delle categorie Home ora applica arrotondamento BigInt half-up a due decimali nel view-model, senza modificare il formatter globale. Test mirati 28/28 e build web verdi; HOME-007 e CP3 restano sottoposti ad approvazione formale.
