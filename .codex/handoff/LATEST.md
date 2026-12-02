@@ -1,5 +1,19 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-GATE-REMEDIATION-2026-12-02`
+- Step: Passo 9.2.7-A1 — Final Quality Gate Remediation
+- Status: `A1 FAIL`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FINAL-GATE-REMEDIATION-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-FINAL-GATE-REMEDIATION-2026-12-02.md)
+- Main unchanged: `5cf7c6e0452d40dd571150578dc748cff65a6e16`
+- Global ESLint: FAIL, 272 errors; global Prettier: FAIL, 165 files
+- Manifest and Dashboard visual: unresolved/reserved
+- No application, contract, Cargo, dependency, snapshot or configuration changes
+- Passo 9.2.7-B: not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-CORRECTIVE-FINALIZATION-2026-12-02`
 - Step: Passo 9.2.7-A1 — Corrective Finalization
 - Branch: `codex/home013-a1-contract-hardening`
