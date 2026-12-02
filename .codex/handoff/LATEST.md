@@ -1,5 +1,20 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02`
+- Step: Passo 9.2.7-A1 — Final Acceptance & Controlled Exception
+- Status: `BLOCKED`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02.md)
+- Baseline: `main` at `5a6a051dea26158794aa57c9522a587127b67b5b`
+- Correction: present locally, package and recursive TypeScript gates pass, not published
+- Mandatory blocker: frozen/offline lockfile verification blocked by Corepack registry DNS failure
+- Global lint/format and LocalSyncHost failures registered as open technical debt; no automatic waiver
+- HOME-013, CP1, CP4 and T033 open; Passo 9.2.7-B not authorized
+- Local Hub: suspended
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02`
 - Step: Passo 9.2.7-A1 — Quality Gate Recovery
 - Status: `FAIL`
