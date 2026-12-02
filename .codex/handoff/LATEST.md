@@ -1,6 +1,19 @@
 # Latest operational handoff
 
 - Mandate: `PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02`
+- Step: Passo 9.2.7-A1 — Independent CI Diagnostics
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `CHECKPOINT PUBLISHED — VALIDATION PENDING`
+- Main unchanged: `5cf7c6e0452d40dd571150578dc748cff65a6e16`
+- Workflow: `.github/workflows/home013-a1-diagnostics.yml`
+- Frozen install and CI: PENDING
+- Merge/auto-merge: not authorized; Passo 9.2.7-B not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
+- Mandate: `PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02`
 - Step: Passo 9.2.7-A1 validation checkpoint
 - Branch: `codex/home013-a1-contract-hardening`
 - Status: `CHECKPOINT PUBLISHED — VALIDATION PENDING`
