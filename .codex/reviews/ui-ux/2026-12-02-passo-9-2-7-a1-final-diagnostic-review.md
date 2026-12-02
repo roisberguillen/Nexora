@@ -19,7 +19,7 @@ Riserve aperte:
 - Global lint/format debt remains open.
 Prove mancanti: final candidate CI run and manifest check.
 Difetti storici: documented in technical debt register.
-Scope paths: .github/workflows/, .codex/handoff/, .codex/reviews/ui-ux/, docs/context/
+Scope paths: .github/workflows/, .codex/handoff/, .codex/reviews/ui-ux/, docs/context/, PROJECT_MANIFEST.json
 
 | Area | ID | Esito | Evidenza |
 |---|---|---|---|

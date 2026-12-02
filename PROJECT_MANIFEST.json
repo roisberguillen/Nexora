@@ -1048,21 +1048,6 @@
       "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5"
     },
     {
-      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/core.cpython-314.pyc",
-      "size": 50513,
-      "sha256": "e1b3181bde516cd36e64181a84f27f97a37086a181549433332dbbb450e91eea"
-    },
-    {
-      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/design_system.cpython-314.pyc",
-      "size": 100063,
-      "sha256": "544d11ed3634ce85e50cdb17293b7bb3493474ad21c234d22c2212e6be3e66d1"
-    },
-    {
-      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/reasoning_contract.cpython-314.pyc",
-      "size": 8366,
-      "sha256": "3930fca82038df7c058efa3f5f949dfda8308c63474f04446d20417aabaae971"
-    },
-    {
       "path": ".agents/skills/ui-ux-pro-max/scripts/core.py",
       "size": 41234,
       "sha256": "e544826963efefce3c59b65e18d83d92a5baf571f05458025bf1fa9021eced42"
@@ -1241,6 +1226,556 @@
       "path": ".codex/agents/ux-reviewer.md",
       "size": 515,
       "sha256": "f4ecdc80b64f58697a47ddd48ae253c965a3d58c827a7a3d4381f518ac67a9f4"
+    },
+    {
+      "path": ".codex/handoff/LATEST.md",
+      "size": 6539,
+      "sha256": "104ba19bbac17ddfc7bb7cbf11053aa6f30252909368c91879f470db2ba14524"
+    },
+    {
+      "path": ".codex/handoff/README.md",
+      "size": 690,
+      "sha256": "e1c8c6d7077e5425aeffba726d2caae46478f8ec44be104e59ce41bd20281f3f"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-2.3-HANDOFF-2026-12-01.md",
+      "size": 1753,
+      "sha256": "bb41bc9c0586a38e4bad66fe50705b901b1775dc5cb4eb78b874611f6af5a1f7"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-3.1-ENV-2026-12-01.md",
+      "size": 3956,
+      "sha256": "f2710327f3d6230e29319dd1781eecd16e6029015e214a27c1812f2a4a4f184a"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-3.1.1-ENV-2026-12-01.md",
+      "size": 2167,
+      "sha256": "f9295c565573ee584d9fa6c65d92e1557c2966dfce328ebd95745e92058b35dd"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-3.2-FUNCTIONAL-2026-12-01.md",
+      "size": 3700,
+      "sha256": "17d1ca13df702c4130a0f92840261eb3e41f71601243b0fea899e5f92d06920d"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-3.2.1-FUNCTIONAL-2026-12-01.md",
+      "size": 3620,
+      "sha256": "4bea8441f999b9668e652230d46a13ff585c5d212264236957f8b0ddfe7b8a09"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-4-FINANCIAL-2026-12-01.md",
+      "size": 4357,
+      "sha256": "c79384a10aa3d7091e9bbd74a24ebcc3dcbde1f3a13f8cf01c3f91a382a90d55"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-5-DESIGN-SYSTEM-2026-12-01.md",
+      "size": 4855,
+      "sha256": "e66b0695bad883211851c59bc096ae124a7db512364ed5cffc410dd821d59955"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-5.1-DESIGN-RECONCILIATION-2026-12-01.md",
+      "size": 5920,
+      "sha256": "a9e4041af79c72224d94dcdc77ef30f5b3df868a0d2684b9a46cbc62158c899e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-5.2-DESIGN-CONTRACT-2026-12-01.md",
+      "size": 3499,
+      "sha256": "7bb3e63b646ac23106e7b06a03970c0f642c44999e505e07438e023ba7b5bd7c"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-5.3-DESIGN-CONTRACT-2026-12-01.md",
+      "size": 3356,
+      "sha256": "956760fc14f2d87d82ed5d32f55743acd86e2cf11ac4ad28b81af32131e677ab"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-5.4-DESIGN-CONSOLIDATION-2026-12-01.md",
+      "size": 3901,
+      "sha256": "45b411596c16ac6d3296f17a0bf15ec95c35e0bc05d59c54733bd40ffad7846d"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-6-RESPONSIVE-2026-12-01.md",
+      "size": 4440,
+      "sha256": "a6db1ac61f13a752833a49edc6f9fece1a39cbc8fb5baa0fca8a2629036cae7f"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-6.1-RESPONSIVE-RECONCILIATION-2026-12-01.md",
+      "size": 3148,
+      "sha256": "3eaa7a66e0ecf340b035d4031d0b37aea36b2562c0df6206870b8456dca0dc46"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-6.2-RESPONSIVE-DIAGNOSTIC-2026-12-01.md",
+      "size": 3501,
+      "sha256": "4a89e830baeb0652747b7aad8b176d3765335e042bbe69ce2d0bcba46f7688c7"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-7-ACCESSIBILITY-AUDIT-2026-12-01.md",
+      "size": 3552,
+      "sha256": "41e6dc2973c3bf10460c3654be4adc0e530c0416a45bd5e729e5c6091397502c"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-7.1-ACCESSIBILITY-COMPLETION-2026-12-01.md",
+      "size": 4696,
+      "sha256": "bb9725a786d8cbf68505a9710bdd8917cedd1c53992230e6ac4073005b247156"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-8-OFFLINE-PWA-2026-12-01.md",
+      "size": 4286,
+      "sha256": "791a615b5842c7cdb07c02a4d289771434c58a19495f2c01517f637da52b96df"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-8.1-OFFLINE-PWA-COMPLETION-2026-12-01.md",
+      "size": 3687,
+      "sha256": "926bcde672c6315bf5e34aa6a37af19744111baf231468dda71dc3050e725921"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-8.2-PWA-HOME013-DOSSIERS-2026-12-01.md",
+      "size": 7061,
+      "sha256": "e3e3cf27fa685ad9d325cbc883539c447333ffe48d18687d1066226276907698"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-8.3-PWA-HOME013-CORRECTION-2026-12-01.md",
+      "size": 3043,
+      "sha256": "8aee156b92e6568a8411b5c3be614dce96985df3f5b7fe994a1f0652d159818b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9-FINAL-GATE-PREP-2026-12-01.md",
+      "size": 5767,
+      "sha256": "51d4fc33e17776506862e4bb8f9da6ed85f10265221be653e357e9668add5f11"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9-TRACEABILITY-MATRIX-2026-12-01.md",
+      "size": 2388,
+      "sha256": "38de03b1c090c2e0a1f152de656e1ea42fa6df8312b1606a98959b58e213de31"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.1-HOME007-HOME013-2026-12-01.md",
+      "size": 2076,
+      "sha256": "c4187de4a1114d9dd3b82f30aa0300069c6d817071f10b6e97797a4b32deca23"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.1-HOME013-TECHNICAL-MAPPING-2026-12-01.md",
+      "size": 4521,
+      "sha256": "362365880a1ed36cc9ebc471d2013009a7a134c120cba7dac9912d3bf01d3a3e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.1.1-HOME007-HOME013-2026-12-01.md",
+      "size": 2752,
+      "sha256": "818c084bfcfa179ab8ecaae31824bf85602778ea5031eede75ee45b1bf745c63"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.1.1-HOME013-TECHNICAL-CONTRACT-2026-12-01.md",
+      "size": 10323,
+      "sha256": "f9133aa01cf74a94bc99b62c1f33f6a9326ec78e9b258ddd7ad1b35ca5a96c01"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.1.2-HOME013-CONTRACT-RECTIFICATION-2026-12-01.md",
+      "size": 2203,
+      "sha256": "74d6a29664655375d3100f2363e99fc9bc35dd4f0f2ec65ffbec7078d600d5a2"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.1.2-HOME013-TECHNICAL-CONTRACT-2026-12-01.md",
+      "size": 15347,
+      "sha256": "e4ac304b27aa7b3df1da1807ff64b098b7b0bd33a7b6cd30ac573e49deffb22c"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2-HOME013-IMPLEMENTATION-2026-12-01.md",
+      "size": 2586,
+      "sha256": "c5a7a8bf6c9fff361d83efa8288fb3ed62d88276f09fb9b9f27f48d323487749"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2-HOME013-VERIFIED-CONTRACT-2026-12-01.md",
+      "size": 7979,
+      "sha256": "3bcaad0183c90a317bd20ee4fa0be24166a9a81fc7a9ae5ac9269a0802567995"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.1-HOME013-ADAPTER-2026-12-01.md",
+      "size": 4237,
+      "sha256": "baf13d7260b4533e387c34ff955e6c417a60306e5f7d12bd3153d134fec0bf63"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.2-HOME013-TRUST-RECTIFICATION-2026-12-01.md",
+      "size": 4775,
+      "sha256": "c860b2f3e75c48bc976d4d28e1fc1b3af9e9d16cda354b4c128e992ca5a0f7d0"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.3-HOME013-ARCHITECTURE-RESOLUTION-2026-12-01.md",
+      "size": 2283,
+      "sha256": "73c006487b480b728296105a997022a6ba0d79c10f07588f28d7e4a45d50721e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.3-HOME013-COHERENCE-ARCHITECTURE-2026-12-01.md",
+      "size": 5270,
+      "sha256": "e9569f48ca4b394f1d1adcb40ebe349679a593cb5e1c17041486fec5af1933a2"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.4-HOME013-CP1-PREPARATION-2026-12-01.md",
+      "size": 1789,
+      "sha256": "0ada0a54945b8546acda004ecf7dcdb18522d12ae4d02a783edbd30834fb0aa5"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.4-HOME013-CP1-TECHNICAL-CONTRACT-2026-12-01.md",
+      "size": 10453,
+      "sha256": "3302ae4a80a8c2b4b8b0bab48096a614e7cba3b9b977480ab64d1cb29508104e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.5-HOME013-CP1-CONSOLIDATED-CONTRACT-2026-12-01.md",
+      "size": 10728,
+      "sha256": "b9c8783abf908b2d50c714af2e78bc2d1813a591cc07ef5b69dfa4a22c43c0eb"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.5-HOME013-CP1-CONSOLIDATION-2026-12-01.md",
+      "size": 1360,
+      "sha256": "144de905617d77b3e6cd477e9cd22b424740539df48ca0a5b847464e61cf4a3a"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.6-HOME013-TYPED-CONTRACT-2026-12-01.md",
+      "size": 4422,
+      "sha256": "f7530ac7090ade8888736a70daec76dcdc7d28f53b51b72a4c976d8991f3cd70"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.6-HOME013-TYPED-CONTRACT-HANDOFF-2026-12-01.md",
+      "size": 1181,
+      "sha256": "94fdadbc4c687a5b62d8cd063f05a1edcfbae861d99d899175ca392f7b31b3d0"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A-HOME013-LEDGER-CONTRACTS-IMPLEMENTATION-2026-12-01.md",
+      "size": 5279,
+      "sha256": "c7562309d8891912987cc269675b561c0034d526a9aa867a506d8241d2e3df7b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-CONTRACT-HARDENING-2026-12-01.md",
+      "size": 6014,
+      "sha256": "fba881f0c4ba99e108b1cb671d035783dbcaa7bb0f685cd6772a88e42c7bbc80"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-CORRECTIVE-COMPLETION-2026-12-01.md",
+      "size": 10828,
+      "sha256": "215f21559fd42cd58ad682ad1fca58200375e44e8c3143f306ff338b1bee7da2"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02.md",
+      "size": 2951,
+      "sha256": "9ccfc232c1f3a11ac9c963f70fe52fce0275d3938b3a05605d7ea8bdbb3a406a"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-DIAGNOSTIC-COMPLETION-2026-12-02.md",
+      "size": 2432,
+      "sha256": "e8d0e1a99041f7feb4d196f76b33f8f4039dc758a0cff0a569fad7eb848bedc9"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-INDEPENDENT-CI-DIAGNOSTICS-2026-12-02.md",
+      "size": 1873,
+      "sha256": "b4fa00c1a4fc01d1b9fc0aa280b67568f67e5281131feccd64177f19bfd8816e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02.md",
+      "size": 4965,
+      "sha256": "54736f2cb02c9a17ce5c48c9d9d58a64a50150699dbb4373268393e4785e40bd"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02.md",
+      "size": 1717,
+      "sha256": "6c58a2fc90af4832188a0a88b2e00fd1054a63ae463a1943860890b2349e3613"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
+      "size": 3024,
+      "sha256": "8f4270c95c1c18de6945fedd75e9090ce46ec5e0aa841390e7c81752aa98bdfe"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-R-HOME013-ARCHITECTURAL-REVIEW-2026-12-01.md",
+      "size": 12659,
+      "sha256": "7435e61a1450262ef73d7dc988184d993d935cda4e4a9336455a54800cfc1141"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-R1-HOME013-TRANSACTIONAL-PORT-SPEC-2026-12-01.md",
+      "size": 11296,
+      "sha256": "05fdbabc497066305fb785ef2b648312dd33db425feffbfe16620f7a6f45bf1b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-R2-HOME013-CONTRACT-FINALIZATION-2026-12-01.md",
+      "size": 10941,
+      "sha256": "8f4a5b771e65785bec35708a32cbb134e6b57b599d6aeaabfccf479424d816e2"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.json",
+      "size": 856,
+      "sha256": "a152d1258e42578452a6646132e0ed8bb3aaec08547b774add254acf1b54f538"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.png",
+      "size": 243284,
+      "sha256": "c1d904a3e05d015df299462ce3c1467aeaa0410d0637c944eff6bf73a2a508cf"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-390.json",
+      "size": 856,
+      "sha256": "fecdc917f89d56a8a098d9a79421859ea6bae38aab7aa1efbc7453ec80e51fe9"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-390.png",
+      "size": 189718,
+      "sha256": "fcc3f3eb426de5ae6415ebf03a0cd8c7dc409e9b06683183895bc018c9d43ee8"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/light-chromium-1440.json",
+      "size": 860,
+      "sha256": "2687846eb8e944dd06891a3ac8df4b20d1095a7a788275cec19d5b3fe0779c5f"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/light-chromium-1440.png",
+      "size": 239426,
+      "sha256": "e0e5966c64d409b08b1676303a154260ff9c04f401759b379dee03a6cecec9aa"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/light-chromium-390.json",
+      "size": 860,
+      "sha256": "e4e155dba1896597809dd87a8ae2e01897c1c806ba032890ceaaddbbbbe5e880"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/light-chromium-390.png",
+      "size": 186714,
+      "sha256": "80c22834c6c63fd41ca2f6c6e4312bf650a85ff404e261d219503777cbaf9093"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-dark-chromium-1440.json",
+      "size": 857,
+      "sha256": "2b82b63ccfe2c85ab28af6f4a52af06dfa7987d1f4248e7582acbf6a625dac1c"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-dark-chromium-1440.png",
+      "size": 243284,
+      "sha256": "c1d904a3e05d015df299462ce3c1467aeaa0410d0637c944eff6bf73a2a508cf"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-dark-chromium-390.json",
+      "size": 857,
+      "sha256": "47a16a760951e96e426dffe2b67affccafc193ce31a2baf20cb62d160e9bf197"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-dark-chromium-390.png",
+      "size": 189718,
+      "sha256": "fcc3f3eb426de5ae6415ebf03a0cd8c7dc409e9b06683183895bc018c9d43ee8"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-light-chromium-1440.json",
+      "size": 861,
+      "sha256": "ccd7ebc7f2dbd59f44a65af3a56f194c8050f8c786fb0da2742e24e5147ee808"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-light-chromium-1440.png",
+      "size": 239426,
+      "sha256": "e0e5966c64d409b08b1676303a154260ff9c04f401759b379dee03a6cecec9aa"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-light-chromium-390.json",
+      "size": 861,
+      "sha256": "54732511d0335eb62d5a068084a7819c2aa5f9bbf44a7fa1fb748945bcff85f2"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass5.4/system-light-chromium-390.png",
+      "size": 186714,
+      "sha256": "80c22834c6c63fd41ca2f6c6e4312bf650a85ff404e261d219503777cbaf9093"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/chromium-320.json",
+      "size": 9691,
+      "sha256": "cbabd55830a6a5bbfad3bbf9d78296807d6d54e2856dbb7469892c3d7a3d608d"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/chromium-375.json",
+      "size": 9685,
+      "sha256": "dec2cbd2be389fcc5e8ff512177de1f3ba86b7362b2a0d0a9edc9ef9941c2fc3"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/chromium-390.json",
+      "size": 9653,
+      "sha256": "d880d0e72a6cd12db1122739aa13f97134f45345f1375b44cea6eefe342c4e05"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/dark-chromium-320-after.png",
+      "size": 310251,
+      "sha256": "d88efc59d4da6dc10dd62099040fa7ca99f2ab1a0500f31c5c7792ed2e21fb5a"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/dark-chromium-320-before.png",
+      "size": 310251,
+      "sha256": "d88efc59d4da6dc10dd62099040fa7ca99f2ab1a0500f31c5c7792ed2e21fb5a"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/dark-chromium-375-after.png",
+      "size": 306815,
+      "sha256": "cab6311dcc35e6a20c0fc31c2ab824a3b34f4b3f03f2f5dd1b15d8705b61d6b2"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/dark-chromium-375-before.png",
+      "size": 306815,
+      "sha256": "cab6311dcc35e6a20c0fc31c2ab824a3b34f4b3f03f2f5dd1b15d8705b61d6b2"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/dark-chromium-390-after.png",
+      "size": 308701,
+      "sha256": "5dd9eede107fdb76ae5958a9441afb8964ce9556f0446ab79b68a4991f5531b3"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/dark-chromium-390-before.png",
+      "size": 308701,
+      "sha256": "5dd9eede107fdb76ae5958a9441afb8964ce9556f0446ab79b68a4991f5531b3"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/light-chromium-320-after.png",
+      "size": 308592,
+      "sha256": "134b9d0426a121c41a87f0c163d57ad4a441f908ac860ee1bfb8cd3466514aab"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/light-chromium-320-before.png",
+      "size": 308592,
+      "sha256": "134b9d0426a121c41a87f0c163d57ad4a441f908ac860ee1bfb8cd3466514aab"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/light-chromium-375-after.png",
+      "size": 305693,
+      "sha256": "3374fcced415b359d85483634a2e6d573f8fccb22122fde3f05fd1931438a80e"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/light-chromium-375-before.png",
+      "size": 305693,
+      "sha256": "3374fcced415b359d85483634a2e6d573f8fccb22122fde3f05fd1931438a80e"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/light-chromium-390-after.png",
+      "size": 306895,
+      "sha256": "a66e873c9942738963f8e65f82fe2f9986b9f07e60c7d7f05778f5bceec1e020"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6.2/light-chromium-390-before.png",
+      "size": 306895,
+      "sha256": "a66e873c9942738963f8e65f82fe2f9986b9f07e60c7d7f05778f5bceec1e020"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/chromium-1024.json",
+      "size": 1577,
+      "sha256": "f1b901955590ddfea797467efd364c9005caecdddacbb46084c6352b4fed3c70"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/chromium-1440.json",
+      "size": 1439,
+      "sha256": "836a352db176713c34b5d4537e759f63c5392c4900e81f0f7c3a685a498c20cc"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/chromium-320.json",
+      "size": 2683,
+      "sha256": "6ed747c3ffc9ec8374f3162cba10eed7dd5cac508f06dd7d838df4634778e6b7"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/chromium-375.json",
+      "size": 2685,
+      "sha256": "de99e2e2b06488244e6c4655e475c03ce4429448ad78968f780b6d3005c09bf6"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/chromium-390.json",
+      "size": 2049,
+      "sha256": "2e539b407fab35d04b87f94968d6c7f4f9c0f1f770dabb0874112a710bf49358"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/chromium-768.json",
+      "size": 1515,
+      "sha256": "1ff8a984d3a9fdd8a9fde438f1b62b35cb258c34d422d7ba00ecb6245c5a2731"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/dark-chromium-1024.png",
+      "size": 243956,
+      "sha256": "02ce62fc9d882354cd08089de8f0fdfee44e2d81c78bacda40200e1ea5f9ed1b"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/dark-chromium-1440.png",
+      "size": 243574,
+      "sha256": "20f783c589bb13363cef586bf6db81d48898457c32f4d17b63617c50a7832452"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/dark-chromium-320.png",
+      "size": 192937,
+      "sha256": "a6da85f49b6ac8375c47b370c3b2f5fddd509b68007e1d7346ededf323a821ed"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/dark-chromium-375.png",
+      "size": 192402,
+      "sha256": "3fe2e79078677ab86f90eed860e139fc448defad3127cfcf0daa15148751c352"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/dark-chromium-390.png",
+      "size": 188816,
+      "sha256": "24b3eaed310401d4f7642b3a3c35fbdb9adf9fca4094610dcf950da63dbacb20"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/dark-chromium-768.png",
+      "size": 186715,
+      "sha256": "845c7bdbf5a532860dd4877752b07abcb5f32e8028480688adcfc4b93a48e5c2"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/light-chromium-1024.png",
+      "size": 242616,
+      "sha256": "f3def3bff11df038266b1e763530133ae1eb0309da475cddb2e3df0f62c59e3f"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/light-chromium-1440.png",
+      "size": 242158,
+      "sha256": "92cff86f994561ab8a2d0cf93703f0a6984fd317fd909c88ad664a28177773a1"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/light-chromium-320.png",
+      "size": 191526,
+      "sha256": "0e6ba949cc66f97f86a6ae0041be2fbb4d2f9adadb29be67732132e99ec0f271"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/light-chromium-375.png",
+      "size": 191795,
+      "sha256": "1fd8d7097751450838541210633afb8164a34fbf75c3b734f884f7a7b0846e14"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/light-chromium-390.png",
+      "size": 187851,
+      "sha256": "7c9e9537c3d2612d39b3523e690f16e5921ba493b05ada71a36c9ddaff0c7c18"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass6/light-chromium-768.png",
+      "size": 186436,
+      "sha256": "77898b7ec286ab2b6574bcb91ba0a77ce41435717c66218034d0ef3a0e33f39c"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass7.1/chromium-1440.json",
+      "size": 4472,
+      "sha256": "2f82a9b2896af1a2a5096e7bbc6760b368e16ccb1b2c0a8904824a2fe6aee3a6"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass7.1/chromium-1440.png",
+      "size": 246786,
+      "sha256": "54bfd06bd9b4a635ac23224ab14ddf61224277773297b9989b242c0768891080"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass7.1/chromium-390.json",
+      "size": 4501,
+      "sha256": "45a696288c2b940d830b5cf6b6fa46e764bf67ef61c06012a46655db88c08aa8"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass7.1/chromium-390.png",
+      "size": 187707,
+      "sha256": "91fdd103b44ac7847b07362dc5c50cd23abee5bbe458a36eefc0b8894594848c"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass7.1/chromium-768.json",
+      "size": 4453,
+      "sha256": "12f6f7f500dd7c412dc552cc1d3c8efd785965ece5b583de2ab10f29b974161b"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass7.1/chromium-768.png",
+      "size": 189800,
+      "sha256": "f19c423d0c33bf23c7ef123c7a954fba64a55f17311a327a95fee7f7efb906a9"
+    },
+    {
+      "path": ".codex/handoff/screenshots/pass8.1/perf.json",
+      "size": 2030,
+      "sha256": "ce90cd44b7b315cbdcfaef8572eceb79178166a1d9e4bb205837420b9fdf3f5b"
     },
     {
       "path": ".codex/orchestration/bilriva-ui-ux-workflow.md",
@@ -2478,9 +3013,199 @@
       "sha256": "c7ad817b7587185d0cb1229813ffafbb6989bbe43d6bb91d4c2b45f68c42f83a"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-11-30-bilriva-v2-technical-reconciliation.md",
+      "size": 5793,
+      "sha256": "95dbed23ff7dc464074bd0cfbf4ba51a7d5e89eecd585ca37f74144a4cb65643"
+    },
+    {
       "path": ".codex/reviews/ui-ux/2026-11-30-nexora-context-sync.md",
-      "size": 2737,
-      "sha256": "7f2e349fbdb11fa2f177d47811d15aa0203a2a3ca56d245dfd416447878f20b5"
+      "size": 3114,
+      "sha256": "2d5302e5ad9f29b9b9019dff490a067efc3eb123ec1bfb8e4eaba816b345d674"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-handoff-governance-review.md",
+      "size": 2198,
+      "sha256": "6c6498bf77bce7396fd53568b37c8617e860a81c9f71ff9e16a92297555e3cff"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-3-1-1-environment-review.md",
+      "size": 1278,
+      "sha256": "3b81e91a4fef1de7f3ea43083ab995aa107b3aa8225f7adf7df1a6a9a4a8e688"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-3-1-environment-review.md",
+      "size": 1578,
+      "sha256": "81e91f90afde90ff3a3c7d07ee15539ee2456b31554c1e7e3f7ffa2add0f55ac"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-3-2-1-functional-review.md",
+      "size": 1579,
+      "sha256": "6c8775a1ab869606a57288a78637da4fe5a1a38f1d7d34b896c9b1f954b07e46"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-3-2-functional-review.md",
+      "size": 1427,
+      "sha256": "751ab38a42cd8304aef29f574b9f7eaa8e28293b98b8500278d66f848531ff0a"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-4-financial-review.md",
+      "size": 1409,
+      "sha256": "77ae820c5b0748b54be39a39ad8a907f6a381231cd5c0baeb1105288092efe3b"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-5-1-design-reconciliation-review.md",
+      "size": 1464,
+      "sha256": "f19720c4a21cf3e25685e68a2315973179e3eedc86f7c9f8b7739d3e71d0bfc1"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-5-2-contract-review.md",
+      "size": 1370,
+      "sha256": "8d843fa03a08424c1adf7a7df15d9165d1f0b8d85614a8e376da29d4ff5a9101"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-5-3-contract-review.md",
+      "size": 1325,
+      "sha256": "5b643b3080e39219ca98034e69a635c1dd3a1cbf2a089026256a76b003ff187d"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-5-4-color-test-review.md",
+      "size": 1358,
+      "sha256": "5103720501cc64e882dc875249dc5d068bae34e4335554e8961d78dc3e36d507"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-5-4-design-consolidation-review.md",
+      "size": 1514,
+      "sha256": "82b420b2e350b0fe653ecfb6d92b3b7e79c97716efcbb912c82145fd29fff6fc"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-5-design-system-review.md",
+      "size": 1528,
+      "sha256": "d4035f3fa30731e2ff8718374b1facf4705cdeb61c0409bcfad8150157fe35d8"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-6-1-responsive-reconciliation.md",
+      "size": 1451,
+      "sha256": "b2b1e1885050a0b74c971bbed1e9ba5097dab82bdd75aed55c64c79423505a7f"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-6-2-responsive-diagnostic.md",
+      "size": 1422,
+      "sha256": "79de6d6af4dba07007758c0e96eac71c394da15f157eed7d06c7bca6e8b86089"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-6-responsive-review.md",
+      "size": 1524,
+      "sha256": "62b20379f75f0740748dbcdf8875e163d900ad9dee05898a4a584cda2ba76b0f"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-7-1-accessibility-review.md",
+      "size": 1548,
+      "sha256": "78650631e33447ef681a8c27af2791e41624553cb87cf07319813bf5df294842"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-7-accessibility-review.md",
+      "size": 1573,
+      "sha256": "ecdcc3f9616c39498a2e08e93c1f54c53c94b19f57942e7cf80f08bff74c559b"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-8-1-offline-pwa-review.md",
+      "size": 1477,
+      "sha256": "d03b48bea197e1ccaa9d93499cd9ba0a84534acd3452cbd4241d687637e46097"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-8-2-dossier-review.md",
+      "size": 1369,
+      "sha256": "7cc8f68cf62bd354539536d546755691dfebaaad16903a579eb70bd2881b283f"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-8-3-home013-review.md",
+      "size": 1330,
+      "sha256": "a31cf13faa8ab4343b06f1ef8ae4137b54fce0d5322346948b4c3290c7db5769"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-8-3-pwa-color-review.md",
+      "size": 1425,
+      "sha256": "41573830ed4e7b9f0287abc9e3e69df136f3844c32ea6f0d3d119a7cbb2f36bd"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-8-offline-pwa-review.md",
+      "size": 1386,
+      "sha256": "49bd68319ad28b75c46a7f44306367747cf554e5cefff0db922b8cf977cca4ff"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-bilriva-pass-9-final-gate-review.md",
+      "size": 3803,
+      "sha256": "2ae187a998ebf3c18bf51e3426365f0c2a19584e64bda10675ee31768288aa00"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-a-ledger-contracts-review.md",
+      "size": 1820,
+      "sha256": "6a0a473b4466f1d8d34492aed8902f0d1062412ce741c4a7e0d0ad6e8537c8ee"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-a1-contract-hardening-review.md",
+      "size": 1602,
+      "sha256": "ff8bfa5b5ffd7fef8070ce8d60b12442d76b146992f81087e863ef640486a273"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-a1-corrective-completion-review.md",
+      "size": 1680,
+      "sha256": "a63736ac3b58d1fa2f19a878850f91ac838e5c98aac4e578af5e9450f6da30b3"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-blocked.md",
+      "size": 1904,
+      "sha256": "ae20d27601b651cdb1573503bd423d685fa7f74205dccf7b7889ea87de00c91b"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-r-architectural-review.md",
+      "size": 1896,
+      "sha256": "e10b28a0a0efb0fdc844bb7f6664fc6baa689b84b1e4cfadf0c2d2d5dcf67301"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-r1-contract-review.md",
+      "size": 1830,
+      "sha256": "fa583de33ece31825f6c86397548cbb24c9b795d509bf3203677a65e78f95163"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-01-passo-9-2-7-r2-contract-finalization-review.md",
+      "size": 1852,
+      "sha256": "760e3fb2bbf9f8ff902adeddaeabc4bab4c773178fc1fbc861e2a3e7b4ba03e9"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-acceptance-review.md",
+      "size": 1618,
+      "sha256": "ca1aa8ed610058d52abdb12218cf8c8299356a46df5a672b80383d8470b7ae53"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-diagnostic-review.md",
+      "size": 1524,
+      "sha256": "e53010c4ed23bc9bd6c0adf882ea39e77054bf54a91f63a5b905ab332e0393f2"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-independent-ci-review.md",
+      "size": 1498,
+      "sha256": "e201f64d47fb633746771426d71b415e15ddd24bb6255f151e80ca6850e0b30d"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-quality-gate-recovery-review.md",
+      "size": 1570,
+      "sha256": "faebb86f76c98d3bbd4b4228c27ba77dd29693e529c4068779357217fd649fe6"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-validation-branch-handoff-review.md",
+      "size": 1384,
+      "sha256": "10ae75f9c65bde77ad4ce7c43f0cb8adae3513e0f8761cb9d15164302a3b19dd"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-validation-branch-review.md",
+      "size": 1534,
+      "sha256": "29b9ac7cba7f424bc8538bee58b7c4c8df6b33bda5e8e94c16a728949d469a49"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-validation-diagnostics-review.md",
+      "size": 1428,
+      "sha256": "c367d8e6d7a499917bc6bdc7926e932402bc93af5400e37676193b4d11490dc5"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -2614,8 +3339,8 @@
     },
     {
       "path": ".codex/skills/commit-and-push/SKILL.md",
-      "size": 1340,
-      "sha256": "efa1673d199e53969b37279adddda64f805c9dcc23e603584c277067989cb5f5"
+      "size": 1633,
+      "sha256": "5e65f37b13449eacd3b24ca0ddbd89f81e8a1a3db8023559bdc075df6e30ec63"
     },
     {
       "path": ".codex/skills/import-pipeline/SKILL.md",
@@ -2639,8 +3364,8 @@
     },
     {
       "path": ".codex/skills/nexora-context-sync/SKILL.md",
-      "size": 1685,
-      "sha256": "4f37cb96814ba048a779117e55c85a57ecc2ae83159af4d360a7e2d20eca94e1"
+      "size": 1984,
+      "sha256": "ed822a70e6248a569343c582638aa985f4f212c06145e2230c5c87f733690973"
     },
     {
       "path": ".codex/skills/nexora-database/agents/openai.yaml",
@@ -2974,8 +3699,8 @@
     },
     {
       "path": ".codex/state/repository-map.md",
-      "size": 2028,
-      "sha256": "ba9812deafdbcfb872c9011ebe293c03ac388f9eb858d7fcc032d2eb343e2937"
+      "size": 2300,
+      "sha256": "cea6545072b71d6b2a4154e82efb6e0b080e34d8b1d6c0cb29efef2e770d6cc9"
     },
     {
       "path": ".codex/state/roadmap-progress.md",
@@ -3053,6 +3778,11 @@
       "sha256": "6c5a3f85cde23650ff7919ba0979d5f53bc9209f562457269f2be3c7ddd3f92a"
     },
     {
+      "path": ".github/workflows/home013-a1-diagnostics.yml",
+      "size": 4462,
+      "sha256": "2b03362a2e30c6469f435261afd9708067e158cc7fefdaeb70b4834d96404057"
+    },
+    {
       "path": ".github/workflows/nexora-context-sync.yml",
       "size": 839,
       "sha256": "7b662f960b4727c17df0a5eff868a519ed6c830ba9e926dc1ccb11151c0bd983"
@@ -3091,11 +3821,6 @@
       "path": ".specify/.gitignore",
       "size": 586,
       "sha256": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
-    },
-    {
-      "path": ".specify/feature.json",
-      "size": 55,
-      "sha256": "6b898371ca7daf1597b2e3cb7ee53ae5447d01600763c48c07c10014e809ec30"
     },
     {
       "path": ".specify/init-options.json",
@@ -3194,8 +3919,8 @@
     },
     {
       "path": "AGENTS.md",
-      "size": 4435,
-      "sha256": "f5569fdb72388889bb6548abfa4c5ab26bbbb3f041fd5496735f04221327bebe"
+      "size": 4626,
+      "sha256": "d20e14f18b0590ac1b6b4b87dc4b68792e7ea1a9743cc62ee57fd4debe078bcb"
     },
     {
       "path": "apps/local-host/package.json",
@@ -3260,7 +3985,7 @@
     {
       "path": "apps/web/index.html",
       "size": 709,
-      "sha256": "df0e202b10e1b017e8be7bf0025b8591728f7585a5713f158fc358f8fba20e8c"
+      "sha256": "d7c745065cccf3569677f36d7990ef189499fe1164923f47d7d01c9cdf371503"
     },
     {
       "path": "apps/web/package.json",
@@ -3859,13 +4584,13 @@
     },
     {
       "path": "apps/web/src/dashboard/buildDashboardViewModel.test.ts",
-      "size": 12084,
-      "sha256": "143fee92adee3d51ca884e9d1312714043b7ac1eb9cf493e39b4ee351d8f205e"
+      "size": 13272,
+      "sha256": "0422e99f4547d8b95d775fc4c81646b3a564c45b85f53310e667f41babf0ccc2"
     },
     {
       "path": "apps/web/src/dashboard/buildDashboardViewModel.ts",
-      "size": 18945,
-      "sha256": "157e918fcee44dfb08e681ae8706d0065da765cbca07c78d571f46206a9b306a"
+      "size": 19201,
+      "sha256": "3ef2246e2c604de8f59e8159c97fd3885242e28eba903e32c0cfa78260e40258"
     },
     {
       "path": "apps/web/src/dashboard/Dashboard.test.tsx",
@@ -3879,13 +4604,23 @@
     },
     {
       "path": "apps/web/src/dashboard/ExpenseChart.test.tsx",
-      "size": 1514,
-      "sha256": "63e5b4509616eddd837f699a9edd368999065958884dbcd468b7c1200a0b4eab"
+      "size": 2549,
+      "sha256": "77f583ede109e4ff5ca2bf58f08a1f4d5c4658d6a6fb645a4eba50761edb1bbf"
     },
     {
       "path": "apps/web/src/dashboard/ExpenseChart.tsx",
-      "size": 3004,
-      "sha256": "0cad64fc247a7a8e2d11afa0fb0dee9dcaf9198d599dc4acae737c69e87afd86"
+      "size": 3010,
+      "sha256": "a2849034f0699c4d5a4f1ad5be59f036840efbd129c28afb99a9be8a28d851ed"
+    },
+    {
+      "path": "apps/web/src/dashboard/homeOperationalState.test.ts",
+      "size": 5483,
+      "sha256": "0f215d5f65b0f2e33a1d72c5f879ece14da74640684ac7ae5aa078abd3a2259b"
+    },
+    {
+      "path": "apps/web/src/dashboard/homeOperationalState.ts",
+      "size": 6871,
+      "sha256": "e9f65f17d389708c94e2f1a728c8b03d4cbc451b95a5d9fae91f063ae37d78c4"
     },
     {
       "path": "apps/web/src/dashboard/PeriodSelector.test.tsx",
@@ -4590,7 +5325,7 @@
     {
       "path": "apps/web/vite.config.ts",
       "size": 2794,
-      "sha256": "1480fbb86f09d23513821aee4181525fb41286c3b573723747739380d36a2647"
+      "sha256": "66ec889254259d0606f79337af85f1902a3b8d6e49a5f8aaf25543fe38c32587"
     },
     {
       "path": "CHANGELOG.md",
@@ -4774,33 +5509,38 @@
     },
     {
       "path": "docs/context/CHANGE_LOG.md",
-      "size": 613,
-      "sha256": "a770f83d5279185f5e5de53b34d6552966d0f2dc652521ed16ab6e29e7224183"
+      "size": 1337,
+      "sha256": "8378854eb97b4e73fea54127cfde735de6b824568695a516cb85b73b1f8110a1"
     },
     {
       "path": "docs/context/PROJECT_CONTEXT.md",
-      "size": 955,
-      "sha256": "17378d7c1e03158d425fb4fff14068128b8855c745f9e05584f7f9e9ac57073e"
+      "size": 1063,
+      "sha256": "bd7cc29f55eadb34a3af7d31316d7c9c5b4557f5ba7d5ab047974584abcb56a5"
     },
     {
       "path": "docs/context/PROJECT_STATE.md",
-      "size": 890,
-      "sha256": "79646b43dc0f06239b32bcf7e111030518c9a0284337497a478b75e3645e7c4a"
+      "size": 1166,
+      "sha256": "b0fcb5a70e39f73795a1b32cb9b4a6f44baf0cc3027f1d86b5a922aed1a6e02c"
     },
     {
       "path": "docs/context/SKILLS_INDEX.md",
-      "size": 806,
-      "sha256": "f0f749f3902506bf28876000f81b1747fd834e5f70bc8d1d1bc51d5c2552a5dc"
+      "size": 886,
+      "sha256": "d60226e82dee22892b632d6ad082cf86b8294cf1b9675535d7fa2604b20bde8c"
     },
     {
       "path": "docs/context/SOURCES_INDEX.md",
-      "size": 1313,
-      "sha256": "1fefb848345aabb3ec58957a252887974653f2c60d98c08096a5faf6ec448371"
+      "size": 1608,
+      "sha256": "021aa31c527d37d6330822f58f146d81d6617de709e7d892f906c6154b61e519"
+    },
+    {
+      "path": "docs/context/TECHNICAL_DEBT_HOME013_A1.md",
+      "size": 2130,
+      "sha256": "dbd6b6f0fc18769f4e53aca4f1a1562098c426af572fb82fb6e8316d2ee593ea"
     },
     {
       "path": "docs/CURRENT_SOURCES.md",
-      "size": 1478,
-      "sha256": "c0555d90675dad0a493a1bbc83f3fcf22d08db87f0155b608373cb883e27fffd"
+      "size": 1669,
+      "sha256": "74455d9f6e57d282d8931090a42aba43dc824375d598d107b10e32524a31eadb"
     },
     {
       "path": "docs/DATA_DELETION_MODEL.md",
@@ -5163,9 +5903,19 @@
       "sha256": "10c5a28b77811f9d6ad1a5eb6b3452a1c4e8735b8d71b69eba8b510ce2bfc740"
     },
     {
+      "path": "packages/application/src/HomeFinancialSnapshot.test.ts",
+      "size": 2551,
+      "sha256": "cf0d3b433c25606f58c97532d1c5d31ffdba9f76bb53e47966487762e755a3ac"
+    },
+    {
+      "path": "packages/application/src/HomeFinancialSnapshot.ts",
+      "size": 3068,
+      "sha256": "c6eb5973ba0033192475db470420514bef02aef4c5aead5363959bbfbd17362f"
+    },
+    {
       "path": "packages/application/src/index.ts",
-      "size": 156,
-      "sha256": "c4254d675a9f864f89baa126bb5712001b618a55649668b7fd2c542d67350774"
+      "size": 547,
+      "sha256": "c74acc28c5b387774a3ba2066de8b2833f782c1f978204afc805505947395176"
     },
     {
       "path": "packages/application/src/LedgerSnapshot.test.ts",
@@ -6003,6 +6753,31 @@
       "sha256": "258dba759e074566c3c31577303cdccee1ed30fea9d226de83c502ffa346e989"
     },
     {
+      "path": "packages/ledger-contracts/package.json",
+      "size": 390,
+      "sha256": "c0cc65ed3193fcccb77937c24f806a7a000db339c2ae524237261acd68439182"
+    },
+    {
+      "path": "packages/ledger-contracts/src/index.ts",
+      "size": 398,
+      "sha256": "3e738a2a06330d06a662d30aacb423bb9d6aafc274ff94a4336ec5b9fa38e3d4"
+    },
+    {
+      "path": "packages/ledger-contracts/src/TransactionalReadPort.test.ts",
+      "size": 7597,
+      "sha256": "fafda9ab246fd8aa0e0bab46a48b2a112aae740b6c8afcc00a537e29ee62dac2"
+    },
+    {
+      "path": "packages/ledger-contracts/src/TransactionalReadPort.ts",
+      "size": 4664,
+      "sha256": "786346daea176d8a54151ebbbf1dda380f944fc97a2f3ea1320186bd98ddafba"
+    },
+    {
+      "path": "packages/ledger-contracts/tsconfig.json",
+      "size": 134,
+      "sha256": "450fb7e27289c48110296b4b14ea741bf297524c3d2fe4f1edc55c07f88a8337"
+    },
+    {
       "path": "packages/ui/package.json",
       "size": 428,
       "sha256": "b0e05633d5ad5bad44b0d8e40d7c35cc34ff5573c67c4664a7eb712bc904933b"
@@ -6154,8 +6929,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "size": 205648,
-      "sha256": "4e6615fb213eebdb07afb031647bdf4348ec2cb313999b7684e7a5b1ed163d1d"
+      "size": 205783,
+      "sha256": "419ab10bd85396ab2a96c581e4ef4c52a5bef8e7300f2d2b5418694ee535d16b"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -6294,8 +7069,8 @@
     },
     {
       "path": "test/e2e/app-shell.spec.ts",
-      "size": 3931,
-      "sha256": "48bdbb79e9a20c8a5b6ab1727c1663c00fba81739a06ecb6cedccf98e92ca60d"
+      "size": 3933,
+      "sha256": "7da032f4bd4bd0636b8a01638c966953e9efdaae2970bc5e945c33695532630e"
     },
     {
       "path": "test/e2e/atomic-rollback.spec.ts",
