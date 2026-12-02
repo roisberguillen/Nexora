@@ -16,7 +16,7 @@ ESLint environment overrides were added for the browser-oriented design-taste as
 | Gate | Result |
 |---|---|
 | ESLint `--max-warnings=0` | PASS — 0 errors, 0 warnings |
-| Prettier on modified files | PASS |
+| Prettier on modified files | FAIL — five `.agents` scripts retain repository line-ending/style drift |
 | TypeScript ledger-contracts noEmit | PASS |
 | Vitest ledger/Home/LedgerSnapshot | PASS — 3 files, 22 tests |
 | Orchestrator validate | PASS |
