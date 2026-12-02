@@ -1,4 +1,4 @@
-name: HOME-013 A1 Diagnostics
+name: HOME-013 A1 Independent Diagnostics
 
 on:
   workflow_dispatch:
@@ -8,12 +8,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: home013-a1-diagnostics-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  diagnostics:
+  contract:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref:
+          - 5cf7c6e0452d40dd571150578dc748cff65a6e16
+          - 90e7f9d83d5cba220adccf44bf61dd31a69b3e3d
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
       - uses: pnpm/action-setup@v4
         with:
           version: 11.9.0
@@ -23,15 +35,101 @@ jobs:
           cache: pnpm
       - name: Frozen workspace install
         run: pnpm install --frozen-lockfile
-      - name: Contract typecheck
+      - name: Contract typecheck and negative diagnostics
         run: pnpm --filter @nexora/ledger-contracts typecheck
       - name: Contract tests
         run: pnpm --filter @nexora/ledger-contracts test
       - name: Contract build
         run: pnpm --filter @nexora/ledger-contracts build
-      - name: Recursive typecheck
-        run: pnpm run typecheck
-      - name: Dependency boundary and context validation
+      - name: Contract source checks
         run: |
-          node scripts/codex-orchestrator.mjs validate
-          node scripts/context-sync.mjs
+          pnpm exec eslint packages/ledger-contracts --max-warnings=0
+          pnpm exec prettier --check packages/ledger-contracts
+          pnpm --filter @nexora/ledger-contracts build
+      - name: Collect contract diagnostics
+        if: always()
+        run: |
+          mkdir -p diagnostics
+          pnpm --filter @nexora/ledger-contracts typecheck > diagnostics/contract-typecheck.txt 2>&1 || true
+          pnpm exec tsc --noEmit --pretty false packages/ledger-contracts/src/TransactionalReadPort.test.ts > diagnostics/negative-typescript.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home013-contract-${{ matrix.ref }}
+          path: diagnostics/
+
+  global:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [lint, format, typecheck, test, build, manifest, playwright]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 90e7f9d83d5cba220adccf44bf61dd31a69b3e3d
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: pnpm
+      - name: Frozen workspace install
+        run: pnpm install --frozen-lockfile
+      - name: Run independent check
+        run: |
+          case "${{ matrix.check }}" in
+            lint) pnpm run lint ;;
+            format) pnpm run format:check ;;
+            typecheck) pnpm run typecheck ;;
+            test) pnpm run test ;;
+            build) pnpm run build ;;
+            manifest) pnpm run manifest:check ;;
+            playwright) pnpm exec playwright install --with-deps chromium && pnpm exec playwright test test/e2e/dashboard.spec.ts ;;
+          esac
+      - name: Collect global diagnostics
+        if: always()
+        run: |
+          mkdir -p diagnostics
+          printf 'check=%s\nsha=%s\n' "${{ matrix.check }}" "${{ github.sha }}" > diagnostics/metadata.txt
+          pnpm run "${{ matrix.check == 'format' && 'format:check' || matrix.check }}" > diagnostics/${{ matrix.check }}.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home013-global-${{ matrix.check }}
+          path: diagnostics/
+
+  comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref:
+          - 5cf7c6e0452d40dd571150578dc748cff65a6e16
+          - 90e7f9d83d5cba220adccf44bf61dd31a69b3e3d
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Capture ESLint and Prettier diagnostics
+        if: always()
+        run: |
+          mkdir -p diagnostics
+          pnpm exec eslint . --max-warnings=0 > diagnostics/eslint.txt 2>&1 || true
+          pnpm exec prettier --check . > diagnostics/prettier.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home013-comparison-${{ matrix.ref }}
+          path: diagnostics/
