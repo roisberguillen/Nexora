@@ -1,5 +1,19 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-DIAGNOSTIC-COMPLETION-2026-12-02`
+- Step: Passo 9.2.7-A1 — Final Diagnostic Completion
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `VALIDATION PENDING — EVIDENCE INCOMPLETE`
+- Main unchanged: `5cf7c6e0452d40dd571150578dc748cff65a6e16`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FINAL-DIAGNOSTIC-COMPLETION-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-FINAL-DIAGNOSTIC-COMPLETION-2026-12-02.md)
+- Corrected Playwright diagnostic: build now runs in the same job; CI rerun pending
+- Manifest regeneration/check: pending on final candidate content
+- Merge/auto-merge: not authorized; Passo 9.2.7-B not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-INDEPENDENT-CI-DIAGNOSTICS-2026-12-02`
 - Step: Passo 9.2.7-A1 — Independent CI Diagnostics
 - Branch: `codex/home013-a1-contract-hardening`

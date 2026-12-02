@@ -68,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 90e7f9d83d5cba220adccf44bf61dd31a69b3e3d
+          ref: ${{ github.sha }}
       - uses: pnpm/action-setup@v4
         with:
           version: 11.9.0
@@ -87,7 +87,7 @@ jobs:
             test) pnpm run test ;;
             build) pnpm run build ;;
             manifest) pnpm run manifest:check ;;
-            playwright) pnpm exec playwright install --with-deps chromium && pnpm exec playwright test test/e2e/dashboard.spec.ts ;;
+            playwright) pnpm run build && pnpm exec playwright install --with-deps chromium && pnpm exec playwright test test/e2e/dashboard.spec.ts ;;
           esac
       - name: Collect global diagnostics
         if: always()
