@@ -274,8 +274,8 @@
     },
     {
       "path": ".agents/skills/design-system/scripts/generate-tokens.cjs",
-      "size": 4968,
-      "sha256": "aac8a0f4ec4dccf0d371f9ee5a9111e44977bb0cad7e40a3754aba5571aa1231"
+      "size": 4961,
+      "sha256": "34432217b60a8133086f562d96e8ec5fbb7e03ba0c501421e3444de0bed63460"
     },
     {
       "path": ".agents/skills/design-system/scripts/html-token-validator.py",
@@ -334,8 +334,8 @@
     },
     {
       "path": ".agents/skills/design-taste-frontend/assets/charts.js",
-      "size": 58705,
-      "sha256": "89071120bd09eb276d9e568bab433ed035ea8b3a1b72750a1fa204a63e3d4ab4"
+      "size": 58667,
+      "sha256": "341a0ddb5c3a85359912815d253127ea771dd24cc5e7355e8f3b885c31630ab6"
     },
     {
       "path": ".agents/skills/design-taste-frontend/assets/scenes/stage.css",
@@ -464,8 +464,8 @@
     },
     {
       "path": ".agents/skills/design-taste-frontend/scripts/assets.mjs",
-      "size": 64522,
-      "sha256": "b4b4b99b5634735f5a0b4213169cda5240ee6bbed8ed8042ad1bcf2b6607c1fa"
+      "size": 64550,
+      "sha256": "712f306cfe0753602bf0d5537e663e272d836f58a21581863581f658157bb9b0"
     },
     {
       "path": ".agents/skills/design-taste-frontend/scripts/draw.mjs",
@@ -489,8 +489,8 @@
     },
     {
       "path": ".agents/skills/design-taste-frontend/scripts/lib/probe.mjs",
-      "size": 81280,
-      "sha256": "c14fd0bed7727855a1f3fcf5ade945fba97f314562fd7430354168b2da25433b"
+      "size": 81325,
+      "sha256": "6fe4768baee5c118c783c4d80e989650375cf6886dc075e5273d7b68b2d8b8be"
     },
     {
       "path": ".agents/skills/design-taste-frontend/scripts/lib/rules.mjs",
@@ -499,8 +499,8 @@
     },
     {
       "path": ".agents/skills/design-taste-frontend/scripts/lint.mjs",
-      "size": 11747,
-      "sha256": "05f2fae2f56fc051b539cdbacb43a6f78fbbfb9644bb74aa11be472ff12dcaf5"
+      "size": 11786,
+      "sha256": "bab683f2f6f1c057d7c795e6ae7fd6913df42c5e52079f0424f0e6841f3ad227"
     },
     {
       "path": ".agents/skills/design-taste-frontend/scripts/scenes.mjs",
@@ -1048,6 +1048,21 @@
       "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5"
     },
     {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/core.cpython-314.pyc",
+      "size": 50513,
+      "sha256": "e1b3181bde516cd36e64181a84f27f97a37086a181549433332dbbb450e91eea"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/design_system.cpython-314.pyc",
+      "size": 100063,
+      "sha256": "544d11ed3634ce85e50cdb17293b7bb3493474ad21c234d22c2212e6be3e66d1"
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/reasoning_contract.cpython-314.pyc",
+      "size": 8366,
+      "sha256": "3930fca82038df7c058efa3f5f949dfda8308c63474f04446d20417aabaae971"
+    },
+    {
       "path": ".agents/skills/ui-ux-pro-max/scripts/core.py",
       "size": 41234,
       "sha256": "e544826963efefce3c59b65e18d83d92a5baf571f05458025bf1fa9021eced42"
@@ -1229,8 +1244,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 9203,
-      "sha256": "3b7216efd65cc506c4f7499b613144ed658da0d19f2dacf4b35ce752b8712af8"
+      "size": 11166,
+      "sha256": "d5935a36e046e0e82e65f97a3ad7272e114637a5c7dff3afe515ede6b07545ae"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1453,6 +1468,11 @@
       "sha256": "215f21559fd42cd58ad682ad1fca58200375e44e8c3143f306ff338b1bee7da2"
     },
     {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-CORRECTIVE-FINALIZATION-2026-12-02.md",
+      "size": 2193,
+      "sha256": "67662a48e5063feeedb336cf6fd16a4baa85879e5a9e0794693a6f804e035501"
+    },
+    {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02.md",
       "size": 2951,
       "sha256": "9ccfc232c1f3a11ac9c963f70fe52fce0275d3938b3a05605d7ea8bdbb3a406a"
@@ -1473,6 +1493,11 @@
       "sha256": "7f13ac1f6ed1b892b17d6c57a0b3e56f7e20de52ea4b48ced7d033d4049ffb0a"
     },
     {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-GATE-REMEDIATION-2026-12-02.md",
+      "size": 2550,
+      "sha256": "ddec1948908d8a197553d4634ffc9df15c92d92e242f41f6f8d6637d79c7d9d7"
+    },
+    {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-INDEPENDENT-CI-DIAGNOSTICS-2026-12-02.md",
       "size": 1873,
       "sha256": "b4fa00c1a4fc01d1b9fc0aa280b67568f67e5281131feccd64177f19bfd8816e"
@@ -1486,6 +1511,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02.md",
       "size": 4965,
       "sha256": "54736f2cb02c9a17ce5c48c9d9d58a64a50150699dbb4373268393e4785e40bd"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-TOOLING-REMEDIATION-2026-12-02.md",
+      "size": 1984,
+      "sha256": "70ad2e9b977f236321b0309436049bf4d123be792a36391ddeb2f8d63e154d71"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-TYPESCRIPT-CONTRACT-VERIFICATION.md",
@@ -3193,6 +3223,11 @@
       "sha256": "760e3fb2bbf9f8ff902adeddaeabc4bab4c773178fc1fbc861e2a3e7b4ba03e9"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-corrective-finalization-review.md",
+      "size": 1572,
+      "sha256": "4af2d21bafbd5dca2320a91291563f24b720168cc521680520b60eb45791f5ed"
+    },
+    {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-differential-review.md",
       "size": 1584,
       "sha256": "cdf62bf416e4a0df818274c5248a733d320dfee84344fe084f1fe4d01c309a50"
@@ -3211,6 +3246,11 @@
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-diagnostic-review.md",
       "size": 1547,
       "sha256": "01cb2ff718561d0e79006ec36c1487b237c021db1ae344df6a4cfd2033f0384b"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-gate-remediation-review.md",
+      "size": 1466,
+      "sha256": "14093e65e1c611e6e2966e57617d5ce63b159e48dd2e84f51346c4139d6982cf"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-independent-ci-review.md",
@@ -3861,6 +3901,11 @@
       "path": ".specify/.gitignore",
       "size": 586,
       "sha256": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
+    },
+    {
+      "path": ".specify/feature.json",
+      "size": 55,
+      "sha256": "6b898371ca7daf1597b2e3cb7ee53ae5447d01600763c48c07c10014e809ec30"
     },
     {
       "path": ".specify/init-options.json",
@@ -5914,8 +5959,8 @@
     },
     {
       "path": "eslint.config.mjs",
-      "size": 1314,
-      "sha256": "06167c0d1a348e6f15872ff80c3bfe8735effe74bccedca5869bedfbc36b3b3d"
+      "size": 2028,
+      "sha256": "41955d53cdd916bc635e5d1c34c1e904743e0bf6686e47f17af066fc12850c44"
     },
     {
       "path": "examples/imports/mapping-profile.example.json",

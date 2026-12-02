@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-escape */
 // probe() runs INSIDE the page (it is serialised and evaluated through cdp.mjs), so it must stay
 // self-contained: no imports, no closures over module scope.
 // It measures what a design reviewer looks at — headline line counts, the type system, colour,
@@ -429,8 +430,8 @@ export function probe() {
   const bodyText = document.body.innerText || '';
   const emoji = (bodyText.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu) || []);
   const doc = document.documentElement; const pageH = Math.max(doc.scrollHeight, document.body.scrollHeight);
-  const headingStats = headings.map(({ _el, ...h }) => h);
-  const heroOut = hero ? (({ _el, ...h }) => h)(hero) : null;
+  const headingStats = headings.map(({ _el, ...h }) => { void _el; return h; });
+  const heroOut = hero ? (({ _el, ...h }) => { void _el; return h; })(hero) : null;
   const below = headingStats.filter((h) => !heroOut || h.top !== heroOut.top);
 
   return {
@@ -579,7 +580,7 @@ export function layout() {
   // pictures, drawings and controls
   for (const el of B.querySelectorAll('img, video, canvas, picture, iframe, svg, input, select, textarea, button, [role="button"], a, div, section, figure, span, li')) {
     const tag = el.tagName;
-    let kind = null;
+    let kind;
     if (/^(IMG|VIDEO|CANVAS|PICTURE|IFRAME)$/.test(tag)) kind = 'media';
     else if (tag === 'svg') { if (el.parentElement && el.parentElement.closest('svg')) continue; kind = 'media'; }
     else if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(tag) || el.getAttribute('role') === 'button') kind = 'control';
@@ -612,7 +613,6 @@ export function layout() {
     const text = inside.filter((b) => b.kind === 'text');
     const media = inside.filter((b) => b.kind === 'media' && (b.r - b.l) * (b.b - b.t) >= 160 * 120);
     const words = text.reduce((a, b) => a + b.text.split(' ').length + Math.max(0, Math.round((b.chars - 50) / 6)), 0);
-    const headRe = /^H[1-4]$/;
     const heading = text.filter((b) => (b.el.closest('h1,h2,h3,h4,[role="heading"]') || b.size >= Math.max(22, bodySize * 1.35)) && b.t <= top + Math.max(520, (bot - top) * 0.45)).sort((a, b) => b.size - a.size)[0];
     const cs = getComputedStyle(s);
     // the widest stretch across the section's content band that nothing covers, edge to edge excluded

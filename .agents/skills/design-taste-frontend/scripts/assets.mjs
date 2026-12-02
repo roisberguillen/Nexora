@@ -188,7 +188,7 @@ async function getJson(url, ms = 20000, headers = {}) {
     catch (e) {
       const timedOut = e.name === 'TimeoutError' || e.name === 'AbortError';
       if (!timedOut && attempt < 2) { await sleep(800); continue; }
-      throw new Error(timedOut ? `no answer within ${Math.round(ms / 1000)} s` : `could not connect (${e.cause?.code || e.message})`);
+      throw new Error(timedOut ? `no answer within ${Math.round(ms / 1000)} s` : `could not connect (${e.cause?.code || e.message})`, { cause: e });
     }
     if ([502, 503, 504].includes(r.status) && attempt < 2) { await sleep(1200); continue; }
     if (r.status === 429) throw new Error('rate limited (HTTP 429): wait a minute, or search another --source');
@@ -634,7 +634,7 @@ async function search(query, opts) {
   if (args.json) {
     console.log(JSON.stringify({ query, options: { media: opts.video ? 'video' : 'image', sources: opts.sources, licences: opts.licences, orientation: opts.orientation, minWidth: opts.minWidth, width: opts.width, res: opts.video ? opts.res : undefined, maxMb: opts.video ? opts.maxMb : undefined, limit: opts.limit, checked: opts.check },
       sources: results.map((r) => ({ source: r.key, name: SOURCES[r.key].name, total: r.total ?? null, error: r.error || null, skipped: r.skipped,
-        items: r.items.map(({ check, ...it }) => ({ ...it, licenseLabel: licenceLabel(it), licenseUrl: licenceUrl(it), creditRequired: creditRequired(it), credit: credit(it), notes: [...it.notes, ...licenceNotes(it), ...(it.media === 'video' ? videoNotes(it, opts) : [])] })) })) }, null, 1));
+        items: r.items.map((it) => ({ ...it, licenseLabel: licenceLabel(it), licenseUrl: licenceUrl(it), creditRequired: creditRequired(it), credit: credit(it), notes: [...it.notes, ...licenceNotes(it), ...(it.media === 'video' ? videoNotes(it, opts) : [])] })) })) }, null, 1));
     return shown ? 0 : 1;
   }
 
@@ -740,7 +740,7 @@ async function getOne(ref, opts) {
   if (it.media === 'video') return getVideo(it, src, id, opts);
   let r;
   try { r = await fetch(it.image, { headers: imageHeaders(it.image), signal: AbortSignal.timeout(90000) }); }
-  catch (e) { throw new Error(`the image did not download (${e.name === 'TimeoutError' ? 'timed out' : e.cause?.code || e.message}).`); }
+  catch (e) { throw new Error(`the image did not download (${e.name === 'TimeoutError' ? 'timed out' : e.cause?.code || e.message}).`, { cause: e }); }
   if (!r.ok) throw new Error(`the image did not load (HTTP ${r.status}).`);
   const type = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   const ext = WEB_TYPES[type];
@@ -782,7 +782,7 @@ async function getVideo(it, src, id, opts) {
   const file = targetFile(opts, stem, VIDEO_TYPES[head.type], it.ref, credits);
   let r;
   try { r = await fetch(it.image, { headers: { 'User-Agent': UA, Accept: 'video/*' }, signal: AbortSignal.timeout(600000) }); }
-  catch (e) { throw new Error(`the video did not download (${e.name === 'TimeoutError' ? 'timed out' : e.cause?.code || e.message}).`); }
+  catch (e) { throw new Error(`the video did not download (${e.name === 'TimeoutError' ? 'timed out' : e.cause?.code || e.message}).`, { cause: e }); }
   if (!r.ok) throw new Error(`the video did not load (HTTP ${r.status}).`);
   const out = createWriteStream(file); const first512 = []; let kept = 0; let n = 0;
   try {

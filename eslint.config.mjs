@@ -25,6 +25,37 @@ export default tseslint.config(
       globals: globals.node,
     },
   },
+  {
+    files: [".agents/skills/design-taste-frontend/assets/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        gsap: "readonly",
+        ScrollTrigger: "readonly",
+        SplitText: "readonly",
+        Lenis: "readonly",
+      },
+    },
+  },
+  {
+    files: [".agents/skills/design-taste-frontend/scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+        gsap: "readonly",
+        ScrollTrigger: "readonly",
+        SplitText: "readonly",
+        Lenis: "readonly",
+      },
+    },
+  },
+  {
+    files: [".agents/**/*.{js,mjs,cjs}"],
+    rules: {
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
+  },
   ...tseslint.configs.recommended.map((configuration) => ({
     ...configuration,
     files: ["**/*.{ts,tsx}"],
