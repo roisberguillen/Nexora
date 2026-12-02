@@ -1,5 +1,19 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02`
+- Step: Passo 9.2.7-A1 validation checkpoint
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `CHECKPOINT PUBLISHED — VALIDATION PENDING`
+- Main baseline unchanged: `5cf7c6e0452d40dd571150578dc748cff65a6e16`
+- Checkpoint: `90e7f9d83d5cba220adccf44bf61dd31a69b3e3d`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02.md)
+- CI and frozen lockfile: PENDING/NOT VERIFIED
+- Merge and auto-merge: not authorized; Passo 9.2.7-B not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02`
 - Step: Passo 9.2.7-A1 — Final Acceptance & Controlled Exception
 - Status: `BLOCKED`
