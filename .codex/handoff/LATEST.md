@@ -1,5 +1,18 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-CI-RECONCILIATION-2026-12-02`
+- Step: Passo 9.2.7-A1 — Final CI Reconciliation
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FINAL-CI-RECONCILIATION-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-FINAL-CI-RECONCILIATION-2026-12-02.md)
+- D01 manifest and D02 visual: unresolved; D04 artifact normalization pending
+- D03 TypeScript: PASS; D05 CI frozen install: PASS with local offline reservation; D06 LocalSyncHost: PASS in CI
+- Main merge and Passo 9.2.7-B: not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-LOCKFILE-RECOVERY-2026-12-02`
 - Step: Passo 9.2.7-A1 — Frozen Lockfile Recovery
 - Status: `BLOCKED`
