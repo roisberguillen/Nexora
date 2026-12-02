@@ -1,5 +1,20 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02`
+- Step: Passo 9.2.7-A1 — Quality Gate Recovery
+- Status: `FAIL`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02.md)
+- Baseline: `main` at `2a974f6d6c993da47184484544c13e62547bf028`
+- Correction: recovered locally and package-validated; code not published because global mandatory gates remain red
+- Local gates: PASS; global lint/format: FAIL; general suite: FAIL with 2 LocalSyncHost EACCES failures
+- LC01–LC30, CH01–CH20, CH-S01–CH-S08 and C01–C06: original matrices preserved; C06 FAIL, G04 NOT DETERMINED
+- HOME-013, CP1, CP4 and T033: open; Passo 9.2.7-B not authorized
+- Local Hub: suspended
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-CORRECTIVE-COMPLETION-2026-12-01`
 - Step: Passo 9.2.7-A1 — Corrective Completion
 - Status: `FAIL`
