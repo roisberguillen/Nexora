@@ -43,25 +43,34 @@ type HasUnionMember<T extends readonly unknown[]> = T extends readonly [infer He
     ? true
     : HasUnionMember<Tail>
   : false;
+type IsFixedTuple<T extends readonly unknown[]> = number extends T["length"] ? false : true;
 type IsPreciseCollections<C extends NonEmptyCollections> =
-  IsUnion<C> extends true ? false : HasUnionMember<C> extends true ? false : true;
+  IsUnion<C> extends true
+    ? false
+    : IsFixedTuple<C> extends false
+      ? false
+      : HasUnionMember<C> extends true
+        ? false
+        : true;
 
 export interface TransactionalReadRequest<C extends NonEmptyCollections> {
   readonly collections: IsPreciseCollections<C> extends true ? C : never;
   readonly historicalDataRequired: true;
 }
 
-export type BatchFor<C extends readonly LedgerCollection[]> = C extends NonEmptyCollections
-  ? IsPreciseCollections<C> extends true
-    ? { readonly [K in C[number]]: LedgerCollectionMap[K] }
+export type BatchFor<C extends readonly LedgerCollection[]> = [C] extends [NonEmptyCollections]
+  ? C extends NonEmptyCollections
+    ? IsPreciseCollections<C> extends true
+      ? { readonly [K in C[number]]: LedgerCollectionMap[K] }
+      : never
     : never
   : never;
 
-export interface TransactionalProvenance<C extends readonly LedgerCollection[]> {
+export interface TransactionalProvenance<C extends NonEmptyCollections> {
   readonly backend: "opfs-sqlite-wasm" | "indexeddb" | "tauri-sqlite" | "in-memory";
   readonly ledgerIdentity: string;
   readonly readIdentity: string;
-  readonly scopeEvidence: C;
+  readonly scopeEvidence: IsPreciseCollections<C> extends true ? C : never;
   readonly historicalDataProvided: true;
   readonly transactionalEvidence: "backend-transaction-complete";
 }
@@ -75,7 +84,7 @@ export type TransactionalReadErrorCode =
   | "ledger-changed"
   | "connection-closed";
 
-export type TransactionalReadResult<C extends readonly LedgerCollection[]> =
+export type TransactionalReadResult<C extends NonEmptyCollections> =
   | {
       readonly status: "coherent";
       readonly batch: BatchFor<C>;

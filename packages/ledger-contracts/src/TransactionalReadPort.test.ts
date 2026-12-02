@@ -11,6 +11,8 @@ import {
 } from "./TransactionalReadPort";
 import type { Account, Category, Transaction } from "@nexora/domain";
 
+declare const typedPort: NeutralTransactionalReadPort;
+
 describe("neutral transactional read contract", () => {
   it("exposes the nine supported collections", () => {
     expect(LEDGER_COLLECTIONS).toHaveLength(9);
@@ -75,6 +77,7 @@ describe("neutral transactional read contract", () => {
   it("rejects union members and union tuples instead of widening the batch", () => {
     // @ts-expect-error an element union cannot certify both collections
     const memberUnion: BatchFor<["accounts" | "categories"]> = { accounts: [] };
+    // @ts-expect-error union tuples cannot certify one concrete batch
     const tupleUnion: BatchFor<["accounts"] | ["categories"]> = { accounts: [] };
     // @ts-expect-error the broad collection tuple cannot certify a complete batch
     const broad: BatchFor<readonly [import("./TransactionalReadPort").LedgerCollection]> = {
@@ -83,7 +86,50 @@ describe("neutral transactional read contract", () => {
     expect(memberUnion).toBeDefined();
     expect(tupleUnion).toBeDefined();
     expect(broad).toBeDefined();
-    expectTypeOf<BatchFor<["accounts"] | ["categories"]>>().not.toHaveProperty("transactions");
+  });
+
+  it("rejects every indeterminate tuple and widened public scope", () => {
+    type RestAll = readonly ["accounts", ...import("./TransactionalReadPort").LedgerCollection[]];
+    type RestUnion = readonly ["accounts", ...("categories" | "transactions")[]];
+    type RestSingle = readonly ["accounts", ..."categories"[]];
+    // @ts-expect-error rest LedgerCollection[] is not a fixed scope
+    const restAll: BatchFor<RestAll> = { accounts: [] };
+    // @ts-expect-error rest union is not a fixed scope
+    const restUnion: BatchFor<RestUnion> = { accounts: [] };
+    // @ts-expect-error even a single-key rest is not a fixed scope
+    const restSingle: BatchFor<RestSingle> = { accounts: [] };
+    const widened: TransactionalReadRequest<NonEmptyCollections> = {
+      // @ts-expect-error widened non-empty scope is not a precise request
+      collections: ["accounts"],
+      historicalDataRequired: true,
+    };
+    expect(restAll).toBeDefined();
+    expect(restUnion).toBeDefined();
+    expect(restSingle).toBeDefined();
+    expect(widened).toBeDefined();
+  });
+
+  it("keeps read inference precise and blocks imprecise calls", () => {
+    const completeRequest: TransactionalReadRequest<typeof LEDGER_COLLECTIONS> = {
+      collections: LEDGER_COLLECTIONS,
+      historicalDataRequired: true,
+    };
+    if (false) {
+      void typedPort.read(completeRequest);
+      const unionCollections = ["accounts"] as const as
+        readonly ["accounts"] | readonly ["categories"];
+      // @ts-expect-error a union of tuple scopes cannot be passed to read
+      void typedPort.read({ collections: unionCollections, historicalDataRequired: true });
+      void typedPort.read({
+        // @ts-expect-error an open rest tuple cannot be passed to read
+        collections: ["accounts"] as readonly [
+          "accounts",
+          ...import("./TransactionalReadPort").LedgerCollection[],
+        ],
+        historicalDataRequired: true,
+      });
+    }
+    expect(completeRequest.collections).toHaveLength(9);
   });
 
   it("supports the complete literal HOME-013 tuple without widening", () => {
