@@ -36,7 +36,6 @@ export interface DemoSeedResult {
   readonly inserted: DemoSeedEntityCounts;
 }
 
-
 export function createDemoLedgerSeed(): DemoLedgerSeed {
   const primaryAccount = Account.create({
     id: "demo-account-primary",
@@ -214,16 +213,24 @@ export function seedDemoLedger(repository: LedgerRepository): Promise<DemoSeedRe
 
 async function seedDemoLedgerSafely(repository: LedgerRepository): Promise<DemoSeedResult> {
   if (repository.insertDemoIfEmpty === undefined) {
-    throw new DemoSeedError("seed_conflict", "Impossibile verificare atomicamente l'archivio per i dati dimostrativi.");
+    throw new DemoSeedError(
+      "seed_conflict",
+      "Impossibile verificare atomicamente l'archivio per i dati dimostrativi.",
+    );
   }
   const seed = createDemoLedgerSeed();
   if ((await repository.insertDemoIfEmpty(seed)) !== true) {
-    throw new DemoSeedError("non_empty_ledger", "I dati dimostrativi richiedono un archivio finanziario vuoto e verificato.");
+    throw new DemoSeedError(
+      "non_empty_ledger",
+      "I dati dimostrativi richiedono un archivio finanziario vuoto e verificato.",
+    );
   }
   return result("created", {
     accounts: seed.accounts.length,
     categories: seed.categories.length,
-    transactions: seed.transactions.length + seed.transfers.reduce((total, bundle) => total + 2 + (bundle.feeTransaction ? 1 : 0), 0),
+    transactions:
+      seed.transactions.length +
+      seed.transfers.reduce((total, bundle) => total + 2 + (bundle.feeTransaction ? 1 : 0), 0),
     transfers: seed.transfers.length,
   });
 }

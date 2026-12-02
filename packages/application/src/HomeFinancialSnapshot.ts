@@ -20,8 +20,15 @@ export interface HomeFinancialSnapshotRequest {
 }
 
 export const HOME_FINANCIAL_COLLECTIONS = [
-  "accounts", "transactions", "transfers", "transactionSplits", "categories",
-  "investmentPositions", "budgets", "loans", "recurringRules",
+  "accounts",
+  "transactions",
+  "transfers",
+  "transactionSplits",
+  "categories",
+  "investmentPositions",
+  "budgets",
+  "loans",
+  "recurringRules",
 ] as const;
 
 export type HomeFinancialCollection = (typeof HOME_FINANCIAL_COLLECTIONS)[number];
@@ -71,9 +78,17 @@ export type HomeFinancialSnapshotErrorCode =
   | "request-obsolete";
 
 export type HomeFinancialSnapshotResult =
-  | { readonly status: "coherent"; readonly snapshot: HomeFinancialSnapshot; readonly provenance: HomeFinancialSnapshotProvenance }
+  | {
+      readonly status: "coherent";
+      readonly snapshot: HomeFinancialSnapshot;
+      readonly provenance: HomeFinancialSnapshotProvenance;
+    }
   | { readonly status: "unsupported"; readonly reason: "capability-missing" | "scope-incomplete" }
-  | { readonly status: "invalidated"; readonly reason: "write-during-read" | "ledger-changed" | "connection-closed" | "request-obsolete" }
+  | {
+      readonly status: "invalidated";
+      readonly reason:
+        "write-during-read" | "ledger-changed" | "connection-closed" | "request-obsolete";
+    }
   | { readonly status: "failed"; readonly code: "transaction-failed" | "read-failed" };
 
 /** Optional capability. Legacy LedgerRepository implementations do not need this method. */
@@ -82,4 +97,3 @@ export interface HomeFinancialSnapshotCapability {
     request: HomeFinancialSnapshotRequest,
   ) => Promise<HomeFinancialSnapshotResult>;
 }
-

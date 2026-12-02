@@ -41,9 +41,18 @@ export function Dashboard({
 }: DashboardProps) {
   const [localPeriod, setLocalPeriod] = useState(initialModel.period);
   const period = selectedPeriod ?? localPeriod;
-  const setPeriod = (value: string) => { setLocalPeriod(value); onPeriodChange?.(value); };
-  const model = source ? buildDashboardViewModel({ ...source, selectedPeriod: period }) : initialModel;
-  const primaryPeriodLabel = new Intl.DateTimeFormat("it-IT", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${model.period}-01T00:00:00.000Z`));
+  const setPeriod = (value: string) => {
+    setLocalPeriod(value);
+    onPeriodChange?.(value);
+  };
+  const model = source
+    ? buildDashboardViewModel({ ...source, selectedPeriod: period })
+    : initialModel;
+  const primaryPeriodLabel = new Intl.DateTimeFormat("it-IT", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${model.period}-01T00:00:00.000Z`));
   return (
     <div id="overview" className="dashboard-page">
       <header className="dashboard-heading">
@@ -52,13 +61,24 @@ export function Dashboard({
           <h1>Panoramica finanziaria</h1>
         </div>
         {financialLedgerStatus !== "unknown" ? (
-          <span className={`month-status is-${model.monthStatus.toLowerCase().replaceAll(" ", "-")}`}>
+          <span
+            className={`month-status is-${model.monthStatus.toLowerCase().replaceAll(" ", "-")}`}
+          >
             {model.monthStatus}
           </span>
         ) : null}
       </header>
-      {demoError ? <p role="alert" className="dashboard-feedback">{demoError}</p> : null}
-      <PeriodSelector period={model.period} label={primaryPeriodLabel} startDay={source?.financialMonthStartDay ?? 1} onChange={setPeriod} />
+      {demoError ? (
+        <p role="alert" className="dashboard-feedback">
+          {demoError}
+        </p>
+      ) : null}
+      <PeriodSelector
+        period={model.period}
+        label={primaryPeriodLabel}
+        startDay={source?.financialMonthStartDay ?? 1}
+        onChange={setPeriod}
+      />
       {(source?.financialMonthStartDay ?? 1) !== 1 ? <p>{model.periodLabel}</p> : null}
       {totalResetReport ? (
         <p
@@ -74,7 +94,11 @@ export function Dashboard({
       ) : (
         <>
           {financialLedgerStatus === "empty" ? (
-            <EmptyDashboard isSeeding={isSeeding} onAddDemoData={onAddDemoData} demoSeedAllowed={demoSeedAllowed} />
+            <EmptyDashboard
+              isSeeding={isSeeding}
+              onAddDemoData={onAddDemoData}
+              demoSeedAllowed={demoSeedAllowed}
+            />
           ) : null}
           {hasSeedFeedback ? (
             <p className="dashboard-feedback" role="status">
@@ -314,21 +338,34 @@ function UnavailableDashboard() {
       <section className="empty-dashboard" aria-labelledby="home-unavailable-title">
         <div>
           <h2 id="home-unavailable-title">Dati finanziari non verificabili</h2>
-          <p role="status">Non è possibile confermare che tutti i dati finanziari siano disponibili. Gli importi non verificabili non sono mostrati come zero.</p>
+          <p role="status">
+            Non è possibile confermare che tutti i dati finanziari siano disponibili. Gli importi
+            non verificabili non sono mostrati come zero.
+          </p>
         </div>
       </section>
       <section aria-label="Riepilogo finanziario" className="home-kpi-grid">
         {["Entrate del periodo", "Uscite del periodo", "Risparmi del periodo"].map((label) => (
-          <div className="data-panel dashboard-muted" key={label}><h2>{label}</h2><p>Non disponibile</p></div>
+          <div className="data-panel dashboard-muted" key={label}>
+            <h2>{label}</h2>
+            <p>Non disponibile</p>
+          </div>
         ))}
       </section>
-      <section aria-label="Grafici" className="data-panel dashboard-muted"><h2>Grafici</h2><p>Non disponibile</p></section>
+      <section aria-label="Grafici" className="data-panel dashboard-muted">
+        <h2>Grafici</h2>
+        <p>Non disponibile</p>
+      </section>
       <div className="home-modules-grid">
         {modules.map(([title, href]) => (
           <section className="data-panel" key={title}>
-            <div className="panel-heading"><h2>{title}</h2></div>
+            <div className="panel-heading">
+              <h2>{title}</h2>
+            </div>
             <p className="dashboard-muted">Non disponibile</p>
-            <a className="text-action" href={href}>Apri {title.toLocaleLowerCase(DEFAULT_LOCALE)}</a>
+            <a className="text-action" href={href}>
+              Apri {title.toLocaleLowerCase(DEFAULT_LOCALE)}
+            </a>
           </section>
         ))}
       </div>
@@ -472,14 +509,16 @@ function EmptyDashboard({
             ? "Nessun dato è stato inserito automaticamente. Puoi usare un dataset interamente sintetico per esplorare la dashboard."
             : "Nessun dato finanziario è presente. Il dataset dimostrativo non è disponibile se altri dati sono presenti o non verificabili."}
         </p>
-        {demoSeedAllowed ? <button
-          className="primary-action"
-          disabled={isSeeding}
-          onClick={onAddDemoData}
-          type="button"
-        >
-          {isSeeding ? "Creazione dati demo…" : "Carica dati dimostrativi"}
-        </button> : null}
+        {demoSeedAllowed ? (
+          <button
+            className="primary-action"
+            disabled={isSeeding}
+            onClick={onAddDemoData}
+            type="button"
+          >
+            {isSeeding ? "Creazione dati demo…" : "Carica dati dimostrativi"}
+          </button>
+        ) : null}
       </div>
     </section>
   );

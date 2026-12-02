@@ -97,7 +97,13 @@ export async function loadAppModels(
     trashedTransactions,
   } = snapshot;
   const financialCollections = [
-    accounts, transactions, transfers, budgets, recurringRules, loans, investmentPositions,
+    accounts,
+    transactions,
+    transfers,
+    budgets,
+    recurringRules,
+    loans,
+    investmentPositions,
   ];
   const observedStatus = classifyFinancialLedger(financialCollections, false);
   // The models are read separately. Only an atomic absence proof can upgrade unknown to empty;
@@ -112,10 +118,29 @@ export async function loadAppModels(
     financialLedgerStatus = "empty";
   }
   let demoSeedAllowed = false;
-  if (financialLedgerStatus === "empty" && ledger.repository.canSeedDemo && ledger.repository.insertDemoIfEmpty) {
-    try { demoSeedAllowed = (await ledger.repository.canSeedDemo()) === true; } catch { demoSeedAllowed = false; }
+  if (
+    financialLedgerStatus === "empty" &&
+    ledger.repository.canSeedDemo &&
+    ledger.repository.insertDemoIfEmpty
+  ) {
+    try {
+      demoSeedAllowed = (await ledger.repository.canSeedDemo()) === true;
+    } catch {
+      demoSeedAllowed = false;
+    }
   }
-  const dashboardData: DashboardLedgerData = { accounts, categories, budgets, loans, investmentPositions, recurringRules, transactions, transactionSplits, transfers, financialMonthStartDay };
+  const dashboardData: DashboardLedgerData = {
+    accounts,
+    categories,
+    budgets,
+    loans,
+    investmentPositions,
+    recurringRules,
+    transactions,
+    transactionSplits,
+    transfers,
+    financialMonthStartDay,
+  };
   let accountsModel: AccountsViewModel;
   let dashboardModel: DashboardViewModel;
   let transactionsModel: TransactionsViewModel;

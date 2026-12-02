@@ -1,4 +1,9 @@
-import { InMemoryLedgerRepository, PersistenceError, seedDemoLedger, type BrowserLedger } from "@nexora/database";
+import {
+  InMemoryLedgerRepository,
+  PersistenceError,
+  seedDemoLedger,
+  type BrowserLedger,
+} from "@nexora/database";
 import { Account } from "@nexora/domain";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -57,7 +62,9 @@ describe("Nexora app", () => {
         name: "Dati finanziari non verificabili",
       }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Carica dati dimostrativi" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Carica dati dimostrativi" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByLabelText("Riepilogo finanziario")).toHaveTextContent("Non disponibile");
     expect(screen.queryByText(/0,00/)).not.toBeInTheDocument();
   });
@@ -173,14 +180,18 @@ describe("Nexora app", () => {
   it("mantiene incerti gli importi finché una scrittura demo non è completata", async () => {
     const user = userEvent.setup();
     let release!: () => void;
-    const pending = new Promise<void>((resolve) => { release = resolve; });
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
     const seed: typeof seedDemoLedger = async (repository) => {
       await pending;
       return seedDemoLedger(repository);
     };
     render(<App ledgerPromise={Promise.resolve(browserLedger())} seedLedger={seed} />);
     await user.click(await screen.findByRole("button", { name: "Carica dati dimostrativi" }));
-    expect(screen.queryByRole("button", { name: "Carica dati dimostrativi" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Carica dati dimostrativi" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByLabelText("Riepilogo finanziario")).toHaveTextContent("Non disponibile");
     release();
     expect(await screen.findByText("Dataset dimostrativo salvato nel dispositivo.")).toBeVisible();
@@ -189,17 +200,29 @@ describe("Nexora app", () => {
 
   it("non pubblica un risultato di apertura obsoleto dopo un cambio di ledger", async () => {
     let resolveOld!: (ledger: BrowserLedger) => void;
-    const oldPromise = new Promise<BrowserLedger>((resolve) => { resolveOld = resolve; });
+    const oldPromise = new Promise<BrowserLedger>((resolve) => {
+      resolveOld = resolve;
+    });
     const newer = browserLedger();
-    await newer.repository.saveAccount(Account.create({
-      id: "newer", name: "Conto sintetico recente", type: "checking", currency: "EUR",
-    }));
+    await newer.repository.saveAccount(
+      Account.create({
+        id: "newer",
+        name: "Conto sintetico recente",
+        type: "checking",
+        currency: "EUR",
+      }),
+    );
     const { rerender } = render(<App ledgerPromise={oldPromise} />);
     rerender(<App ledgerPromise={Promise.resolve(newer)} />);
     expect(await screen.findByText("Conto sintetico recente")).toBeVisible();
-    await act(async () => { resolveOld(browserLedger()); await oldPromise; });
+    await act(async () => {
+      resolveOld(browserLedger());
+      await oldPromise;
+    });
     expect(screen.getByText("Conto sintetico recente")).toBeVisible();
-    expect(screen.queryByRole("heading", { name: "Dati finanziari non verificabili" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Dati finanziari non verificabili" }),
+    ).not.toBeInTheDocument();
   });
 
   it("rende visibile l'errore OPFS senza suggerire un fallback implicito", async () => {
@@ -246,16 +269,26 @@ describe("Nexora app", () => {
   it("rilegge la Home dopo una mutazione fallita senza nascondere l'errore", async () => {
     const user = userEvent.setup();
     const ledger = browserLedger("indexeddb");
-    vi.spyOn(ledger.repository, "saveAccount").mockRejectedValueOnce(new Error("synthetic failure"));
+    vi.spyOn(ledger.repository, "saveAccount").mockRejectedValueOnce(
+      new Error("synthetic failure"),
+    );
     window.history.replaceState(null, "", "#accounts");
     render(<App ledgerPromise={Promise.resolve(ledger)} />);
     await user.click(await screen.findByRole("button", { name: "Nuovo conto" }));
     await user.type(screen.getByLabelText("Nome conto"), "Conto sintetico");
     await user.click(screen.getByRole("button", { name: "Crea conto" }));
     expect(await screen.findByRole("alert")).toBeVisible();
-    await user.click(within(screen.getByRole("navigation", { name: "Navigazione principale" })).getByRole("link", { name: "Home" }));
-    expect(await screen.findByRole("heading", { name: "Il ledger è pronto per i primi dati" })).toBeVisible();
-    expect(screen.queryByRole("heading", { name: "Dati finanziari non verificabili" })).not.toBeInTheDocument();
+    await user.click(
+      within(screen.getByRole("navigation", { name: "Navigazione principale" })).getByRole("link", {
+        name: "Home",
+      }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Il ledger è pronto per i primi dati" }),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("heading", { name: "Dati finanziari non verificabili" }),
+    ).not.toBeInTheDocument();
     expect(await ledger.repository.listAccounts()).toHaveLength(0);
   });
 

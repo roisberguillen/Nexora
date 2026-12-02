@@ -19,19 +19,56 @@ describe("Dashboard trend bars", () => {
 
 describe("Dashboard separate debt and investment summary", () => {
   it("shows unavailable values and all six modules for an unverified ledger", () => {
-    const model = buildDashboardViewModel({ accounts: [], categories: [], transactions: [], transfers: [] });
-    render(<Dashboard hasSeedFeedback={false} isSeeding={false} model={model} financialLedgerStatus="unknown" onAddDemoData={() => undefined} />);
+    const model = buildDashboardViewModel({
+      accounts: [],
+      categories: [],
+      transactions: [],
+      transfers: [],
+    });
+    render(
+      <Dashboard
+        hasSeedFeedback={false}
+        isSeeding={false}
+        model={model}
+        financialLedgerStatus="unknown"
+        onAddDemoData={() => undefined}
+      />,
+    );
     expect(screen.getByRole("heading", { name: "Dati finanziari non verificabili" })).toBeVisible();
     expect(screen.queryByText(/0,00/)).not.toBeInTheDocument();
-    for (const name of ["Budget", "Prossime uscite", "Debiti", "Investimenti", "Movimenti recenti", "Conti"]) {
+    for (const name of [
+      "Budget",
+      "Prossime uscite",
+      "Debiti",
+      "Investimenti",
+      "Movimenti recenti",
+      "Conti",
+    ]) {
       expect(screen.getByRole("heading", { name })).toBeVisible();
     }
-    expect(screen.queryByRole("button", { name: "Carica dati dimostrativi" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Carica dati dimostrativi" }),
+    ).not.toBeInTheDocument();
   });
   it("shows the ordinary modules and verified zeros for a confirmed empty ledger", () => {
-    const model = buildDashboardViewModel({ accounts: [], categories: [], transactions: [], transfers: [] });
-    render(<Dashboard hasSeedFeedback={false} isSeeding={false} model={model} financialLedgerStatus="empty" onAddDemoData={() => undefined} />);
-    expect(screen.getByRole("heading", { name: "Il ledger è pronto per i primi dati" })).toBeVisible();
+    const model = buildDashboardViewModel({
+      accounts: [],
+      categories: [],
+      transactions: [],
+      transfers: [],
+    });
+    render(
+      <Dashboard
+        hasSeedFeedback={false}
+        isSeeding={false}
+        model={model}
+        financialLedgerStatus="empty"
+        onAddDemoData={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Il ledger è pronto per i primi dati" }),
+    ).toBeVisible();
     expect(screen.getByText("Dati finanziari verificati")).toBeVisible();
     expect(screen.getByRole("region", { name: "Riepilogo finanziario" })).toHaveTextContent("0,00");
     expect(screen.getByRole("region", { name: "Budget" })).toBeVisible();
@@ -155,7 +192,9 @@ describe("Dashboard separate debt and investment summary", () => {
     expect(screen.getByText("Capitale residuo prestiti")).toBeVisible();
     expect(screen.getByText("4.828,00 €")).toBeVisible();
     expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("1.200,00");
-    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("Rendimento investimenti");
+    expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent(
+      "Rendimento investimenti",
+    );
     expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("+140,00");
     expect(screen.getByRole("region", { name: "Investimenti" })).toHaveTextContent("13,20%");
     expect(screen.getByRole("link", { name: "Vedi prestiti" })).toHaveAttribute("href", "#loans");

@@ -49,22 +49,74 @@ export class InMemoryLedgerRepository implements LedgerRepository {
   private readonly monthlyJournals = new Map<string, MonthlyJournal>();
 
   public async hasFinancialEntities(): Promise<boolean> {
-    return [this.accounts, this.transactions, this.transfers, this.budgets, this.recurringRules, this.loans, this.investmentPositions].some((store) => store.size !== 0);
+    return [
+      this.accounts,
+      this.transactions,
+      this.transfers,
+      this.budgets,
+      this.recurringRules,
+      this.loans,
+      this.investmentPositions,
+    ].some((store) => store.size !== 0);
   }
 
   public async canSeedDemo(): Promise<boolean> {
-    return [this.accounts, this.categories, this.transactions, this.transactionTrash, this.transfers, this.transactionSplits, this.tags, this.transactionTags, this.importBatches, this.importRows, this.recurringRules, this.allocationPlans, this.budgets, this.loans, this.investmentPositions, this.monthlyJournals].every((store) => store.size === 0);
+    return [
+      this.accounts,
+      this.categories,
+      this.transactions,
+      this.transactionTrash,
+      this.transfers,
+      this.transactionSplits,
+      this.tags,
+      this.transactionTags,
+      this.importBatches,
+      this.importRows,
+      this.recurringRules,
+      this.allocationPlans,
+      this.budgets,
+      this.loans,
+      this.investmentPositions,
+      this.monthlyJournals,
+    ].every((store) => store.size === 0);
   }
 
-  public async insertDemoIfEmpty(seed: { readonly accounts: readonly Account[]; readonly categories: readonly Category[]; readonly transactions: readonly Transaction[]; readonly transfers: readonly TransferBundle[] }): Promise<boolean> {
-    const stores = [this.accounts, this.categories, this.transactions, this.transactionTrash, this.transfers, this.transactionSplits, this.tags, this.transactionTags, this.importBatches, this.importRows, this.recurringRules, this.allocationPlans, this.budgets, this.loans, this.investmentPositions, this.monthlyJournals];
+  public async insertDemoIfEmpty(seed: {
+    readonly accounts: readonly Account[];
+    readonly categories: readonly Category[];
+    readonly transactions: readonly Transaction[];
+    readonly transfers: readonly TransferBundle[];
+  }): Promise<boolean> {
+    const stores = [
+      this.accounts,
+      this.categories,
+      this.transactions,
+      this.transactionTrash,
+      this.transfers,
+      this.transactionSplits,
+      this.tags,
+      this.transactionTags,
+      this.importBatches,
+      this.importRows,
+      this.recurringRules,
+      this.allocationPlans,
+      this.budgets,
+      this.loans,
+      this.investmentPositions,
+      this.monthlyJournals,
+    ];
     if (stores.some((store) => store.size !== 0)) return false;
     // No asynchronous boundary: other in-memory operations cannot interleave these writes.
     for (const item of seed.categories) this.categories.set(item.id, item);
     for (const item of seed.accounts) this.accounts.set(item.id, item);
     for (const item of seed.transactions) this.transactions.set(item.id, item);
     for (const bundle of seed.transfers) {
-      for (const item of [bundle.debitTransaction, bundle.creditTransaction, ...(bundle.feeTransaction ? [bundle.feeTransaction] : [])]) this.transactions.set(item.id, item);
+      for (const item of [
+        bundle.debitTransaction,
+        bundle.creditTransaction,
+        ...(bundle.feeTransaction ? [bundle.feeTransaction] : []),
+      ])
+        this.transactions.set(item.id, item);
       this.transfers.set(bundle.transfer.id, bundle.transfer);
     }
     return true;

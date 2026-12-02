@@ -1,5 +1,13 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-FORMAT-MANIFEST-REMEDIATION-2026-12-02`
+- Step: Passo 9.2.7-A1 — Final Format and Manifest Remediation
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FORMAT-MANIFEST-REMEDIATION-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-FORMAT-MANIFEST-REMEDIATION-2026-12-02.md)
+- Prettier: PASS; ESLint and targeted tests retained green
+- Main unchanged; Cargo preserved and unstaged; Passo 9.2.7-B not authorized
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-TOOLING-REMEDIATION-2026-12-02`
 - Step: Passo 9.2.7-A1 — Scoped Tooling Remediation
 - Branch: `codex/home013-a1-contract-hardening`

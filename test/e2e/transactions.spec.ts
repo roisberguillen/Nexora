@@ -408,7 +408,9 @@ test("il ripristino totale rimuove il profilo locale e riporta all'onboarding", 
   await page.getByLabel("Frase di conferma ripristino totale").fill("RIPRISTINA NEXORA");
   await confirm.click();
   await expect(page.getByText("Ripristino locale riuscito.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Il ledger è pronto per i primi dati" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Il ledger è pronto per i primi dati" }),
+  ).toBeVisible();
 });
 
 test("la gestione dati espone dialog accessibili con Escape e focus di ritorno", async ({

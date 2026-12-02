@@ -258,9 +258,7 @@ async function updateInvestment(page: Page) {
 
 async function expectSummary(page: Page, available: string, value: string, gain: string) {
   await page.goto("/");
-  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(
-    available,
-  );
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(available);
   await expect(page.getByRole("region", { name: "Investimenti" })).toContainText(value);
   await expect(page.getByRole("region", { name: "Investimenti" })).toContainText(gain);
 }

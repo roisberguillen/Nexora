@@ -69,12 +69,18 @@
   white-space: normal;
 }
 
-:root[data-theme="dark"] :is(#budgets, #loans, #investments) :is(.accounts-heading, .account-management-panel .panel-heading) .eyebrow {
+:root[data-theme="dark"]
+  :is(#budgets, #loans, #investments)
+  :is(.accounts-heading, .account-management-panel .panel-heading)
+  .eyebrow {
   color: var(--color-on-surface);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] :is(#budgets, #loans, #investments) :is(.accounts-heading, .account-management-panel .panel-heading) .eyebrow {
+  :root[data-theme="system"]
+    :is(#budgets, #loans, #investments)
+    :is(.accounts-heading, .account-management-panel .panel-heading)
+    .eyebrow {
     color: var(--color-on-surface);
   }
 }
@@ -1370,20 +1376,48 @@
   opacity: 0.55;
 }
 
-:root[data-theme="dark"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action {
+:root[data-theme="dark"]
+  :is(
+    #budgets .budget-card-actions,
+    #loans .account-list .form-actions,
+    #loans .panel-heading,
+    #investments .account-list .form-actions
+  )
+  .text-action {
   color: var(--color-on-surface);
 }
 
-:root[data-theme="dark"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action:focus-visible {
+:root[data-theme="dark"]
+  :is(
+    #budgets .budget-card-actions,
+    #loans .account-list .form-actions,
+    #loans .panel-heading,
+    #investments .account-list .form-actions
+  )
+  .text-action:focus-visible {
   outline-color: var(--color-on-surface);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action {
+  :root[data-theme="system"]
+    :is(
+      #budgets .budget-card-actions,
+      #loans .account-list .form-actions,
+      #loans .panel-heading,
+      #investments .account-list .form-actions
+    )
+    .text-action {
     color: var(--color-on-surface);
   }
 
-  :root[data-theme="system"] :is(#budgets .budget-card-actions, #loans .account-list .form-actions, #loans .panel-heading, #investments .account-list .form-actions) .text-action:focus-visible {
+  :root[data-theme="system"]
+    :is(
+      #budgets .budget-card-actions,
+      #loans .account-list .form-actions,
+      #loans .panel-heading,
+      #investments .account-list .form-actions
+    )
+    .text-action:focus-visible {
     outline-color: var(--color-on-surface);
   }
 }
@@ -2785,24 +2819,99 @@
     background: var(--color-card);
   }
 }
-#overview .home-period { position: relative; display: flex; gap: 0.5rem; align-items: center; margin-block: 1rem; }
-#overview .home-period button { min-width: 2.75rem; min-height: 2.75rem; }
-#overview :is(.home-period, .home-expense-chart) button { padding: 0.45rem 0.75rem; border: 1px solid var(--color-outline); border-radius: var(--radius-sm); background: var(--color-card); color: var(--color-on-surface); font: inherit; cursor: pointer; }
-#overview :is(.home-period, .home-expense-chart) button[aria-pressed="true"] { border-color: var(--color-primary); font-weight: 800; text-decoration: underline; }
-#overview .home-period button:disabled { opacity: 0.55; cursor: not-allowed; }
-#overview .home-period-popover { position: absolute; z-index: 20; top: 100%; left: 0; width: min(26rem, calc(100vw - 2rem)); padding: 1rem; background: var(--color-card); border: 1px solid var(--color-outline); }
-#overview .home-period-popover input { max-width: 7rem; }
-#overview .home-period-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin-block: 0.75rem; }
-#overview .home-period-months button { min-width: 0; overflow-wrap: anywhere; }
-#overview .home-period-months button[aria-pressed="true"] { font-weight: 800; text-decoration: underline; }
-#overview .home-expense-chart { margin-top: 1rem; padding-bottom: 1rem; overflow-x: auto; }
-#overview .home-expense-chart > p, #overview .home-expense-chart > table, #overview .home-expense-chart > svg, #overview .home-chart-bars { margin: 1rem 1.5rem; }
-#overview .home-expense-chart table { border-collapse: collapse; max-width: calc(100% - 3rem); }
-#overview .home-expense-chart th, #overview .home-expense-chart td { padding: 0.35rem 0.75rem; text-align: left; }
-#overview .home-chart-bars { display: grid; gap: 0.35rem; }
-#overview .home-chart-bar { min-height: 1rem; min-width: 2px; }
-#overview .home-chart-pie { width: min(12rem, 80%); height: auto; }
-#overview .home-chart-key { display: inline-block; width: 0.75rem; height: 0.75rem; }
+#overview .home-period {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-block: 1rem;
+}
+#overview .home-period button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+#overview :is(.home-period, .home-expense-chart) button {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  color: var(--color-on-surface);
+  font: inherit;
+  cursor: pointer;
+}
+#overview :is(.home-period, .home-expense-chart) button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  font-weight: 800;
+  text-decoration: underline;
+}
+#overview .home-period button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#overview .home-period-popover {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-outline);
+}
+#overview .home-period-popover input {
+  max-width: 7rem;
+}
+#overview .home-period-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-block: 0.75rem;
+}
+#overview .home-period-months button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#overview .home-period-months button[aria-pressed="true"] {
+  font-weight: 800;
+  text-decoration: underline;
+}
+#overview .home-expense-chart {
+  margin-top: 1rem;
+  padding-bottom: 1rem;
+  overflow-x: auto;
+}
+#overview .home-expense-chart > p,
+#overview .home-expense-chart > table,
+#overview .home-expense-chart > svg,
+#overview .home-chart-bars {
+  margin: 1rem 1.5rem;
+}
+#overview .home-expense-chart table {
+  border-collapse: collapse;
+  max-width: calc(100% - 3rem);
+}
+#overview .home-expense-chart th,
+#overview .home-expense-chart td {
+  padding: 0.35rem 0.75rem;
+  text-align: left;
+}
+#overview .home-chart-bars {
+  display: grid;
+  gap: 0.35rem;
+}
+#overview .home-chart-bar {
+  min-height: 1rem;
+  min-width: 2px;
+}
+#overview .home-chart-pie {
+  width: min(12rem, 80%);
+  height: auto;
+}
+#overview .home-chart-key {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
 #overview .chart-1 {
   color: var(--color-chart-1);
 }
@@ -2827,7 +2936,11 @@
   stroke: currentColor;
 }
 
-@media (max-width: 25rem) { #overview .home-period-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 25rem) {
+  #overview .home-period-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 /* FR-014 colors inherit the app's color-scheme and stay within the ready Home. */
 .main-content:has(#overview),
@@ -2851,7 +2964,12 @@
   background: var(--color-card);
 }
 
-#overview :is(.dashboard-feedback[role="alert"], .dashboard-feedback[data-feedback="error"], #period-error) {
+#overview
+  :is(
+    .dashboard-feedback[role="alert"],
+    .dashboard-feedback[data-feedback="error"],
+    #period-error
+  ) {
   background: var(--color-danger-container);
   color: var(--color-danger);
 }
@@ -2874,7 +2992,8 @@
   color: var(--color-info);
 }
 
-#overview :is(.home-period button, .home-period input, .home-expense-chart button, .home-period-popover) {
+#overview
+  :is(.home-period button, .home-period input, .home-expense-chart button, .home-period-popover) {
   border-color: var(--color-outline-strong);
 }
 
@@ -2897,16 +3016,24 @@
   color: var(--color-on-primary);
 }
 
-#overview :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):hover:where(:not(:disabled, [aria-pressed="true"], [aria-expanded="true"])) {
+#overview
+  :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):hover:where(
+    :not(:disabled, [aria-pressed="true"], [aria-expanded="true"])
+  ) {
   background: var(--color-hover);
   color: var(--color-primary);
 }
 
-#overview :is(.home-period, .home-expense-chart) button:is([aria-pressed="true"], [aria-expanded="true"]) {
+#overview
+  :is(.home-period, .home-expense-chart)
+  button:is([aria-pressed="true"], [aria-expanded="true"]) {
   background: var(--color-selected);
 }
 
-#overview :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):active:not(:disabled) {
+#overview
+  :is(.home-period button, .home-expense-chart button, .text-action, .primary-action):active:not(
+    :disabled
+  ) {
   background: var(--color-pressed);
   color: var(--color-on-surface);
 }
@@ -2992,7 +3119,8 @@
 }
 
 /* Shared controls need a perceivable boundary in both themes. */
-:is(.account-form, .transaction-filters, .settings-page, .global-search-dialog) :is(input, select, textarea),
+:is(.account-form, .transaction-filters, .settings-page, .global-search-dialog)
+  :is(input, select, textarea),
 .secondary-action {
   border-color: var(--color-outline-strong);
 }

@@ -323,8 +323,14 @@ async function navigateToSurface(
   } as const;
   if (width <= 768) {
     if (surface === "accounts") {
-      await page.getByRole("navigation", { name: "Navigazione mobile" }).getByRole("link", { name: "Menu", exact: true }).click();
-      await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: "Conti", exact: true }).click();
+      await page
+        .getByRole("navigation", { name: "Navigazione mobile" })
+        .getByRole("link", { name: "Menu", exact: true })
+        .click();
+      await page
+        .getByRole("navigation", { name: "Sezioni Menu" })
+        .getByRole("link", { name: "Conti", exact: true })
+        .click();
       return;
     }
     await page

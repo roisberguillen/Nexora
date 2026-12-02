@@ -127,7 +127,15 @@ describe("demoLedgerSeed", () => {
 
   it("rifiuta il seed se esiste soltanto un budget globale", async () => {
     const repository = new InMemoryLedgerRepository();
-    await repository.saveBudget(Budget.create({ id: "synthetic-budget", period: "2026-11", amount: Money.fromMinor(10000n, "EUR"), firstAlertPercentage: 80, secondAlertPercentage: 100 }));
+    await repository.saveBudget(
+      Budget.create({
+        id: "synthetic-budget",
+        period: "2026-11",
+        amount: Money.fromMinor(10000n, "EUR"),
+        firstAlertPercentage: 80,
+        secondAlertPercentage: 100,
+      }),
+    );
     expect(await repository.canSeedDemo()).toBe(false);
     await expect(seedDemoLedger(repository)).rejects.toMatchObject({ code: "non_empty_ledger" });
     expect(await repository.listBudgets()).toHaveLength(1);

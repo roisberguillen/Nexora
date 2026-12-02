@@ -409,25 +409,25 @@ Le sintesi non sostituiscono i dettagli normativi: T004 deve collegare anche i 4
 chiarimenti e segnalare gap. Nessun criterio incompleto viene inventato o chiuso.
 Le fasi in tabella sono quelle tecniche del piano; T004/T010 valgono trasversalmente.
 
-| FR | US/scenari | Fase tecnica | Task specifici | Verifica e criterio approvato |
-|---|---|---|---|---|
-| FR-001 | US1-S1/S4; US4-S12 | 1,3,6 | T011–T016,T050 | Entrate poi Uscite; affiancate se leggibili, reflow condizionale senza troncamenti/overflow e con ordine assistivo invariato |
-| FR-002 | US1-S2/S3 | 1,3,6 | T012–T014,T016,T050 | Risparmi autonomo, più grande e principale; importo completo e percentuale solo se definibile |
-| FR-003 | US1-S1 | 3,6 | T012,T014,T016 | Nessun KPI patrimonio netto sopra Entrate/Uscite |
-| FR-004 | US1-S1/S4 | 0,1,3,4,6 | T011,T013,T017,T019,T031,T035,T037 | Matrice stati: `expected` incluso in KPI/categorie Home e escluso dal Budget; `booked/reconciled` inclusi; `cancelled` escluso; regole di dominio, split/valute/precisione invariati |
-| FR-005 | US2-S1/S2/S15; US4-S8 | 1,4,6 | T019,T023,T031,T032,T035 | Stesso dataset Barre/Torta, spese pertinenti secondo FR-004, Top 3 decrescente + residuo Altre solo se presente; totale/importi/percentuali/etichette invariati |
-| FR-006 | US2-S3–S14/S23–S60; US4-S13/S14 | 0,1,3,4,6 | T018,T021,T022,T025–T030,T032–T037 | Periodo corrente iniziale, identificativo/bounds/etichette coerenti, temporaneo/applicato, Applica/annulla e reset di sessione; mese vuoto con tre KPI zero, percentuale Non disponibile e messaggio grafico; tastiera/input dettagliati |
-| FR-007 | US2-S1/S2/S15; US4-S8 | 1,4,6 | T023,T032,T035,T049 | Titolo, periodo, descrizione, legenda permanente e tabella equivalente; separatori Torta e informazione non solo cromatica |
-| FR-008 | US3-S1/S3 | 0,1,5,6 | T038–T043 | Ordine Home/Movimenti/+/Analisi/Menu e accesso reale a tutte le destinazioni |
-| FR-009 | US3-S2 | 1,5,6 | T038–T043 | Un comando + apre direttamente Nuovo movimento fullscreen senza menu intermedio |
-| FR-010 | US4-S1/S11/S12/S14 | 2,3,4,5,6 | T016,T025,T030,T034,T043,T050 | Nessun overflow a 320/768/1024/1440; controlli e contenuti prioritari raggiungibili, anche zoom/testo grande |
-| FR-011 | US4-S3/S5/S6 | 1,2,3,4,6 | T045–T049,T051 | Equivalenza Light/Dark/System, focus/stati/contrasto accessibili; fallback preferenze preservato |
-| FR-012 | US4-S4/S7 | 2,4,6 | T045,T046,T049 | Reduced motion rispettato e nessuna animazione finanziaria decorativa obbligatoria |
-| FR-013 | US2-S11–S14/S16–S21; US4-S4/S6 | 0,1,4,6 | T020,T024,T027,T032–T036,T051 | Loading/errore/ledger vuoto/mese vuoto/offline/partial distinti; ritorno verificato online rimuove indicatore, valori non verificabili Non disponibile, niente zero/dato precedente sostitutivo; azioni sicure preservate |
-| FR-014 | US4-S5–S11 | 0,2,3,4,6 | T008,T009,T044–T051 | Master C verificato prima dell'uso; Inter/JetBrains pertinenti e cifre tabulari; prove reali fallback/font-display/CLS, temi/contrasto/zoom/viewport e PWA/cache; nessun asset o valore nuovo approvato |
-| FR-015 | US1-S4; US2-S7/S35 | 0–6 | T003,T005–T007,T017,T037,T051–T055 | Dati, package, API, storage, backup, ledger, Hub e identificatori protetti; rollback senza reset |
-| FR-016 | FR-016 diretto; US4-S3/S13 (contesto indiretto) | 0,3,5,6 | T014,T016,T038–T043,T052 | Verifica diretta del nome visibile `Home` su desktop/mobile e route/hash `overview`/identificatori preservati; gli scenari citati sono contesto, non asserzioni dirette sulla nomenclatura |
-| FR-017 | US4-S12/S13/S15 | 1,3,4,6 | T012,T014–T016,T028,T029,T034,T050 | Selettore periodo prima dei KPI; Entrate/Uscite prima riga ordinaria, Risparmi autonomo e prominente seconda; sei moduli visibili/espansi, griglia desktop/colonna mobile, reflow e importi completi |
+| FR     | US/scenari                                      | Fase tecnica | Task specifici                     | Verifica e criterio approvato                                                                                                                                                                                                            |
+| ------ | ----------------------------------------------- | ------------ | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001 | US1-S1/S4; US4-S12                              | 1,3,6        | T011–T016,T050                     | Entrate poi Uscite; affiancate se leggibili, reflow condizionale senza troncamenti/overflow e con ordine assistivo invariato                                                                                                             |
+| FR-002 | US1-S2/S3                                       | 1,3,6        | T012–T014,T016,T050                | Risparmi autonomo, più grande e principale; importo completo e percentuale solo se definibile                                                                                                                                            |
+| FR-003 | US1-S1                                          | 3,6          | T012,T014,T016                     | Nessun KPI patrimonio netto sopra Entrate/Uscite                                                                                                                                                                                         |
+| FR-004 | US1-S1/S4                                       | 0,1,3,4,6    | T011,T013,T017,T019,T031,T035,T037 | Matrice stati: `expected` incluso in KPI/categorie Home e escluso dal Budget; `booked/reconciled` inclusi; `cancelled` escluso; regole di dominio, split/valute/precisione invariati                                                     |
+| FR-005 | US2-S1/S2/S15; US4-S8                           | 1,4,6        | T019,T023,T031,T032,T035           | Stesso dataset Barre/Torta, spese pertinenti secondo FR-004, Top 3 decrescente + residuo Altre solo se presente; totale/importi/percentuali/etichette invariati                                                                          |
+| FR-006 | US2-S3–S14/S23–S60; US4-S13/S14                 | 0,1,3,4,6    | T018,T021,T022,T025–T030,T032–T037 | Periodo corrente iniziale, identificativo/bounds/etichette coerenti, temporaneo/applicato, Applica/annulla e reset di sessione; mese vuoto con tre KPI zero, percentuale Non disponibile e messaggio grafico; tastiera/input dettagliati |
+| FR-007 | US2-S1/S2/S15; US4-S8                           | 1,4,6        | T023,T032,T035,T049                | Titolo, periodo, descrizione, legenda permanente e tabella equivalente; separatori Torta e informazione non solo cromatica                                                                                                               |
+| FR-008 | US3-S1/S3                                       | 0,1,5,6      | T038–T043                          | Ordine Home/Movimenti/+/Analisi/Menu e accesso reale a tutte le destinazioni                                                                                                                                                             |
+| FR-009 | US3-S2                                          | 1,5,6        | T038–T043                          | Un comando + apre direttamente Nuovo movimento fullscreen senza menu intermedio                                                                                                                                                          |
+| FR-010 | US4-S1/S11/S12/S14                              | 2,3,4,5,6    | T016,T025,T030,T034,T043,T050      | Nessun overflow a 320/768/1024/1440; controlli e contenuti prioritari raggiungibili, anche zoom/testo grande                                                                                                                             |
+| FR-011 | US4-S3/S5/S6                                    | 1,2,3,4,6    | T045–T049,T051                     | Equivalenza Light/Dark/System, focus/stati/contrasto accessibili; fallback preferenze preservato                                                                                                                                         |
+| FR-012 | US4-S4/S7                                       | 2,4,6        | T045,T046,T049                     | Reduced motion rispettato e nessuna animazione finanziaria decorativa obbligatoria                                                                                                                                                       |
+| FR-013 | US2-S11–S14/S16–S21; US4-S4/S6                  | 0,1,4,6      | T020,T024,T027,T032–T036,T051      | Loading/errore/ledger vuoto/mese vuoto/offline/partial distinti; ritorno verificato online rimuove indicatore, valori non verificabili Non disponibile, niente zero/dato precedente sostitutivo; azioni sicure preservate                |
+| FR-014 | US4-S5–S11                                      | 0,2,3,4,6    | T008,T009,T044–T051                | Master C verificato prima dell'uso; Inter/JetBrains pertinenti e cifre tabulari; prove reali fallback/font-display/CLS, temi/contrasto/zoom/viewport e PWA/cache; nessun asset o valore nuovo approvato                                  |
+| FR-015 | US1-S4; US2-S7/S35                              | 0–6          | T003,T005–T007,T017,T037,T051–T055 | Dati, package, API, storage, backup, ledger, Hub e identificatori protetti; rollback senza reset                                                                                                                                         |
+| FR-016 | FR-016 diretto; US4-S3/S13 (contesto indiretto) | 0,3,5,6      | T014,T016,T038–T043,T052           | Verifica diretta del nome visibile `Home` su desktop/mobile e route/hash `overview`/identificatori preservati; gli scenari citati sono contesto, non asserzioni dirette sulla nomenclatura                                               |
+| FR-017 | US4-S12/S13/S15                                 | 1,3,4,6      | T012,T014–T016,T028,T029,T034,T050 | Selettore periodo prima dei KPI; Entrate/Uscite prima riga ordinaria, Risparmi autonomo e prominente seconda; sei moduli visibili/espansi, griglia desktop/colonna mobile, reflow e importi completi                                     |
 
 ### Chiarimenti → scenari → implementazione → verifica osservabile
 
@@ -437,50 +437,50 @@ La tabella rafforza la tracciabilità documentale senza dichiarare eseguite le p
 nessuno dei 42 chiarimenti è qui marcato come verificato a runtime. T004 mantiene
 la responsabilità di rilevare eventuali gap residui, non sostituisce i collegamenti sotto.
 
-| Ordinale / oggetto del chiarimento | Scenari approvati | Task implementativi | Verifica e risultato osservabile |
-|---|---|---|---|
-| 01 Proiezioni di dominio | US1-S1/S4 | T014,T027,T031 | T013/T017/T035: valori uguali alle regole esistenti, nessuna mutazione |
-| 02 Stesse spese Barre/Torta | US2-S1/S2 | T031,T032 | T035: importi/dataset/totale equivalenti |
-| 03 Periodi futuri o privi di dati | US2-S11/S12/S30 | T027,T029,T032,T033 | T034/T036/T037: navigazione consentita, nessun dato inventato |
-| 04 Preferenze nella sola sessione | US2-S14 | T027,T029,T032 | T034/T035: chiudere/riaprire ripristina default della spec senza nuova persistenza |
-| 05 Nomenclatura Home | FR-016 (riferimento diretto); US4-S3/S13 (contesto indiretto) | T014,T042 | T016/T043: criterio diretto FR-016, `Home` visibile su desktop/mobile e route/hash `overview` conservato; scenari non usati come asserzioni dirette sul nome |
-| 06 Top 3 + Altre | US2-S1/S2/S15 | T031,T032 | T035: residuo esatto e Altre assente se non necessaria |
-| 07 Mese senza movimenti | US2-S12/S13 | T027,T032,T033 | T034/T035/T036: tre KPI zero, percentuale Non disponibile, messaggio al posto del grafico, azioni disponibili |
-| 08 Offline con dati locali | US2-S16–S18 | T033 | T036/T051: indicatore attendibile, consultazione disponibile, rimozione al ritorno online verificato |
-| 09 Dati incompleti/non verificabili | US2-S19–S21 | T033 | T036: soli valori verificabili e Non disponibile, avviso non bloccante, nessuna sostituzione |
-| 10 Financial Precision | US2-S22; US4-S5/S11 | T014,T046,T047 | T049/T050: gerarchia leggibile, superfici sobrie, informazione non solo cromatica |
-| 11 Base cromatica documentale | US4-S5 | T046 | T049/T052: applicazione dei soli mapping approvati e consumer protetti |
-| 12 Stati applicativi | US4-S6 | T033,T046 | T036/T049: ruoli e testo separati dalla semantica finanziaria |
-| 13 Bordi e stati interattivi | US4-S7 | T046 | T049: confini funzionali distinguibili, focus e stati percepibili senza solo colore |
-| 14 Ruoli Chart ordinali | US2-S1/S2/S15; US4-S8 | T032,T046 | T035/T049: ordine categorie, legenda/tabella e separatori; niente significato finanziario dedotto |
-| 15 Famiglie tipografiche | US4-S9 | T046,T047 | T050: Inter UI/percentuali, JetBrains Mono importi pertinenti, cifre tabulari e formatter invariato |
-| 16 Scala Balanced | US4-S10 | T014,T046,T047 | T016/T050: gerarchia adattiva e importi completi nei contesti previsti |
-| 17 Reflow Entrate/Uscite | US1-S1; US4-S9–S12 | T014,T046 | T016/T050: ordine Entrate→Uscite, reflow condizionale senza taglio/overflow |
-| 18 Balanced Layout | US4-S11 | T014,T015,T046 | T016/T050: densità/reflow con valori approvati; nessun nuovo breakpoint dedotto |
-| 19 Selettore prima dei KPI | US4-S13; FR-017 | T015,T028,T029 | T034/T050: precedenza visiva e assistiva del selettore |
-| 20 Home Bilanciata e moduli | US4-S12/S15 | T014,T015 | T016/T050: sei moduli presenti, visibili ed espansi, niente soli link |
-| 21 Frecce e scelta diretta | US2-S3/S4/S8 | T027,T029 | T034: frecce esterne di un mese, scelta diretta senza selezione giorno |
-| 22 Formato periodo finanziario | US2-S9/S10 | T027,T028 | T026/T034/T037: startDay 1 solo mese/anno, altrimenti anche intervallo completo coerente |
-| 23 Popover dedicato | US2-S4; US4-S13 | T029,T030 | T034/T049: ancoraggio riconoscibile, nessuna conversione automatica in dialog |
-| 24 Temporaneo e Applica/Annulla | US2-S4/S7/S24/S25/S28/S29 | T029 | T034: solo Applica valido modifica il periodo applicato |
-| 25 Chiusura sicura e focus | US2-S5–S8 | T029,T030 | T034: Escape/outside annullano, focus tastiera al trigger, esterno al target, blur senza effetti |
-| 26 Dodici mesi e anno | US2-S23–S26 | T029,T030 | T034: tutti i mesi disponibili, selezione temporanea senza giorno |
-| 27 Campo numerico anno | US2-S23/S25 | T029 | T034: anno diretto, nessun cambiamento dei dati prima della conferma |
-| 28 Validazione progressiva | US2-S27/S31–S38 | T029 | T034/T037: vuoto/parziale correggibile, niente errore definitivo prematuro o normalizzazione |
-| 29 Tentativo Applica non valido | US2-S27/S33–S38 | T029 | T034: Applica disponibile, messaggio associato, popover aperto, dati invariati, ritento possibile |
-| 30 Focus sul controllo responsabile | US2-S27/S38/S39; US4-S14 | T029,T030 | T034/T049: focus al responsabile effettivo, non sempre all'anno |
-| 31 Focus iniziale | US2-S40 | T030 | T034: mese applicato focalizzato, anno raggiungibile, nessuna selezione automatica |
-| 32 Frecce versus Invio/Spazio | US2-S41/S46 | T030 | T034: frecce solo focus, attivazione solo scelta temporanea, Applica unico aggiornamento |
-| 33 Griglia adattiva | US2-S42/S56 | T030,T046 | T034/T050: 4×3 o 3×4, tutti i mesi visibili, stati e focus preservati |
-| 34 Movimento e bordi griglia | US2-S43–S46 | T030 | T034: righe/colonne reali, arresto ai bordi, nessun wrap |
-| 35 Singolo punto Tab | US2-S47/S48 | T030 | T034/T049: Tab/Shift+Tab escono, anno e comandi raggiungibili, nessun trap |
-| 36 Rientro nella griglia | US2-S49/S50 | T030 | T034: ultimo focus nella stessa apertura, mese applicato alla riapertura |
-| 37 Home/End | US2-S51–S53 | T030 | T034: Gennaio/Dicembre dell'anno temporaneo, solo focus senza applicazione |
-| 38 Dodici button nativi | US2-S54–S56 | T030 | T034/T049: semantica nativa, singolo Tab e distinzione focus/selezione |
-| 39 Semantica selezione | US2-S57/S58 | T030 | T034/T049: stato separato dal focus, solo semantica approvata dopo verifica; nessun ARIA scelto automaticamente |
-| 40 Etichette mesi | US2-S59 | T030,T046 | T034/T049/T050: nome accessibile completo/stabile italiano, abbreviazione visiva solo necessaria |
-| 41 Ancoraggio/fallback | US2-S60 | T029,T046 | T034/T050: relazione col trigger, niente clipping/overflow, errori e comandi raggiungibili |
-| 42 Disposizione moduli | US4-S12/S15 | T015,T046 | T016/T050: griglia desktop e colonna mobile, moduli visibili/espansi |
+| Ordinale / oggetto del chiarimento  | Scenari approvati                                             | Task implementativi | Verifica e risultato osservabile                                                                                                                             |
+| ----------------------------------- | ------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01 Proiezioni di dominio            | US1-S1/S4                                                     | T014,T027,T031      | T013/T017/T035: valori uguali alle regole esistenti, nessuna mutazione                                                                                       |
+| 02 Stesse spese Barre/Torta         | US2-S1/S2                                                     | T031,T032           | T035: importi/dataset/totale equivalenti                                                                                                                     |
+| 03 Periodi futuri o privi di dati   | US2-S11/S12/S30                                               | T027,T029,T032,T033 | T034/T036/T037: navigazione consentita, nessun dato inventato                                                                                                |
+| 04 Preferenze nella sola sessione   | US2-S14                                                       | T027,T029,T032      | T034/T035: chiudere/riaprire ripristina default della spec senza nuova persistenza                                                                           |
+| 05 Nomenclatura Home                | FR-016 (riferimento diretto); US4-S3/S13 (contesto indiretto) | T014,T042           | T016/T043: criterio diretto FR-016, `Home` visibile su desktop/mobile e route/hash `overview` conservato; scenari non usati come asserzioni dirette sul nome |
+| 06 Top 3 + Altre                    | US2-S1/S2/S15                                                 | T031,T032           | T035: residuo esatto e Altre assente se non necessaria                                                                                                       |
+| 07 Mese senza movimenti             | US2-S12/S13                                                   | T027,T032,T033      | T034/T035/T036: tre KPI zero, percentuale Non disponibile, messaggio al posto del grafico, azioni disponibili                                                |
+| 08 Offline con dati locali          | US2-S16–S18                                                   | T033                | T036/T051: indicatore attendibile, consultazione disponibile, rimozione al ritorno online verificato                                                         |
+| 09 Dati incompleti/non verificabili | US2-S19–S21                                                   | T033                | T036: soli valori verificabili e Non disponibile, avviso non bloccante, nessuna sostituzione                                                                 |
+| 10 Financial Precision              | US2-S22; US4-S5/S11                                           | T014,T046,T047      | T049/T050: gerarchia leggibile, superfici sobrie, informazione non solo cromatica                                                                            |
+| 11 Base cromatica documentale       | US4-S5                                                        | T046                | T049/T052: applicazione dei soli mapping approvati e consumer protetti                                                                                       |
+| 12 Stati applicativi                | US4-S6                                                        | T033,T046           | T036/T049: ruoli e testo separati dalla semantica finanziaria                                                                                                |
+| 13 Bordi e stati interattivi        | US4-S7                                                        | T046                | T049: confini funzionali distinguibili, focus e stati percepibili senza solo colore                                                                          |
+| 14 Ruoli Chart ordinali             | US2-S1/S2/S15; US4-S8                                         | T032,T046           | T035/T049: ordine categorie, legenda/tabella e separatori; niente significato finanziario dedotto                                                            |
+| 15 Famiglie tipografiche            | US4-S9                                                        | T046,T047           | T050: Inter UI/percentuali, JetBrains Mono importi pertinenti, cifre tabulari e formatter invariato                                                          |
+| 16 Scala Balanced                   | US4-S10                                                       | T014,T046,T047      | T016/T050: gerarchia adattiva e importi completi nei contesti previsti                                                                                       |
+| 17 Reflow Entrate/Uscite            | US1-S1; US4-S9–S12                                            | T014,T046           | T016/T050: ordine Entrate→Uscite, reflow condizionale senza taglio/overflow                                                                                  |
+| 18 Balanced Layout                  | US4-S11                                                       | T014,T015,T046      | T016/T050: densità/reflow con valori approvati; nessun nuovo breakpoint dedotto                                                                              |
+| 19 Selettore prima dei KPI          | US4-S13; FR-017                                               | T015,T028,T029      | T034/T050: precedenza visiva e assistiva del selettore                                                                                                       |
+| 20 Home Bilanciata e moduli         | US4-S12/S15                                                   | T014,T015           | T016/T050: sei moduli presenti, visibili ed espansi, niente soli link                                                                                        |
+| 21 Frecce e scelta diretta          | US2-S3/S4/S8                                                  | T027,T029           | T034: frecce esterne di un mese, scelta diretta senza selezione giorno                                                                                       |
+| 22 Formato periodo finanziario      | US2-S9/S10                                                    | T027,T028           | T026/T034/T037: startDay 1 solo mese/anno, altrimenti anche intervallo completo coerente                                                                     |
+| 23 Popover dedicato                 | US2-S4; US4-S13                                               | T029,T030           | T034/T049: ancoraggio riconoscibile, nessuna conversione automatica in dialog                                                                                |
+| 24 Temporaneo e Applica/Annulla     | US2-S4/S7/S24/S25/S28/S29                                     | T029                | T034: solo Applica valido modifica il periodo applicato                                                                                                      |
+| 25 Chiusura sicura e focus          | US2-S5–S8                                                     | T029,T030           | T034: Escape/outside annullano, focus tastiera al trigger, esterno al target, blur senza effetti                                                             |
+| 26 Dodici mesi e anno               | US2-S23–S26                                                   | T029,T030           | T034: tutti i mesi disponibili, selezione temporanea senza giorno                                                                                            |
+| 27 Campo numerico anno              | US2-S23/S25                                                   | T029                | T034: anno diretto, nessun cambiamento dei dati prima della conferma                                                                                         |
+| 28 Validazione progressiva          | US2-S27/S31–S38                                               | T029                | T034/T037: vuoto/parziale correggibile, niente errore definitivo prematuro o normalizzazione                                                                 |
+| 29 Tentativo Applica non valido     | US2-S27/S33–S38                                               | T029                | T034: Applica disponibile, messaggio associato, popover aperto, dati invariati, ritento possibile                                                            |
+| 30 Focus sul controllo responsabile | US2-S27/S38/S39; US4-S14                                      | T029,T030           | T034/T049: focus al responsabile effettivo, non sempre all'anno                                                                                              |
+| 31 Focus iniziale                   | US2-S40                                                       | T030                | T034: mese applicato focalizzato, anno raggiungibile, nessuna selezione automatica                                                                           |
+| 32 Frecce versus Invio/Spazio       | US2-S41/S46                                                   | T030                | T034: frecce solo focus, attivazione solo scelta temporanea, Applica unico aggiornamento                                                                     |
+| 33 Griglia adattiva                 | US2-S42/S56                                                   | T030,T046           | T034/T050: 4×3 o 3×4, tutti i mesi visibili, stati e focus preservati                                                                                        |
+| 34 Movimento e bordi griglia        | US2-S43–S46                                                   | T030                | T034: righe/colonne reali, arresto ai bordi, nessun wrap                                                                                                     |
+| 35 Singolo punto Tab                | US2-S47/S48                                                   | T030                | T034/T049: Tab/Shift+Tab escono, anno e comandi raggiungibili, nessun trap                                                                                   |
+| 36 Rientro nella griglia            | US2-S49/S50                                                   | T030                | T034: ultimo focus nella stessa apertura, mese applicato alla riapertura                                                                                     |
+| 37 Home/End                         | US2-S51–S53                                                   | T030                | T034: Gennaio/Dicembre dell'anno temporaneo, solo focus senza applicazione                                                                                   |
+| 38 Dodici button nativi             | US2-S54–S56                                                   | T030                | T034/T049: semantica nativa, singolo Tab e distinzione focus/selezione                                                                                       |
+| 39 Semantica selezione              | US2-S57/S58                                                   | T030                | T034/T049: stato separato dal focus, solo semantica approvata dopo verifica; nessun ARIA scelto automaticamente                                              |
+| 40 Etichette mesi                   | US2-S59                                                       | T030,T046           | T034/T049/T050: nome accessibile completo/stabile italiano, abbreviazione visiva solo necessaria                                                             |
+| 41 Ancoraggio/fallback              | US2-S60                                                       | T029,T046           | T034/T050: relazione col trigger, niente clipping/overflow, errori e comandi raggiungibili                                                                   |
+| 42 Disposizione moduli              | US4-S12/S15                                                   | T015,T046           | T016/T050: griglia desktop e colonna mobile, moduli visibili/espansi                                                                                         |
 
 Per T030 i risultati della tabella dettagliano i casi già inclusi nel contratto
 US2-S23–S60, senza approvare attributi ARIA, soglie o nuovi comportamenti.
@@ -489,22 +489,22 @@ e mapping tecnici pendenti non sono certificati dalla copertura documentale.
 
 ## Tracciabilità delle 14 decisioni e DS-TOK
 
-| HOME-MAP-CAND | Collegamento ai task | Limite preservato |
-|---|---|---|
-| 001 Background/Surface/Text | T005,T008,T045,T046,T049 | Scope Home, nessuna sostituzione root globale |
-| 002 HOME-002-A | T008,T045,T046,T049 | Una primaria contestuale per gruppo; stati distinti |
-| 003 Financial/Feedback | T005,T011,T014,T045,T046,T052 | Tone distinto da segno/dominio; API FinancialAmount invariata |
-| 004 HOME-004-C | T012–T016,T050 | Risparmi prominente seconda riga ordinaria; niente isFeatured automatico |
-| 005 Bordi | T005,T008,T045,T046,T049 | Decorativo distinto da funzionale; nessun alias automatico |
-| 006 HOME-006-A | T005,T025,T030,T046,T049 | Focus Home circoscritto, nessuna regola globale automatica |
-| 007 HOME-007 | T019,T023,T031,T032,T035 | Mapping tecnico pendente, dataset esatto |
-| 008 HOME-008-A | T021,T025,T029,T030,T034 | Popover ancorato; nessun dialog/scrim/trap automatico |
-| 009 Balanced | T009,T044,T047,T050 | Riferimento documentale, nessuna nuova scala concreta |
-| 010 Quantitativi OUT OF SCOPE cromatico | T011,T019,T031,T035 | Non rimuovere consumer o algoritmi quantitativi; nessun inline convertito automaticamente |
-| 011 nexoraTokens RETAIN | T005,T007,T046,T052 | Nome/export/forma/tipi/valori legacy invariati |
-| 012 HOME-012-B | T038–T043 | + diretto, Menu dedicato e cinque funzioni; scope shared da approvare |
-| 013 HOME-013-A | T020,T024,T033,T036,T051 | Mapping pendente, Internet/ledger/sync/conflict/Hub separati |
-| 014 Budget SPLIT | T011,T012,T015,T045,T046,T049 | Soglie/classificazioni/progressi/testo invariati, niente semantica feedback dedotta |
+| HOME-MAP-CAND                           | Collegamento ai task          | Limite preservato                                                                         |
+| --------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
+| 001 Background/Surface/Text             | T005,T008,T045,T046,T049      | Scope Home, nessuna sostituzione root globale                                             |
+| 002 HOME-002-A                          | T008,T045,T046,T049           | Una primaria contestuale per gruppo; stati distinti                                       |
+| 003 Financial/Feedback                  | T005,T011,T014,T045,T046,T052 | Tone distinto da segno/dominio; API FinancialAmount invariata                             |
+| 004 HOME-004-C                          | T012–T016,T050                | Risparmi prominente seconda riga ordinaria; niente isFeatured automatico                  |
+| 005 Bordi                               | T005,T008,T045,T046,T049      | Decorativo distinto da funzionale; nessun alias automatico                                |
+| 006 HOME-006-A                          | T005,T025,T030,T046,T049      | Focus Home circoscritto, nessuna regola globale automatica                                |
+| 007 HOME-007                            | T019,T023,T031,T032,T035      | Mapping tecnico pendente, dataset esatto                                                  |
+| 008 HOME-008-A                          | T021,T025,T029,T030,T034      | Popover ancorato; nessun dialog/scrim/trap automatico                                     |
+| 009 Balanced                            | T009,T044,T047,T050           | Riferimento documentale, nessuna nuova scala concreta                                     |
+| 010 Quantitativi OUT OF SCOPE cromatico | T011,T019,T031,T035           | Non rimuovere consumer o algoritmi quantitativi; nessun inline convertito automaticamente |
+| 011 nexoraTokens RETAIN                 | T005,T007,T046,T052           | Nome/export/forma/tipi/valori legacy invariati                                            |
+| 012 HOME-012-B                          | T038–T043                     | + diretto, Menu dedicato e cinque funzioni; scope shared da approvare                     |
+| 013 HOME-013-A                          | T020,T024,T033,T036,T051      | Mapping pendente, Internet/ledger/sync/conflict/Hub separati                              |
+| 014 Budget SPLIT                        | T011,T012,T015,T045,T046,T049 | Soglie/classificazioni/progressi/testo invariati, niente semantica feedback dedotta       |
 
 DS-TOK-001–005: T005/T008/T045/T046 (ownership CSS, CSS-first, separazione, naming e layer).
 DS-TOK-006–008: T005/T045/T048/T052 (temi e compatibilità).
@@ -558,15 +558,15 @@ La compatibilità CSS e il rollback CSS non attendono T042/CP7; solo i riscontri
 li richiedono. T053/T055 attendono invece il consolidamento dei risultati previsti.
 Nessuna priorità story consente di consegnare controlli inaccessibili in attesa di US4.
 
-| Ambito della slice | Prerequisito tecnico per produrre le prove | Evidenze prima dell'accettazione | Consumatore / consolidamento |
-|---|---|---|---|
-| CSS/shared | CSS pertinente applicato in T046, con mapping CP5 e scope CP1 approvati | T048 per temi, T052[CSS] per consumer, T054[CSS] per rollback; T051[CSS] se cache interessata | Accettazione della slice CSS e poi T053 |
-| KPI/moduli Home | Componenti T014/T015 integrati con CSS T046 | T049[KPI], T050[KPI], T052[Home-KPI], T054[Home-KPI] | T016, poi T053 |
-| Periodo/popover | T028–T030 integrati con CSS T046 | T049[periodo], T050[periodo], T052[Home-periodo], T054[Home-periodo] | T034, poi T053 |
-| Grafici | T031/T032, CP3 approvato e CSS T046 | T049[chart], T052[Home-chart], T054[Home-chart], con dati esatti | T035, poi T053 |
-| Stati operativi | T033, CP4 approvato e CSS T046 | T049[stati], T052[Home-stati], T054[Home-stati]; T051[stati] quando pertinente | T036, poi T053 |
-| Navigazione/shell | T041/T042 e stili pertinenti, CP1/CP7 approvati | T049[shell], T052[shell], T054[shell] | T043, poi T053 |
-| Asset/font | T047 con asset/font approvati e CSS T046 | T050[identità], T051[asset/cache], T052/T054 ove pertinenti | Accettazione della slice identità e T053 |
+| Ambito della slice | Prerequisito tecnico per produrre le prove                              | Evidenze prima dell'accettazione                                                              | Consumatore / consolidamento             |
+| ------------------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| CSS/shared         | CSS pertinente applicato in T046, con mapping CP5 e scope CP1 approvati | T048 per temi, T052[CSS] per consumer, T054[CSS] per rollback; T051[CSS] se cache interessata | Accettazione della slice CSS e poi T053  |
+| KPI/moduli Home    | Componenti T014/T015 integrati con CSS T046                             | T049[KPI], T050[KPI], T052[Home-KPI], T054[Home-KPI]                                          | T016, poi T053                           |
+| Periodo/popover    | T028–T030 integrati con CSS T046                                        | T049[periodo], T050[periodo], T052[Home-periodo], T054[Home-periodo]                          | T034, poi T053                           |
+| Grafici            | T031/T032, CP3 approvato e CSS T046                                     | T049[chart], T052[Home-chart], T054[Home-chart], con dati esatti                              | T035, poi T053                           |
+| Stati operativi    | T033, CP4 approvato e CSS T046                                          | T049[stati], T052[Home-stati], T054[Home-stati]; T051[stati] quando pertinente                | T036, poi T053                           |
+| Navigazione/shell  | T041/T042 e stili pertinenti, CP1/CP7 approvati                         | T049[shell], T052[shell], T054[shell]                                                         | T043, poi T053                           |
+| Asset/font         | T047 con asset/font approvati e CSS T046                                | T050[identità], T051[asset/cache], T052/T054 ove pertinenti                                   | Accettazione della slice identità e T053 |
 
 Le annotazioni tra parentesi quadre nella tabella sono ambiti di evidenza, non nuovi
 task o marcatori [P]. Il prerequisito è codice/stile applicato nella slice autorizzata,
@@ -589,16 +589,16 @@ Ciò evita cicli fra implementazione, verifica e accettazione senza saltare test
 Tutti i checkpoint sono **NOT PASSED BY TASK GENERATION**.
 Un dossier pronto per revisione non equivale a decisione approvativa.
 
-| CP | Evidenze richieste / task produttori | Superamento e decisione | Task dipendenti / attività bloccate | Arresto |
-|---|---|---|---|---|
-| CP1 | Consumer/API/scope e rollback: T003,T005,T006; proposta T007/T039 | Approvazione specifica utente del perimetro cross-surface | T014/T022/T025/T027/T033/T047 se shared; T041,T042,T046,T052,T054 | Consumer non censiti, modifica globale/contratto non approvata |
-| CP2 | FR/scenari/chiarimenti/input/output attesi: T004,T010,T011,T012,T018–T021 | Revisione documentale delle lacune prima della slice pertinente; criteri nuovi solo con utente | Tutti i task implementativi e accettazione delle slice | Criteri essenziali ambigui o mancanti; non chiudere checklist 14/16 |
-| CP3 | Dossier completo/residui/totali/casi attesi: T019,T023 | Approvazione esplicita mapping HOME-007 sulle evidenze preliminari | T031,T032,T035; relative parti integrate T049/T053 | Evidenze insufficienti o mapping non approvato; niente UI anticipata |
-| CP4 | Fonti/lifecycle/unknown/partial/risultati attesi: T020,T024 | Approvazione esplicita mapping HOME-013; Hub resta disabilitato | T033,T036 e soli riscontri operativi T049/T051/T053, non prove cache/font indipendenti | Fonte non attendibile, segnali inventati o modifica protocollo/Hub |
-| CP5 | Ruoli/consumer/valori, asset/font: T005,T008,T009,T044,T045 | Approvazione concreta separata ove necessaria; riferimento documentale non è CSS definitivo | T014/T015/T025/T032/T033/T042 per resa concreta; T046–T051 | Valori/asset non approvati, scope globale o regressione nexoraTokens |
-| CP6 | Periodo/bounds/formatter/consumer e proposta popover: T018,T021,T022,T025 | Contratti verificati; decisione su elementi aperti; impatti shared anche CP1 | T026–T030,T034,T037 e riscontri periodo T049/T050, non prove KPI/CSS indipendenti | today simulato, formula UI nuova, formatter modificato implicitamente o comportamento FR-006 alterato |
-| CP7 | Destinazioni reali/back/query/focus e rollback: T038,T039,T006 | Approvazione specifica della soluzione navigazione/Menu | T040–T043 e parti shell T052 | Route/gesto nascosto inventato, cinque funzioni perse, intervento shared non approvato |
-| CP8 | Evidenze prodotte e consolidate da T053/T054, esaminate documentariamente da T055 | Decisione finale esplicita richiesta da T056 dopo il dossier, senza autochiusura R1–R6 | Dichiarazione finale di completamento/rilascio; non blocca preventivamente T053/T054/T055 o la presentazione del dossier T056 | Prove mancanti/negative o limiti non accettati; nessun superamento automatico |
+| CP  | Evidenze richieste / task produttori                                              | Superamento e decisione                                                                        | Task dipendenti / attività bloccate                                                                                           | Arresto                                                                                               |
+| --- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| CP1 | Consumer/API/scope e rollback: T003,T005,T006; proposta T007/T039                 | Approvazione specifica utente del perimetro cross-surface                                      | T014/T022/T025/T027/T033/T047 se shared; T041,T042,T046,T052,T054                                                             | Consumer non censiti, modifica globale/contratto non approvata                                        |
+| CP2 | FR/scenari/chiarimenti/input/output attesi: T004,T010,T011,T012,T018–T021         | Revisione documentale delle lacune prima della slice pertinente; criteri nuovi solo con utente | Tutti i task implementativi e accettazione delle slice                                                                        | Criteri essenziali ambigui o mancanti; non chiudere checklist 14/16                                   |
+| CP3 | Dossier completo/residui/totali/casi attesi: T019,T023                            | Approvazione esplicita mapping HOME-007 sulle evidenze preliminari                             | T031,T032,T035; relative parti integrate T049/T053                                                                            | Evidenze insufficienti o mapping non approvato; niente UI anticipata                                  |
+| CP4 | Fonti/lifecycle/unknown/partial/risultati attesi: T020,T024                       | Approvazione esplicita mapping HOME-013; Hub resta disabilitato                                | T033,T036 e soli riscontri operativi T049/T051/T053, non prove cache/font indipendenti                                        | Fonte non attendibile, segnali inventati o modifica protocollo/Hub                                    |
+| CP5 | Ruoli/consumer/valori, asset/font: T005,T008,T009,T044,T045                       | Approvazione concreta separata ove necessaria; riferimento documentale non è CSS definitivo    | T014/T015/T025/T032/T033/T042 per resa concreta; T046–T051                                                                    | Valori/asset non approvati, scope globale o regressione nexoraTokens                                  |
+| CP6 | Periodo/bounds/formatter/consumer e proposta popover: T018,T021,T022,T025         | Contratti verificati; decisione su elementi aperti; impatti shared anche CP1                   | T026–T030,T034,T037 e riscontri periodo T049/T050, non prove KPI/CSS indipendenti                                             | today simulato, formula UI nuova, formatter modificato implicitamente o comportamento FR-006 alterato |
+| CP7 | Destinazioni reali/back/query/focus e rollback: T038,T039,T006                    | Approvazione specifica della soluzione navigazione/Menu                                        | T040–T043 e parti shell T052                                                                                                  | Route/gesto nascosto inventato, cinque funzioni perse, intervento shared non approvato                |
+| CP8 | Evidenze prodotte e consolidate da T053/T054, esaminate documentariamente da T055 | Decisione finale esplicita richiesta da T056 dopo il dossier, senza autochiusura R1–R6         | Dichiarazione finale di completamento/rilascio; non blocca preventivamente T053/T054/T055 o la presentazione del dossier T056 | Prove mancanti/negative o limiti non accettati; nessun superamento automatico                         |
 
 Un checkpoint tecnico superato non sostituisce il mandato a eseguire i task dipendenti.
 Per CP1–CP7, gli inventari e le proposte producono evidenze per la successiva decisione,

@@ -7,7 +7,9 @@ describe("PeriodSelector", () => {
   it("keeps draft selection separate and applies a supported month", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<PeriodSelector period="2026-08" label="agosto 2026" startDay={1} onChange={onChange} />);
+    render(
+      <PeriodSelector period="2026-08" label="agosto 2026" startDay={1} onChange={onChange} />,
+    );
     await user.click(screen.getByRole("button", { name: "agosto 2026" }));
     const dialog = screen.getByRole("dialog", { name: "Seleziona mese e anno" });
     await user.click(within(dialog).getByRole("button", { name: "Marzo" }));
@@ -18,7 +20,9 @@ describe("PeriodSelector", () => {
   it("rejects an incomplete year without changing the period", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<PeriodSelector period="2026-08" label="agosto 2026" startDay={1} onChange={onChange} />);
+    render(
+      <PeriodSelector period="2026-08" label="agosto 2026" startDay={1} onChange={onChange} />,
+    );
     await user.click(screen.getByRole("button", { name: "agosto 2026" }));
     await user.clear(screen.getByLabelText("Anno"));
     await user.click(screen.getByRole("button", { name: "Applica" }));

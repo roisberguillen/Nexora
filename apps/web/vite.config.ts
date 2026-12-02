@@ -64,7 +64,12 @@ export default defineConfig({
         theme_color: "#123b46",
         icons: [
           { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: "/brand/icon-positive-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          {
+            src: "/brand/icon-positive-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any",
+          },
         ],
       },
       workbox: {

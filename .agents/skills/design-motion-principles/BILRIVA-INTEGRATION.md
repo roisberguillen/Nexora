@@ -11,6 +11,7 @@ Commit: 57e6fe2416d5f417ab731d247b6ab606eb408c9a
 Design Motion Principles is an advisory motion-design skill.
 
 Priority:
+
 1. Bilriva Constitution v0.3.0
 2. Approved Bilriva Design System
 3. Approved UX flows and mockups

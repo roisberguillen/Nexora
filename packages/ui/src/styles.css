@@ -1304,8 +1304,24 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-.brand-logo { width: 2.5rem; height: 2.5rem; object-fit: contain; flex: 0 0 auto; }
-:root[data-theme="dark"] :is(.brand-logo, .brand-wordmark) { filter: invert(1); }
-@media (prefers-color-scheme: dark) { :root[data-theme="system"] :is(.brand-logo, .brand-wordmark) { filter: invert(1); } }
+.brand-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+:root[data-theme="dark"] :is(.brand-logo, .brand-wordmark) {
+  filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] :is(.brand-logo, .brand-wordmark) {
+    filter: invert(1);
+  }
+}
 
-.brand-wordmark { display: block; width: 7rem; height: auto; object-fit: contain; }
+.brand-wordmark {
+  display: block;
+  width: 7rem;
+  height: auto;
+  object-fit: contain;
+}

@@ -70,18 +70,19 @@ con checkpoint separato. Nessuna riscrittura delle altre schermate o del dominio
 GATE: valutazione preliminare documentale; da ripetere dopo Fase 1, prima di qualsiasi
 implementazione autorizzata. Non equivale al superamento dei gate applicativi.
 
-| Vincolo | Riscontro e condizione |
-|---|---|
-| Constitution e separazione dominio/UI | Proiezioni presentazionali senza nuove formule contabili o servizi finanziari |
-| Constitution IV, FR-009, US3-S2 | + diretto fullscreen; QuickActionSheet legacy non è il contratto futuro |
-| Offline-first e integrità dati | Nessuna modifica a persistenza, recovery, backup o sincronizzazione |
-| Compatibilità e manutenzione | API pubbliche e nexoraTokens conservati; ogni impatto condiviso richiede revisione |
-| Accessibilità e responsive | Evidenze reali ancora necessarie; nessuna conformità runtime dichiarata |
-| Identità approvata | Font, palette e logo documentali preservati; valori tecnici non definiti restano checkpoint |
+| Vincolo                               | Riscontro e condizione                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Constitution e separazione dominio/UI | Proiezioni presentazionali senza nuove formule contabili o servizi finanziari               |
+| Constitution IV, FR-009, US3-S2       | + diretto fullscreen; QuickActionSheet legacy non è il contratto futuro                     |
+| Offline-first e integrità dati        | Nessuna modifica a persistenza, recovery, backup o sincronizzazione                         |
+| Compatibilità e manutenzione          | API pubbliche e nexoraTokens conservati; ogni impatto condiviso richiede revisione          |
+| Accessibilità e responsive            | Evidenze reali ancora necessarie; nessuna conformità runtime dichiarata                     |
+| Identità approvata                    | Font, palette e logo documentali preservati; valori tecnici non definiti restano checkpoint |
 
 Home Gate C resta **CLOSED — DOCUMENTATION BASELINE APPROVED (WITH RESERVATIONS)**.
 Non riaprire o chiudere automaticamente gate; nessuna modifica a Constitution o FR-009.
 Checklist **14/16**, con entrambe le voci ancora aperte:
+
 - Requirements are testable and unambiguous.
 - All functional requirements have clear acceptance criteria.
 
@@ -112,28 +113,28 @@ resta il riferimento puntuale per scenari e lacune; questo piano non la sostitui
 
 ### Source Code (repository root)
 
-| Percorso reale | Responsabilità ed evidenza statica |
-|---|---|
-| apps/web/src/main.tsx | Montaggio React, ordine CSS/font, preferenze applicate prima del mount, registrazione PWA |
-| apps/web/src/App.tsx | Route hash, ledger loading/error/ready, composizione pagine e callback delle sei azioni rapide |
-| apps/web/src/dashboard/Dashboard.tsx | Home legacy, KPI, grafico e moduli secondari; punto di composizione Home |
-| apps/web/src/dashboard/buildDashboardViewModel.ts | Proiezione dashboard da snapshot; periodFor, metriche e buildTopCategories |
-| apps/web/src/date/financialPeriodPresentation.ts | Formatter esistente del periodo; distingue inizio giorno 1 da intervallo finanziario |
-| apps/web/src/appModels.ts | Caricamento snapshot e costruzione modelli delle pagine |
-| packages/ui/src | AppShell, MobileBottomNavigation, SidebarNavigation, MobileNavigationSheet, QuickActionSheet, MetricCard e FinancialAmount |
-| packages/ui/src/styles.css | Stili condivisi e variabili; impatti cross-surface da censire |
-| packages/ui/src/index.ts | Contratto pubblico UI e compatibilità degli export |
-| apps/web/src/page.css | Stili applicativi, temi e consumer globali da proteggere |
-| apps/web/src/settings/preferences.ts | Lettura preferenza tema e applicazione data-theme |
-| packages/domain/src/services/ledgerReports.ts | Proiezioni contabili e aggregazione cash flow da preservare |
-| packages/domain/src/value-objects | Money e LocalDate: precisione e date civili |
-| packages/application/src | Contratti applicativi e accesso snapshot/repository |
-| packages/database, packages/database-tauri | Persistenza e adattatori esistenti, fuori dal redesign |
-| apps/web/src/persistence/openPwaLedger.ts | Apertura ledger PWA e infrastruttura di persistenza |
-| apps/web/src/settings/localHostSync.ts | Client di sincronizzazione, coda ed esiti; integrazione Home non dimostrata |
-| apps/web/src/settings/SettingsPage.tsx | Local Hub attualmente disabilitato tramite flag |
-| apps/web/vite.config.ts | PWA, aggiornamento prompt e cache degli asset |
-| test/e2e | Suite browser esistente, non eseguita in questo passaggio |
+| Percorso reale                                    | Responsabilità ed evidenza statica                                                                                         |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| apps/web/src/main.tsx                             | Montaggio React, ordine CSS/font, preferenze applicate prima del mount, registrazione PWA                                  |
+| apps/web/src/App.tsx                              | Route hash, ledger loading/error/ready, composizione pagine e callback delle sei azioni rapide                             |
+| apps/web/src/dashboard/Dashboard.tsx              | Home legacy, KPI, grafico e moduli secondari; punto di composizione Home                                                   |
+| apps/web/src/dashboard/buildDashboardViewModel.ts | Proiezione dashboard da snapshot; periodFor, metriche e buildTopCategories                                                 |
+| apps/web/src/date/financialPeriodPresentation.ts  | Formatter esistente del periodo; distingue inizio giorno 1 da intervallo finanziario                                       |
+| apps/web/src/appModels.ts                         | Caricamento snapshot e costruzione modelli delle pagine                                                                    |
+| packages/ui/src                                   | AppShell, MobileBottomNavigation, SidebarNavigation, MobileNavigationSheet, QuickActionSheet, MetricCard e FinancialAmount |
+| packages/ui/src/styles.css                        | Stili condivisi e variabili; impatti cross-surface da censire                                                              |
+| packages/ui/src/index.ts                          | Contratto pubblico UI e compatibilità degli export                                                                         |
+| apps/web/src/page.css                             | Stili applicativi, temi e consumer globali da proteggere                                                                   |
+| apps/web/src/settings/preferences.ts              | Lettura preferenza tema e applicazione data-theme                                                                          |
+| packages/domain/src/services/ledgerReports.ts     | Proiezioni contabili e aggregazione cash flow da preservare                                                                |
+| packages/domain/src/value-objects                 | Money e LocalDate: precisione e date civili                                                                                |
+| packages/application/src                          | Contratti applicativi e accesso snapshot/repository                                                                        |
+| packages/database, packages/database-tauri        | Persistenza e adattatori esistenti, fuori dal redesign                                                                     |
+| apps/web/src/persistence/openPwaLedger.ts         | Apertura ledger PWA e infrastruttura di persistenza                                                                        |
+| apps/web/src/settings/localHostSync.ts            | Client di sincronizzazione, coda ed esiti; integrazione Home non dimostrata                                                |
+| apps/web/src/settings/SettingsPage.tsx            | Local Hub attualmente disabilitato tramite flag                                                                            |
+| apps/web/vite.config.ts                           | PWA, aggiornamento prompt e cache degli asset                                                                              |
+| test/e2e                                          | Suite browser esistente, non eseguita in questo passaggio                                                                  |
 
 **Structure Decision**: mantenere monorepo e livelli esistenti. Composizione e stato
 effimero della Home nell'app; package UI conserva contratti condivisi; dominio e
@@ -151,12 +152,12 @@ sono condizioni di arresto, non eccezioni implicitamente accettate.
 
 Quattro passaggi distinti si applicano separatamente a HOME-007 e HOME-013:
 
-| Passaggio | Evidenza/risultato necessario | Limite e collegamento alle fasi |
-|---|---|---|
-| 1. Evidenze preliminari | Analisi delle fonti e dei contratti esistenti, lacune, casi sintetici descritti e risultati attesi derivati dalle regole esistenti | Fasi 0–1; non richiede la nuova UI né consente di svilupparla per produrre prove |
+| Passaggio                           | Evidenza/risultato necessario                                                                                                                | Limite e collegamento alle fasi                                                                                |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1. Evidenze preliminari             | Analisi delle fonti e dei contratti esistenti, lacune, casi sintetici descritti e risultati attesi derivati dalle regole esistenti           | Fasi 0–1; non richiede la nuova UI né consente di svilupparla per produrre prove                               |
 | 2. Approvazione del mapping tecnico | Proposta documentata di fonti, trasformazioni rappresentative, stati e verifiche; decisione esplicita dell'utente sulle evidenze disponibili | Dopo le evidenze preliminari e prima dell'implementazione pertinente; non certifica rendering o runtime futuri |
-| 3. Implementazione autorizzata | Mandato separato per la slice e per le verifiche pertinenti; contratti e perimetro approvati | Fasi 2–5 secondo dipendenze; test e regressioni accompagnano ogni slice autorizzata |
-| 4. Validazione finale | Risultati reali su proiezione e UI, accessibilità, temi e regressioni | Verifiche nelle slice e consolidamento in Fase 6; non è prerequisito retroattivo del passaggio 2 |
+| 3. Implementazione autorizzata      | Mandato separato per la slice e per le verifiche pertinenti; contratti e perimetro approvati                                                 | Fasi 2–5 secondo dipendenze; test e regressioni accompagnano ogni slice autorizzata                            |
+| 4. Validazione finale               | Risultati reali su proiezione e UI, accessibilità, temi e regressioni                                                                        | Verifiche nelle slice e consolidamento in Fase 6; non è prerequisito retroattivo del passaggio 2               |
 
 Se le evidenze preliminari non bastano, registrare la lacuna e arrestare la sola parte
 dipendente: non approvare automaticamente il mapping. Eventuali esperimenti, prototipi o
@@ -327,14 +328,14 @@ Il piano non concede l'approvazione del mapping né attesta prove superate.
 **TECHNICAL MAPPING — PENDING VERIFICATION**.
 Le seguenti sono fonti candidate osservate, non un mapping tecnico completato.
 
-| Segnale | Fonte/evidenza | Attendibilità e aggiornamento da verificare | Invalidazione/errori da definire |
-|---|---|---|---|
-| Internet | OfflineBanner e navigator.onLine, eventi online/offline | Indica connettività riferita dal browser; non raggiungibilità di servizi | Stato iniziale, eventi mancati, staleness; non dedurre integrità ledger |
-| Ledger | App.tsx LedgerState e caricamento snapshot/appModels | loading/error/ready osservati; ready non dimostra completezza | Cambi ledger, errore apertura/lettura, snapshot non più attuale |
-| Sync | settings/localHostSync.ts, coda ed esiti | pending/applied/duplicate e tentativi; integrazione Home da provare | Retry, disconnessione, esito obsoleto, identità ledger/sessione |
-| Conflitti | Esiti conflict nel client sync | Separare conflitto da offline o coda pendente | Persistenza/risoluzione e ricalcolo del segnale da verificare |
-| Local Hub | SettingsPage e client esistente | Feature disabilitata; nessuna disponibilità Home certificata | Non attivare flag, discovery o pairing; assenza non è errore dati |
-| Dati parziali | FR-013; nessun segnale dedicato sufficientemente dimostrato | Ipotesi da confermare con origine e criterio espliciti | Non inferire da rete, zero movimenti o ledger ready |
+| Segnale       | Fonte/evidenza                                              | Attendibilità e aggiornamento da verificare                              | Invalidazione/errori da definire                                        |
+| ------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Internet      | OfflineBanner e navigator.onLine, eventi online/offline     | Indica connettività riferita dal browser; non raggiungibilità di servizi | Stato iniziale, eventi mancati, staleness; non dedurre integrità ledger |
+| Ledger        | App.tsx LedgerState e caricamento snapshot/appModels        | loading/error/ready osservati; ready non dimostra completezza            | Cambi ledger, errore apertura/lettura, snapshot non più attuale         |
+| Sync          | settings/localHostSync.ts, coda ed esiti                    | pending/applied/duplicate e tentativi; integrazione Home da provare      | Retry, disconnessione, esito obsoleto, identità ledger/sessione         |
+| Conflitti     | Esiti conflict nel client sync                              | Separare conflitto da offline o coda pendente                            | Persistenza/risoluzione e ricalcolo del segnale da verificare           |
+| Local Hub     | SettingsPage e client esistente                             | Feature disabilitata; nessuna disponibilità Home certificata             | Non attivare flag, discovery o pairing; assenza non è errore dati       |
+| Dati parziali | FR-013; nessun segnale dedicato sufficientemente dimostrato | Ipotesi da confermare con origine e criterio espliciti                   | Non inferire da rete, zero movimenti o ledger ready                     |
 
 Per ogni segnale serve contratto con produttore, scope ledger, momento di osservazione,
 lifecycle, aggiornamento, stale/unknown, errore e invalidazione. Verificare race e combinazioni
@@ -348,15 +349,15 @@ validazione successiva, senza chiusura automatica di gate o riserve.
 Risultati UI già richiesti da FR-006/013 — 270-03. Questa matrice descrive il contratto
 approvato, non dimostra che esistano già tutti i segnali necessari per realizzarlo.
 
-| Condizione verificata | Risultato UI richiesto | Aggiornamento e limiti |
-|---|---|---|
-| Ledger in caricamento | Stato loading esplicito; non spacciare dati non caricati per valori verificati | Ricalcolare alla conclusione o all'errore; nessuna deduzione dalla rete |
-| Errore di apertura/lettura | Stato errore distinto da vuoto, offline e parziale | Conservare ledger/backend scelti; nessun fallback silenzioso su altro archivio |
-| Ledger iniziale vuoto | Stato di archivio iniziale vuoto distinto dal periodo senza movimenti | Basarsi sul ledger, non sulla sola assenza di movimenti nel mese selezionato |
-| Periodo senza movimenti rilevanti in ledger disponibile | KPI a zero, percentuale Non disponibile e messaggio Nessun movimento in questo mese secondo FR-006 | Cambio periodo disponibile; nessuna generazione di dati |
-| Offline verificato e ledger locale selezionato disponibile | Indicatore discreto Offline · Dati locali; KPI e grafici verificabili consultabili senza blocco | Rimuovere l'indicatore al ritorno verificato online; onLine da solo non prova disponibilità o integrità ledger |
-| Dati incompleti/non verificabili indicati da fonte attendibile | Soli valori verificabili; KPI, percentuali e grafici non attendibili come Non disponibile; avviso contestuale accessibile non bloccante | Nessuna sostituzione con zero, valori precedenti o ricostruzioni; rivalutare al cambio delle evidenze |
-| Sync pendente, conflitto o Hub non disponibile | Mantenere separati i significati dai segnali Internet e ledger; nessuna nuova etichetta, priorità o azione definitiva approvata qui | Definire proposta nel mapping; non trasformare automaticamente lo stato in offline o dati parziali e non riattivare Hub |
+| Condizione verificata                                          | Risultato UI richiesto                                                                                                                  | Aggiornamento e limiti                                                                                                  |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Ledger in caricamento                                          | Stato loading esplicito; non spacciare dati non caricati per valori verificati                                                          | Ricalcolare alla conclusione o all'errore; nessuna deduzione dalla rete                                                 |
+| Errore di apertura/lettura                                     | Stato errore distinto da vuoto, offline e parziale                                                                                      | Conservare ledger/backend scelti; nessun fallback silenzioso su altro archivio                                          |
+| Ledger iniziale vuoto                                          | Stato di archivio iniziale vuoto distinto dal periodo senza movimenti                                                                   | Basarsi sul ledger, non sulla sola assenza di movimenti nel mese selezionato                                            |
+| Periodo senza movimenti rilevanti in ledger disponibile        | KPI a zero, percentuale Non disponibile e messaggio Nessun movimento in questo mese secondo FR-006                                      | Cambio periodo disponibile; nessuna generazione di dati                                                                 |
+| Offline verificato e ledger locale selezionato disponibile     | Indicatore discreto Offline · Dati locali; KPI e grafici verificabili consultabili senza blocco                                         | Rimuovere l'indicatore al ritorno verificato online; onLine da solo non prova disponibilità o integrità ledger          |
+| Dati incompleti/non verificabili indicati da fonte attendibile | Soli valori verificabili; KPI, percentuali e grafici non attendibili come Non disponibile; avviso contestuale accessibile non bloccante | Nessuna sostituzione con zero, valori precedenti o ricostruzioni; rivalutare al cambio delle evidenze                   |
+| Sync pendente, conflitto o Hub non disponibile                 | Mantenere separati i significati dai segnali Internet e ledger; nessuna nuova etichetta, priorità o azione definitiva approvata qui     | Definire proposta nel mapping; non trasformare automaticamente lo stato in offline o dati parziali e non riattivare Hub |
 
 Gli stati possono coesistere: offline non rende incompleto un ledger verificato; online
 non sana un errore locale; zero movimenti non prova completezza né parzialità.
@@ -373,13 +374,13 @@ mobile apre ancora QuickActionSheet. La pagina Menu dedicata non è già impleme
 Il contratto riconciliato richiede + diretto a Nuovo movimento fullscreen, senza
 long press, gesto nascosto o ulteriore menu. Route Home interna overview invariata.
 
-| Azione | Destinazione esistente | Conservazione futura e rischio |
-|---|---|---|
-| Nuovo conto | #accounts?create | Collegamento diretto preservato; verificare apertura editor e ritorno |
-| Nuovo budget | #budgets | Accesso attraverso Menu/sezione; non inventare route create |
-| Diario finanziario | #journal | Accesso Menu; proteggere storico e callback |
-| Nuovo prestito | #loans | Accesso Menu/sezione; nessuna nuova route di creazione implicita |
-| Nuovo investimento | #investments | Accesso Menu/sezione; nessuna nuova route di creazione implicita |
+| Azione             | Destinazione esistente | Conservazione futura e rischio                                        |
+| ------------------ | ---------------------- | --------------------------------------------------------------------- |
+| Nuovo conto        | #accounts?create       | Collegamento diretto preservato; verificare apertura editor e ritorno |
+| Nuovo budget       | #budgets               | Accesso attraverso Menu/sezione; non inventare route create           |
+| Diario finanziario | #journal               | Accesso Menu; proteggere storico e callback                           |
+| Nuovo prestito     | #loans                 | Accesso Menu/sezione; nessuna nuova route di creazione implicita      |
+| Nuovo investimento | #investments           | Accesso Menu/sezione; nessuna nuova route di creazione implicita      |
 
 La pagina Menu deve rendere raggiungibili anche Conti come sezione, oltre al percorso
 diretto di creazione. Nuovo movimento usa #new-transaction, con editor standalone/fullscreen
@@ -414,13 +415,13 @@ utente prima dell'uso concreto; nessuna modifica globale opportunistica.
 Responsabilità e verifiche FR-014/R6 — 270-05. Sono responsabilità tecniche di fase,
 non nomine di persone né approvazioni di nuovi asset o valori.
 
-| Oggetto | Responsabilità nel piano | Criterio già approvato ed evidenza futura |
-|---|---|---|
-| Logo Bilriva C | Fase 0: identificare fonte/asset; Fase 2: proposta d'integrazione; Fasi 3 e 6: verifica | Variante C preservata; master definitivo resta da identificare, nessuna ricostruzione o nuovo asset implicitamente approvato |
-| Inter Variable | Fase 2: censire caricamento e ruoli; Fase 3: composizione; Fase 6: controllo | UI, titoli, navigazione, pulsanti, etichette, messaggi e percentuali usano Inter; nessuna terza famiglia |
-| JetBrains Mono Variable | Fasi 2–3: censire consumer e proteggere FinancialAmount; Fase 6: controllo | Limitato agli importi finanziari e alle colonne numeriche pertinenti; segni, locale, separatori e valuta invariati |
-| Percentuali e Balanced | Fasi 2–3: verificare ruoli e cifre tabulari; Fase 6: controllo | Percentuali in Inter con cifre tabulari; scala Balanced è riferimento documentale, nessun nuovo valore o rapporto rigido |
-| Rendering e caricamento | Fase 2: analizzare main.tsx e cache; Fasi 3–4: prove per slice; Fase 6: integrazione | Verificare font reali/fallback, font-display, CLS, caching PWA e prima apertura offline, importi lunghi, testo grande, zoom 200%, viewport e temi |
+| Oggetto                 | Responsabilità nel piano                                                                | Criterio già approvato ed evidenza futura                                                                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logo Bilriva C          | Fase 0: identificare fonte/asset; Fase 2: proposta d'integrazione; Fasi 3 e 6: verifica | Variante C preservata; master definitivo resta da identificare, nessuna ricostruzione o nuovo asset implicitamente approvato                      |
+| Inter Variable          | Fase 2: censire caricamento e ruoli; Fase 3: composizione; Fase 6: controllo            | UI, titoli, navigazione, pulsanti, etichette, messaggi e percentuali usano Inter; nessuna terza famiglia                                          |
+| JetBrains Mono Variable | Fasi 2–3: censire consumer e proteggere FinancialAmount; Fase 6: controllo              | Limitato agli importi finanziari e alle colonne numeriche pertinenti; segni, locale, separatori e valuta invariati                                |
+| Percentuali e Balanced  | Fasi 2–3: verificare ruoli e cifre tabulari; Fase 6: controllo                          | Percentuali in Inter con cifre tabulari; scala Balanced è riferimento documentale, nessun nuovo valore o rapporto rigido                          |
+| Rendering e caricamento | Fase 2: analizzare main.tsx e cache; Fasi 3–4: prove per slice; Fase 6: integrazione    | Verificare font reali/fallback, font-display, CLS, caching PWA e prima apertura offline, importi lunghi, testo grande, zoom 200%, viewport e temi |
 
 main.tsx importa già entrambe le famiglie: ciò non dimostra correttezza dei ruoli o del
 rendering Home. I riscontri di fase devono distinguere fonte documentale, asset presente,
@@ -433,22 +434,22 @@ chiusura di R6 deriva dalla sola presenza delle dipendenze.
 Identificativi abbreviati: HOME-MAP-CAND-001–014 del Register, sezioni D–J.
 Gli agganci DS sono ambiti di verifica, non nuovi mapping di token approvati.
 
-| ID | Contratto preservato | Requisiti/evidenze | Fasi e checkpoint |
-|---|---|---|---|
-| 001 | Superfici Home: REVIEW | FR-011/014/017; Register J; DS-001–005/008–011 | 0,2,3; isolamento e valori da approvare |
-| 002 | HOME-002-A: gerarchia contestuale, una primaria per gruppo | FR-014/017; Register J; DS-003/010/015 | 2,3; contesti e stati |
-| 003 | Financial/Feedback: SPLIT | FR-004/014; Register E; DS-003/015 | 1,2,6; segni/API invariati |
-| 004 | HOME-004-C riconciliata: prima Entrate/Uscite, poi Risparmi prominente | FR-001–004/010/017; Register J | 1,3,6; importi completi e reflow |
-| 005 | Bordi decorativi/funzionali: SPLIT | FR-010/014; Register J; DS-014 | 2,4,6; contrasto reale |
-| 006 | HOME-006-A: focus solo Home, REVIEW | FR-006/010/014; Register J; DS-014 | 2,4,6; nessun :focus globale |
-| 007 | Top 3 + Altre, Barre/Torta equivalenti: REVIEW | FR-004–007; Register J; DS-015 | 1,4,6; mapping PENDING |
-| 008 | HOME-008-A: popover ancorato adattivo, REVIEW | FR-006/010; Register J | 1,3,4,6; tastiera/AT/reflow |
-| 009 | Balanced: ADAPT | FR-010/014/017; Register F; spec tipografia | 2,3,6; nessun nuovo valore |
-| 010 | Dati presentazionali quantitativi: OUT OF SCOPE | FR-004/015; Register G | 0,1,6; nessuna formula nuova |
-| 011 | Compatibilità legacy: RETAIN | FR-015; Register H; DS-008–013 | 0,2,6; API/nexoraTokens |
-| 012 | HOME-012-B riconciliata: Menu e + diretto, REVIEW | FR-008/009/016; US3-S2; Constitution IV; Register J | 0,1,5,6; cross-surface |
-| 013 | HOME-013-A: segnali discreti, SPLIT | FR-013/015; Register J; DS-015 | 1,4,6; mapping PENDING |
-| 014 | Budget: SPLIT, stato operativo distinto da finanziario | FR-004/014/017; Register I | 1,2,3,6; dominio invariato |
+| ID  | Contratto preservato                                                   | Requisiti/evidenze                                  | Fasi e checkpoint                       |
+| --- | ---------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------- |
+| 001 | Superfici Home: REVIEW                                                 | FR-011/014/017; Register J; DS-001–005/008–011      | 0,2,3; isolamento e valori da approvare |
+| 002 | HOME-002-A: gerarchia contestuale, una primaria per gruppo             | FR-014/017; Register J; DS-003/010/015              | 2,3; contesti e stati                   |
+| 003 | Financial/Feedback: SPLIT                                              | FR-004/014; Register E; DS-003/015                  | 1,2,6; segni/API invariati              |
+| 004 | HOME-004-C riconciliata: prima Entrate/Uscite, poi Risparmi prominente | FR-001–004/010/017; Register J                      | 1,3,6; importi completi e reflow        |
+| 005 | Bordi decorativi/funzionali: SPLIT                                     | FR-010/014; Register J; DS-014                      | 2,4,6; contrasto reale                  |
+| 006 | HOME-006-A: focus solo Home, REVIEW                                    | FR-006/010/014; Register J; DS-014                  | 2,4,6; nessun :focus globale            |
+| 007 | Top 3 + Altre, Barre/Torta equivalenti: REVIEW                         | FR-004–007; Register J; DS-015                      | 1,4,6; mapping PENDING                  |
+| 008 | HOME-008-A: popover ancorato adattivo, REVIEW                          | FR-006/010; Register J                              | 1,3,4,6; tastiera/AT/reflow             |
+| 009 | Balanced: ADAPT                                                        | FR-010/014/017; Register F; spec tipografia         | 2,3,6; nessun nuovo valore              |
+| 010 | Dati presentazionali quantitativi: OUT OF SCOPE                        | FR-004/015; Register G                              | 0,1,6; nessuna formula nuova            |
+| 011 | Compatibilità legacy: RETAIN                                           | FR-015; Register H; DS-008–013                      | 0,2,6; API/nexoraTokens                 |
+| 012 | HOME-012-B riconciliata: Menu e + diretto, REVIEW                      | FR-008/009/016; US3-S2; Constitution IV; Register J | 0,1,5,6; cross-surface                  |
+| 013 | HOME-013-A: segnali discreti, SPLIT                                    | FR-013/015; Register J; DS-015                      | 1,4,6; mapping PENDING                  |
+| 014 | Budget: SPLIT, stato operativo distinto da finanziario                 | FR-004/014/017; Register I                          | 1,2,3,6; dominio invariato              |
 
 FR-012/reduced motion si applica trasversalmente alle interazioni; FR-015 a tutte le fasi.
 Le 42 clarification e i dettagli degli scenari restano vincolanti, anche quando non
@@ -463,35 +464,35 @@ degli scenari e non attestano test superati. Le 42 clarification restano vincola
 in una futura decomposizione associare ogni scenario pertinente ai chiarimenti che lo
 precisano, senza considerare sufficiente la sola presenza di una riga FR.
 
-| FR | Scenari esistenti | Fasi | Verifica futura | Criterio approvato da dimostrare |
-|---|---|---|---|---|
-| FR-001 | US1-S1/S4; US4-S12 | 1,3,6 | Proiezioni e ordine visivo/assistivo, reflow | Entrate poi Uscite; affiancamento quando leggibile, reflow senza troncamento |
-| FR-002 | US1-S2/S3 | 1,3,6 | KPI, percentuale, importi lunghi e zoom | Risparmi autonomo, più grande e principale; percentuale solo se definibile |
-| FR-003 | US1-S1 | 3,6 | Composizione Home | Nessun KPI patrimonio netto sopra Entrate/Uscite |
-| FR-004 | US1-S1/S4 | 0,1,3,4,6 | Confronto proiezioni e casi finanziari sintetici | Q02: `expected/booked/reconciled` inclusi nei KPI Home e categorie; `cancelled` escluso da Home e Budget; Budget mantiene `booked/reconciled` e non `expected`; regole esistenti, nessuna nuova formula o mutazione dati |
-| FR-005 | US2-S1/S2/S15; US4-S8 | 1,4,6 | Dataset esatto e confronto Barre/Torta | Top 3 + Altre solo quando presenti residui; importi, percentuali e totale identici |
-| FR-006 | US2-S3–S14/S23–S60; US4-S13/S14 | 0,1,3,4,6 | Periodo, bounds, input, tastiera e focus | Tutti i comportamenti FR-006, incluso formato primario/secondario, temporaneo/applicato e mese vuoto |
-| FR-007 | US2-S1/S2/S15; US4-S8 | 1,4,6 | Grafici, legenda, tabella e AT | Titolo, periodo, descrizione, legenda permanente e tabella equivalente; separatori Torta |
-| FR-008 | US3-S1/S3 | 0,1,5,6 | Ordine e accesso navigazione mobile | Home / Movimenti / + / Analisi / Menu |
-| FR-009 | US3-S2 | 1,5,6 | Attivazione ordinaria del + | Nuovo movimento fullscreen diretto senza menu intermedio |
-| FR-010 | US4-S1/S11/S12/S14 | 2,3,4,5,6 | Viewport, testo grande, zoom e focus | Nessun overflow orizzontale; priorità e controlli accessibili |
-| FR-011 | US4-S3/S5/S6 | 1,2,3,4,6 | Temi, preferenze, contrasto e AT | Equivalenza funzionale Light/Dark/System e requisiti accessibili del progetto |
-| FR-012 | US4-S4/S7 | 2,4,6 | Reduced motion e aggiornamenti finanziari | Preferenza rispettata; niente animazioni decorative finanziarie non necessarie |
-| FR-013 | US2-S11–S14/S16–S21; US4-S4/S6 | 0,1,4,6 | Fonti/lifecycle e matrice risultati UI | Loading/errore/vuoto/mese vuoto/offline/parziale distinti; niente dati inventati |
-| FR-014 | US4-S5–S11 | 0,2,3,4,6 | Logo, ruoli, font, cifre tabulari, cache e rendering | Variante C e riferimenti approvati rispettati; nessun nuovo mapping automatico |
-| FR-015 | US1-S4; US2-S7/S35 | 0–6 | Contratti e regressioni sulle superfici toccate | Database, backup, Hub, storage key, package e API preservati |
-| FR-016 | FR-016 diretto; US4-S3/S13 (contesto indiretto) | 0,3,5,6 | Verifica del nome visibile e della route/hash | `Home` visibile su desktop/mobile; `overview` e identificativi interni invariati; US4-S3/S13 sono soltanto contesto indiretto, non nuovi scenari o fondamento diretto |
-| FR-017 | US4-S12/S15 | 1,3,6 | Presenza e lettura dei sei moduli | Moduli visibili/espansi, griglia desktop e colonna mobile; nessuna sostituzione con soli link |
+| FR     | Scenari esistenti                               | Fasi      | Verifica futura                                      | Criterio approvato da dimostrare                                                                                                                                                                                         |
+| ------ | ----------------------------------------------- | --------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| FR-001 | US1-S1/S4; US4-S12                              | 1,3,6     | Proiezioni e ordine visivo/assistivo, reflow         | Entrate poi Uscite; affiancamento quando leggibile, reflow senza troncamento                                                                                                                                             |
+| FR-002 | US1-S2/S3                                       | 1,3,6     | KPI, percentuale, importi lunghi e zoom              | Risparmi autonomo, più grande e principale; percentuale solo se definibile                                                                                                                                               |
+| FR-003 | US1-S1                                          | 3,6       | Composizione Home                                    | Nessun KPI patrimonio netto sopra Entrate/Uscite                                                                                                                                                                         |
+| FR-004 | US1-S1/S4                                       | 0,1,3,4,6 | Confronto proiezioni e casi finanziari sintetici     | Q02: `expected/booked/reconciled` inclusi nei KPI Home e categorie; `cancelled` escluso da Home e Budget; Budget mantiene `booked/reconciled` e non `expected`; regole esistenti, nessuna nuova formula o mutazione dati |
+| FR-005 | US2-S1/S2/S15; US4-S8                           | 1,4,6     | Dataset esatto e confronto Barre/Torta               | Top 3 + Altre solo quando presenti residui; importi, percentuali e totale identici                                                                                                                                       |
+| FR-006 | US2-S3–S14/S23–S60; US4-S13/S14                 | 0,1,3,4,6 | Periodo, bounds, input, tastiera e focus             | Tutti i comportamenti FR-006, incluso formato primario/secondario, temporaneo/applicato e mese vuoto                                                                                                                     |
+| FR-007 | US2-S1/S2/S15; US4-S8                           | 1,4,6     | Grafici, legenda, tabella e AT                       | Titolo, periodo, descrizione, legenda permanente e tabella equivalente; separatori Torta                                                                                                                                 |
+| FR-008 | US3-S1/S3                                       | 0,1,5,6   | Ordine e accesso navigazione mobile                  | Home / Movimenti / + / Analisi / Menu                                                                                                                                                                                    |
+| FR-009 | US3-S2                                          | 1,5,6     | Attivazione ordinaria del +                          | Nuovo movimento fullscreen diretto senza menu intermedio                                                                                                                                                                 |
+| FR-010 | US4-S1/S11/S12/S14                              | 2,3,4,5,6 | Viewport, testo grande, zoom e focus                 | Nessun overflow orizzontale; priorità e controlli accessibili                                                                                                                                                            |
+| FR-011 | US4-S3/S5/S6                                    | 1,2,3,4,6 | Temi, preferenze, contrasto e AT                     | Equivalenza funzionale Light/Dark/System e requisiti accessibili del progetto                                                                                                                                            |
+| FR-012 | US4-S4/S7                                       | 2,4,6     | Reduced motion e aggiornamenti finanziari            | Preferenza rispettata; niente animazioni decorative finanziarie non necessarie                                                                                                                                           |
+| FR-013 | US2-S11–S14/S16–S21; US4-S4/S6                  | 0,1,4,6   | Fonti/lifecycle e matrice risultati UI               | Loading/errore/vuoto/mese vuoto/offline/parziale distinti; niente dati inventati                                                                                                                                         |
+| FR-014 | US4-S5–S11                                      | 0,2,3,4,6 | Logo, ruoli, font, cifre tabulari, cache e rendering | Variante C e riferimenti approvati rispettati; nessun nuovo mapping automatico                                                                                                                                           |
+| FR-015 | US1-S4; US2-S7/S35                              | 0–6       | Contratti e regressioni sulle superfici toccate      | Database, backup, Hub, storage key, package e API preservati                                                                                                                                                             |
+| FR-016 | FR-016 diretto; US4-S3/S13 (contesto indiretto) | 0,3,5,6   | Verifica del nome visibile e della route/hash        | `Home` visibile su desktop/mobile; `overview` e identificativi interni invariati; US4-S3/S13 sono soltanto contesto indiretto, non nuovi scenari o fondamento diretto                                                    |
+| FR-017 | US4-S12/S15                                     | 1,3,6     | Presenza e lettura dei sei moduli                    | Moduli visibili/espansi, griglia desktop e colonna mobile; nessuna sostituzione con soli link                                                                                                                            |
 
-| Fase | Collegamento alle user story e prova di uscita |
-|---|---|
-| 0 | US1–US4: inventario dei moduli e consumer riferito ai FR della matrice; lacune dichiarate, nessun esito runtime richiesto |
-| 1 | US1-S1–S4, scenari US2 sopra, US3-S1–S3 e US4 pertinenti: contratti/input/output attesi revisionabili; mapping ancora sospesi fino a decisione esplicita |
-| 2 | US4-S3–S11: proposta tracciata di ruoli, font e isolamento; inventario asset/logo e consumer; valori concreti approvati separatamente |
-| 3 | US1-S1–S4, US4-S9–S13/S15: verifiche della slice su KPI, etichette periodo e moduli, prima di dichiarare completata la composizione |
-| 4 | US2-S1–S60 e US4-S2–S8/S13/S14: verifiche della slice per grafici, periodo e stati applicabili; nessuno scenario escluso tacitamente perché il mapping è pendente |
-| 5 | US3-S1–S3, FR-016 e vincoli Register J: navigazione, cinque funzioni, query e ritorno verificati nel perimetro cross-surface autorizzato |
-| 6 | US1–US4 e SC-001–SC-007: consolidamento delle prove per slice e regressioni integrate, con esiti/limiti e riserve ancora espliciti |
+| Fase | Collegamento alle user story e prova di uscita                                                                                                                    |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | US1–US4: inventario dei moduli e consumer riferito ai FR della matrice; lacune dichiarate, nessun esito runtime richiesto                                         |
+| 1    | US1-S1–S4, scenari US2 sopra, US3-S1–S3 e US4 pertinenti: contratti/input/output attesi revisionabili; mapping ancora sospesi fino a decisione esplicita          |
+| 2    | US4-S3–S11: proposta tracciata di ruoli, font e isolamento; inventario asset/logo e consumer; valori concreti approvati separatamente                             |
+| 3    | US1-S1–S4, US4-S9–S13/S15: verifiche della slice su KPI, etichette periodo e moduli, prima di dichiarare completata la composizione                               |
+| 4    | US2-S1–S60 e US4-S2–S8/S13/S14: verifiche della slice per grafici, periodo e stati applicabili; nessuno scenario escluso tacitamente perché il mapping è pendente |
+| 5    | US3-S1–S3, FR-016 e vincoli Register J: navigazione, cinque funzioni, query e ritorno verificati nel perimetro cross-surface autorizzato                          |
+| 6    | US1–US4 e SC-001–SC-007: consolidamento delle prove per slice e regressioni integrate, con esiti/limiti e riserve ancora espliciti                                |
 
 CP2 richiede, prima dell'implementazione pertinente, una corrispondenza revisionabile
 fra FR, scenari, chiarimenti, precondizioni/input, risultato atteso, fase e tipo di
@@ -612,21 +613,21 @@ Ogni futura slice funzionale deve includere le verifiche pertinenti prima della 
 accettazione; Fase 6 ne consolida gli esiti. Registrare per ogni prova scenario, input,
 risultato atteso/ottenuto e limite residuo, senza chiudere automaticamente R1–R6.
 
-| Area | Base esistente osservata | Verifiche da predisporre/estendere |
-|---|---|---|
-| 1 Unitari | buildDashboardViewModel.test.ts, FinancialAmount.test.tsx | Stato periodo temporaneo/applicato, dataset completo e residuo |
-| 2 Integrazione | Dashboard.test.tsx, test/e2e/dashboard.spec.ts | Sincronizzazione periodo/KPI/grafici e sei moduli |
-| 3 Finanziarie | buildDashboardViewModel.test.ts, Money.test.ts, FinancialAmount.test.tsx | Split, trasferimenti esclusi, annullamenti, segni, valute e importi grandi |
-| 4 Tastiera | test/e2e/app-shell.spec.ts come base shell | Popover completo, griglia, Escape/outside, focus e Menu |
-| 5 Tecnologie assistive | Nessuna prova Home V2 AT dimostrata | Nomi/ruoli/stati, lettura importi e tabella con screen reader reale |
-| 6 Contrasto/focus | tokens.test.ts non certifica contrasto | Temi, stati, bordi funzionali, focus visibile e grafici reali |
-| 7 Responsive/zoom | Playwright config e suite dashboard/shell | 320/768/1024/1440, zoom/reflow, importi e popover senza overflow |
-| 8 Date/periodi | LocalDate.test.ts, financialPeriodPresentation.test.ts e test proiezione | Limiti anno/mese, bisestili, input incompleto, startDay 1/diverso da 1, etichette primaria/secondaria, range e timezone |
-| 9 Chart/totali | Dashboard.test.tsx e proiezione | Barre/Torta stesso dataset, Top 3 + Altre, pareggi/zero/residui |
-| 10 Navigazione | app-shell.spec.ts, transactions.spec.ts, budgets.spec.ts | + fullscreen da ogni superficie, cinque azioni, back e query create |
-| 11 PWA/cache | startup.spec.ts, configurazione PWA | Installazione, update prompt, asset precedenti e ritorno offline |
-| 12 Offline/sync | localHostSync.test.ts, startup.spec.ts | Offline con ledger pronto, errori locali online, retry/conflict/stale/partial |
-| 13 Shared | FinancialAmount.test.tsx, tokens.test.ts, c3-shell-audit.spec.ts | Movimenti/Analisi/altre pagine, API/export e nexoraTokens invariati |
+| Area                   | Base esistente osservata                                                 | Verifiche da predisporre/estendere                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| 1 Unitari              | buildDashboardViewModel.test.ts, FinancialAmount.test.tsx                | Stato periodo temporaneo/applicato, dataset completo e residuo                                                          |
+| 2 Integrazione         | Dashboard.test.tsx, test/e2e/dashboard.spec.ts                           | Sincronizzazione periodo/KPI/grafici e sei moduli                                                                       |
+| 3 Finanziarie          | buildDashboardViewModel.test.ts, Money.test.ts, FinancialAmount.test.tsx | Split, trasferimenti esclusi, annullamenti, segni, valute e importi grandi                                              |
+| 4 Tastiera             | test/e2e/app-shell.spec.ts come base shell                               | Popover completo, griglia, Escape/outside, focus e Menu                                                                 |
+| 5 Tecnologie assistive | Nessuna prova Home V2 AT dimostrata                                      | Nomi/ruoli/stati, lettura importi e tabella con screen reader reale                                                     |
+| 6 Contrasto/focus      | tokens.test.ts non certifica contrasto                                   | Temi, stati, bordi funzionali, focus visibile e grafici reali                                                           |
+| 7 Responsive/zoom      | Playwright config e suite dashboard/shell                                | 320/768/1024/1440, zoom/reflow, importi e popover senza overflow                                                        |
+| 8 Date/periodi         | LocalDate.test.ts, financialPeriodPresentation.test.ts e test proiezione | Limiti anno/mese, bisestili, input incompleto, startDay 1/diverso da 1, etichette primaria/secondaria, range e timezone |
+| 9 Chart/totali         | Dashboard.test.tsx e proiezione                                          | Barre/Torta stesso dataset, Top 3 + Altre, pareggi/zero/residui                                                         |
+| 10 Navigazione         | app-shell.spec.ts, transactions.spec.ts, budgets.spec.ts                 | + fullscreen da ogni superficie, cinque azioni, back e query create                                                     |
+| 11 PWA/cache           | startup.spec.ts, configurazione PWA                                      | Installazione, update prompt, asset precedenti e ritorno offline                                                        |
+| 12 Offline/sync        | localHostSync.test.ts, startup.spec.ts                                   | Offline con ledger pronto, errori locali online, retry/conflict/stale/partial                                           |
+| 13 Shared              | FinancialAmount.test.tsx, tokens.test.ts, c3-shell-audit.spec.ts         | Movimenti/Analisi/altre pagine, API/export e nexoraTokens invariati                                                     |
 
 Percorsi unitari: apps/web/src/dashboard/ per proiezione/Dashboard;
 packages/ui/src/ per FinancialAmount/tokens; apps/web/src/settings/ per preferences
@@ -642,16 +643,16 @@ reale, non soltanto ispezione token. Nessun test eseguito nel Passo 269.
 
 ## Checkpoint, lacune e decisioni utente
 
-| Checkpoint | Evidenza richiesta | Chi/condizione prima di avanzare |
-|---|---|---|
-| CP1 Confini condivisi | Consumer, impatto shell/CSS/export e rollback | Approvazione specifica per ogni intervento cross-surface |
-| CP2 Testabilità R1 | FR/scenari/chiarimenti con precondizioni, input, risultati attesi, fase e verifica; lacune esplicite | Revisione documentale autorizzata prima dell'implementazione pertinente; checklist non chiusa qui |
-| CP3 HOME-007 | Dossier preliminare su fonte completa, totali, residuo, casi attesi e accessibilità progettuale | Approvazione esplicita del mapping prima dell'implementazione; prove sulla nuova UI successive, consolidate in CP8 |
-| CP4 HOME-013 | Dossier preliminare fonti/lifecycle/stale/error/partial e risultati UI attesi; lacune dichiarate | Approvazione esplicita del mapping prima dell'implementazione; prove runtime successive in CP8; Hub disabilitato |
-| CP5 Design system | Valori/alias/coppie, hardcoded, temi, consumer e responsabilità logo/font/cifre tabulari | Approvazione concreta separata; master logo e rendering non certificati qui |
+| Checkpoint             | Evidenza richiesta                                                                                                      | Chi/condizione prima di avanzare                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| CP1 Confini condivisi  | Consumer, impatto shell/CSS/export e rollback                                                                           | Approvazione specifica per ogni intervento cross-surface                                                              |
+| CP2 Testabilità R1     | FR/scenari/chiarimenti con precondizioni, input, risultati attesi, fase e verifica; lacune esplicite                    | Revisione documentale autorizzata prima dell'implementazione pertinente; checklist non chiusa qui                     |
+| CP3 HOME-007           | Dossier preliminare su fonte completa, totali, residuo, casi attesi e accessibilità progettuale                         | Approvazione esplicita del mapping prima dell'implementazione; prove sulla nuova UI successive, consolidate in CP8    |
+| CP4 HOME-013           | Dossier preliminare fonti/lifecycle/stale/error/partial e risultati UI attesi; lacune dichiarate                        | Approvazione esplicita del mapping prima dell'implementazione; prove runtime successive in CP8; Hub disabilitato      |
+| CP5 Design system      | Valori/alias/coppie, hardcoded, temi, consumer e responsabilità logo/font/cifre tabulari                                | Approvazione concreta separata; master logo e rendering non certificati qui                                           |
 | CP6 Periodo/responsive | Contratto proiezione/bounds/etichette e consumer formatter prima dello sviluppo; prove tastiera/AT/viewport nelle slice | Nessuna nuova formula o modifica automatica al formatter; lacune risolte senza cambiare FR; validazione finale in CP8 |
-| CP7 Navigazione | Integrazione Menu, cinque percorsi e impatto desktop/mobile | Approvazione tecnica cross-surface; contratti concettuali già preservati |
-| CP8 Evidenze finali | Matrice regressioni e risultati reali | Revisione prima di chiusura riserve/rilascio; mandato separato |
+| CP7 Navigazione        | Integrazione Menu, cinque percorsi e impatto desktop/mobile                                                             | Approvazione tecnica cross-surface; contratti concettuali già preservati                                              |
+| CP8 Evidenze finali    | Matrice regressioni e risultati reali                                                                                   | Revisione prima di chiusura riserve/rilascio; mandato separato                                                        |
 
 Questioni residue: dettaglio layout/densità dei moduli, soglie responsive e valori
 concreti, integrazione del periodo nelle proiezioni, origine attendibile dei dati

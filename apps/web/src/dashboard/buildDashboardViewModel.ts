@@ -422,8 +422,18 @@ function buildTopCategories(
           : -1,
     );
   if (ranked.length <= 3) return ranked;
-  const remaining = ranked.slice(3).reduce((sum, item) => sum.add(item.amount), Money.zero(currency));
-  return [...ranked.slice(0, 3), { id: "__other__", label: "Altre", amount: remaining, percentageOfExpenses: percentageOfTotal(remaining.amountMinor, total.amountMinor) }];
+  const remaining = ranked
+    .slice(3)
+    .reduce((sum, item) => sum.add(item.amount), Money.zero(currency));
+  return [
+    ...ranked.slice(0, 3),
+    {
+      id: "__other__",
+      label: "Altre",
+      amount: remaining,
+      percentageOfExpenses: percentageOfTotal(remaining.amountMinor, total.amountMinor),
+    },
+  ];
 }
 function buildActivity(
   transactions: readonly Transaction[],

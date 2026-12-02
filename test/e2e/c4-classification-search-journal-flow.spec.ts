@@ -459,7 +459,10 @@ async function navigateToSurface(
   const labels = { accounts: "Conti", categories: "Categorie", tags: "Tag" } as const;
   if (await mobile.isVisible()) {
     await mobile.getByRole("link", { name: "Menu", exact: true }).click();
-    return void (await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: labels[surface], exact: true }).click());
+    return void (await page
+      .getByRole("navigation", { name: "Sezioni Menu" })
+      .getByRole("link", { name: labels[surface], exact: true })
+      .click());
   }
   if (await desktop.isVisible())
     return void (await desktop.getByRole("link", { name: labels[surface], exact: true }).click());

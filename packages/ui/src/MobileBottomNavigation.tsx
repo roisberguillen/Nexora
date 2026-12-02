@@ -12,7 +12,13 @@ const mobileItems: readonly {
   { icon: "profile", label: "Menu", route: "menu" },
 ];
 
-export function MobileBottomNavigation({ activeRoute, onCreate }: { readonly activeRoute: NavigationRoute; readonly onCreate: () => void }) {
+export function MobileBottomNavigation({
+  activeRoute,
+  onCreate,
+}: {
+  readonly activeRoute: NavigationRoute;
+  readonly onCreate: () => void;
+}) {
   return (
     <nav aria-label="Navigazione mobile" className="mobile-bottom-navigation">
       {mobileItems.slice(0, 2).map((item) => (
@@ -26,8 +32,14 @@ export function MobileBottomNavigation({ activeRoute, onCreate }: { readonly act
           <span>{item.label}</span>
         </a>
       ))}
-      <button aria-label="Nuovo movimento" className="mobile-nav-item mobile-nav-create" onClick={onCreate} type="button">
-        <NavIcon name="plus" /><span>Nuovo</span>
+      <button
+        aria-label="Nuovo movimento"
+        className="mobile-nav-item mobile-nav-create"
+        onClick={onCreate}
+        type="button"
+      >
+        <NavIcon name="plus" />
+        <span>Nuovo</span>
       </button>
       {mobileItems.slice(2).map((item) => (
         <a

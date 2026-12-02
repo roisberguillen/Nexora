@@ -24,7 +24,15 @@ describe("TauriSqliteDatabase", () => {
     expect(native.select).toHaveBeenCalledTimes(1);
     expect(native.execute).not.toHaveBeenCalled();
     const statement = native.select.mock.calls[0]![0] as string;
-    for (const table of ["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions"]) {
+    for (const table of [
+      "accounts",
+      "transactions",
+      "transfers",
+      "budgets",
+      "recurring_rules",
+      "loans",
+      "investment_positions",
+    ]) {
       expect(statement).toContain(`FROM ${table}`);
     }
   });

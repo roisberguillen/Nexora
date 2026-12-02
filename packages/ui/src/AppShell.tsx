@@ -132,7 +132,10 @@ export function AppShell({
         <main className="main-content" id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <MobileBottomNavigation activeRoute={activeRoute} onCreate={() => quickActions[0]?.onSelect()} />
+        <MobileBottomNavigation
+          activeRoute={activeRoute}
+          onCreate={() => quickActions[0]?.onSelect()}
+        />
       </div>
       {isMobileNavigationOpen ? (
         <MobileNavigationSheet activeRoute={activeRoute} onClose={closeMobileNavigation} />

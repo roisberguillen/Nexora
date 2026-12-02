@@ -310,13 +310,21 @@ function AppContent({
   useEffect(() => startupBootstrap?.subscribe(setStartupProgress), [startupBootstrap]);
 
   const addDemoData = async (): Promise<void> => {
-    if (ledgerState.status !== "ready" || ledgerState.financialLedgerStatus !== "empty" || !ledgerState.demoSeedAllowed || isSeeding || activeMutations.current !== 0) {
+    if (
+      ledgerState.status !== "ready" ||
+      ledgerState.financialLedgerStatus !== "empty" ||
+      !ledgerState.demoSeedAllowed ||
+      isSeeding ||
+      activeMutations.current !== 0
+    ) {
       return;
     }
 
     activeMutations.current += 1;
     let seedRevision = ++modelRevision.current;
-    setLedgerState((current) => current.status === "ready" ? { ...current, financialLedgerStatus: "unknown" } : current);
+    setLedgerState((current) =>
+      current.status === "ready" ? { ...current, financialLedgerStatus: "unknown" } : current,
+    );
     setIsSeeding(true);
     setDemoError(undefined);
     let seedInProgress = true;
@@ -335,7 +343,9 @@ function AppContent({
       seedRevision = revision;
       const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
       if (revision === modelRevision.current && activeMutations.current === 0) {
-        setLedgerState((current) => current.status === "ready" ? { ...current, ...models } : current);
+        setLedgerState((current) =>
+          current.status === "ready" ? { ...current, ...models } : current,
+        );
       }
       setHasSeedFeedback(true);
       logger.info("persistence.demo-seed", {
@@ -352,11 +362,15 @@ function AppContent({
         storageKind: ledgerState.ledger.storageKind,
       });
       if (seedRevision === modelRevision.current && activeMutations.current === 0) {
-        setDemoError("Impossibile caricare i dati dimostrativi: l'archivio non è vuoto o non è verificabile. I dati esistenti non sono stati sostituiti.");
+        setDemoError(
+          "Impossibile caricare i dati dimostrativi: l'archivio non è vuoto o non è verificabile. I dati esistenti non sono stati sostituiti.",
+        );
         try {
           const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
           if (seedRevision === modelRevision.current && activeMutations.current === 0) {
-            setLedgerState((current) => current.status === "ready" ? { ...current, ...models } : current);
+            setLedgerState((current) =>
+              current.status === "ready" ? { ...current, ...models } : current,
+            );
           }
         } catch {
           // Preserve unknown and the explicit error if a fresh read is not possible.
@@ -373,7 +387,9 @@ function AppContent({
     }
     activeMutations.current += 1;
     ++modelRevision.current;
-    setLedgerState((current) => current.status === "ready" ? { ...current, financialLedgerStatus: "unknown" } : current);
+    setLedgerState((current) =>
+      current.status === "ready" ? { ...current, financialLedgerStatus: "unknown" } : current,
+    );
     let failed = false;
     let operationError: unknown;
     try {
@@ -390,7 +406,9 @@ function AppContent({
         try {
           const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
           if (revision === modelRevision.current && activeMutations.current === 0) {
-            setLedgerState((current) => current.status === "ready" ? { ...current, ...models } : current);
+            setLedgerState((current) =>
+              current.status === "ready" ? { ...current, ...models } : current,
+            );
           }
         } catch {
           // Keep the conservative unknown state and propagate the original mutation error.
@@ -414,7 +432,9 @@ function AppContent({
     const revision = ++modelRevision.current;
     const models = await loadAppModels(ledgerState.ledger, financialMonthStartDay);
     if (revision === modelRevision.current && activeMutations.current === 0) {
-      setLedgerState((current) => (current.status === "ready" ? { ...current, ...models } : current));
+      setLedgerState((current) =>
+        current.status === "ready" ? { ...current, ...models } : current,
+      );
     }
   };
 
@@ -780,8 +800,29 @@ function AppContent({
               route === "menu" ? (
                 <section className="data-panel" aria-labelledby="menu-title">
                   <h1 id="menu-title">Menu</h1>
-                  <div className="form-actions">{quickActions.slice(1).map((action) => <button className="text-action" key={action.label} onClick={action.onSelect} type="button">{action.label}</button>)}</div>
-                  <nav aria-label="Sezioni Menu"><a href="#accounts">Conti</a> · <a href="#budgets">Budget</a> · <a href="#recurring">Ricorrenze</a> · <a href="#loans">Prestiti</a> · <a href="#investments">Investimenti</a> · <a href="#journal">Diario finanziario</a> · <a href="#categories">Categorie</a> · <a href="#tags">Tag</a> · <a href="#imports">Importa</a> · <a href="#exports">Esporta</a> · <a href="#notifications">Notifiche</a> · <a href="#privacy-security">Privacy e sicurezza</a> · <a href="#settings">Impostazioni</a> · <a href="#profile">Profilo</a> · <a href="#backup">Backup</a></nav>
+                  <div className="form-actions">
+                    {quickActions.slice(1).map((action) => (
+                      <button
+                        className="text-action"
+                        key={action.label}
+                        onClick={action.onSelect}
+                        type="button"
+                      >
+                        {action.label}
+                      </button>
+                    ))}
+                  </div>
+                  <nav aria-label="Sezioni Menu">
+                    <a href="#accounts">Conti</a> · <a href="#budgets">Budget</a> ·{" "}
+                    <a href="#recurring">Ricorrenze</a> · <a href="#loans">Prestiti</a> ·{" "}
+                    <a href="#investments">Investimenti</a> ·{" "}
+                    <a href="#journal">Diario finanziario</a> · <a href="#categories">Categorie</a>{" "}
+                    · <a href="#tags">Tag</a> · <a href="#imports">Importa</a> ·{" "}
+                    <a href="#exports">Esporta</a> · <a href="#notifications">Notifiche</a> ·{" "}
+                    <a href="#privacy-security">Privacy e sicurezza</a> ·{" "}
+                    <a href="#settings">Impostazioni</a> · <a href="#profile">Profilo</a> ·{" "}
+                    <a href="#backup">Backup</a>
+                  </nav>
                 </section>
               ) : route === "accounts" ? (
                 <AccountsPage

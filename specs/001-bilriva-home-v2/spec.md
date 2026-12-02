@@ -82,7 +82,7 @@
 - Q: Come deve adattarsi il popover mese/anno quando lo spazio disponibile è insufficiente? → A: B — Usare un ancoraggio adattivo riconoscibile rispetto al selettore, con fallback responsive su viewport strette, senza overflow orizzontale o clipping e preservando raggiungibilità, focus, errori e comandi. Lato, dimensioni, soglie, collision detection e tecnologia di posizionamento restano dettagli tecnici da definire; non è approvato automaticamente un fallback full-screen, full-width, dialog o focus trap.
 - Q: Come devono essere disposti i sei moduli secondari nella Home Bilanciata? → A: B — Usare una griglia responsive su desktop e una colonna verticale ordinata su mobile, mantenendo Budget, Prossime uscite, Debiti, Investimenti, Movimenti recenti e Conti presenti, visibili ed espansi nel flusso della Home. Numero di colonne, breakpoint, ordine puntuale, altezze, densità e spaziature restano da definire senza eliminare funzionalità o sostituire moduli con soli collegamenti.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Comprendere la situazione del mese (Priority: P1)
 
@@ -146,19 +146,19 @@ visualizzato restino coerenti.
    quando attiva `Annulla`, la selezione temporanea viene scartata e il periodo e i dati precedenti
    restano attivi. Nessuna delle due azioni modifica ledger, formule o persistenza.
 5. **Given** una selezione temporanea nel popover, **When** l'utente preme `Escape`, **Then** il
-    popover si chiude, la selezione viene annullata, il periodo attivo e i valori finanziari restano
-    invariati e, nella chiusura da tastiera, il focus torna al trigger.
+   popover si chiude, la selezione viene annullata, il periodo attivo e i valori finanziari restano
+   invariati e, nella chiusura da tastiera, il focus torna al trigger.
 6. **Given** una selezione temporanea nel popover, **When** l'utente esegue un clic o tocco esterno,
-    **Then** il popover si chiude annullando la selezione, il periodo attivo e i valori finanziari
-    restano invariati e il focus segue la destinazione effettivamente scelta senza essere forzato
-    sul trigger.
+   **Then** il popover si chiude annullando la selezione, il periodo attivo e i valori finanziari
+   restano invariati e il focus segue la destinazione effettivamente scelta senza essere forzato
+   sul trigger.
 7. **Given** il popover è aperto, **When** l'utente attiva `Applica` o `Annulla`, **Then** il primo
-    conferma la selezione, aggiorna periodo e contenuti dipendenti e chiude, mentre il secondo scarta
-    la selezione, conserva periodo e contenuti precedenti e chiude; nessuna azione modifica ledger,
-    formule o persistenza.
+   conferma la selezione, aggiorna periodo e contenuti dipendenti e chiude, mentre il secondo scarta
+   la selezione, conserva periodo e contenuti precedenti e chiude; nessuna azione modifica ledger,
+   formule o persistenza.
 8. **Given** il popover è aperto, **When** il focus si sposta senza un clic o tocco esterno,
-    **Then** la sola perdita del focus non applica, annulla o chiude; le frecce fuori dal popover
-    continuano invece ad aggiornare immediatamente il periodo attivo di un mese.
+   **Then** la sola perdita del focus non applica, annulla o chiude; le frecce fuori dal popover
+   continuano invece ad aggiornare immediatamente il periodo attivo di un mese.
 9. **Given** un periodo finanziario con inizio il giorno 1 o con un giorno di inizio personalizzato,
    **When** l'utente consulta l'etichetta del periodo e cambia anno o mese, **Then** per l'inizio al
    giorno 1 viene mostrato soltanto mese e anno, mentre per un inizio diverso dal giorno 1 vengono
@@ -167,184 +167,184 @@ visualizzato restino coerenti.
    correttamente i confini tra anni e i mesi di durata variabile, restare leggibili e accessibili e
    non alterare dati, importi o calcoli.
 10. **Given** una selezione diretta o sequenziale valida, **When** il periodo cambia, **Then** Entrate,
-   Uscite, Risparmi, percentuale, grafico e ogni altro contenuto realmente dipendente dal periodo
-   usano coerentemente il nuovo periodo senza modificare saldi, ledger o formule.
+    Uscite, Risparmi, percentuale, grafico e ogni altro contenuto realmente dipendente dal periodo
+    usano coerentemente il nuovo periodo senza modificare saldi, ledger o formule.
 11. **Given** un periodo futuro o senza movimenti rilevanti verificati, **When** l'utente lo seleziona con una delle due
-   modalità, **Then** la Home consente la navigazione e mostra uno stato vuoto soltanto se il dataset
-   è attendibilmente privo di movimenti pertinenti inclusi da FR-004; dati assenti o non verificabili
-   mostrano lo stato non disponibile senza fabbricare importi o percentuali. La presenza di movimenti
-   `expected` pertinenti non costituisce assenza di dati.
+    modalità, **Then** la Home consente la navigazione e mostra uno stato vuoto soltanto se il dataset
+    è attendibilmente privo di movimenti pertinenti inclusi da FR-004; dati assenti o non verificabili
+    mostrano lo stato non disponibile senza fabbricare importi o percentuali. La presenza di movimenti
+    `expected` pertinenti non costituisce assenza di dati.
 12. **Given** il periodo selezionato non contiene movimenti pertinenti inclusi da FR-004 e il dataset
-   è attendibile, **When** l'utente
-   apre la Home, **Then** Entrate e Uscite sono presentate secondo FR-001, entrambe a `0,00 €`,
-   Risparmi mostra `0,00 €`, la percentuale mostra `Non disponibile` e il grafico è sostituito dal
-   messaggio contestuale "Nessun movimento in questo mese".
+    è attendibile, **When** l'utente
+    apre la Home, **Then** Entrate e Uscite sono presentate secondo FR-001, entrambe a `0,00 €`,
+    Risparmi mostra `0,00 €`, la percentuale mostra `Non disponibile` e il grafico è sostituito dal
+    messaggio contestuale "Nessun movimento in questo mese".
 13. **Given** il periodo selezionato non contiene movimenti pertinenti inclusi da FR-004 e il dataset
-   è attendibile, **When** l'utente
-   cambia periodo o usa un'azione autorizzata, **Then** la navigazione e l'azione restano disponibili
-   senza creare automaticamente movimenti o dati dimostrativi.
+    è attendibile, **When** l'utente
+    cambia periodo o usa un'azione autorizzata, **Then** la navigazione e l'azione restano disponibili
+    senza creare automaticamente movimenti o dati dimostrativi.
 14. **Given** l'utente cambia tipo di grafico o periodo, **When** chiude e riapre l'applicazione,
-   **Then** la Home ripristina i valori predefiniti senza introdurre una nuova persistenza.
+    **Then** la Home ripristina i valori predefiniti senza introdurre una nuova persistenza.
 15. **Given** il periodo contiene al massimo 3 categorie di spesa, **When** l'utente visualizza il
-   grafico, **Then** la Home mostra soltanto le categorie presenti e non crea una voce `Altre` vuota
-   o artificiale.
+    grafico, **Then** la Home mostra soltanto le categorie presenti e non crea una voce `Altre` vuota
+    o artificiale.
 16. **Given** l'applicazione rileva realmente uno stato offline e il ledger locale selezionato è
-   disponibile, **When** l'utente consulta la Home, **Then** mostra l'indicatore accessibile
-   "Offline · Dati locali", mantiene consultabili KPI e grafici sui dati locali e non blocca la
-   navigazione o le azioni autorizzate.
+    disponibile, **When** l'utente consulta la Home, **Then** mostra l'indicatore accessibile
+    "Offline · Dati locali", mantiene consultabili KPI e grafici sui dati locali e non blocca la
+    navigazione o le azioni autorizzate.
 17. **Given** l'applicazione riceve un ritorno verificato allo stato online, **When** la Home viene
-   aggiornata, **Then** l'indicatore offline non è più visibile.
+    aggiornata, **Then** l'indicatore offline non è più visibile.
 18. **Given** Local Hub o la sincronizzazione sono indisponibili ma la connettività Internet non
-   risulta offline, **When** l'utente consulta la Home, **Then** la Home non presenta l'indicatore
-   offline come sostituto dello stato di Local Hub o sincronizzazione.
+    risulta offline, **When** l'utente consulta la Home, **Then** la Home non presenta l'indicatore
+    offline come sostituto dello stato di Local Hub o sincronizzazione.
 19. **Given** l'applicazione dispone di un'indicazione attendibile che alcuni dati necessari sono
-   incompleti, **When** l'utente consulta la Home, **Then** mostra soltanto KPI e valori verificabili,
-   indica come `Non disponibile` quelli non attendibili e presenta un avviso contestuale accessibile
-   e non bloccante.
+    incompleti, **When** l'utente consulta la Home, **Then** mostra soltanto KPI e valori verificabili,
+    indica come `Non disponibile` quelli non attendibili e presenta un avviso contestuale accessibile
+    e non bloccante.
 20. **Given** un dato necessario non è verificabile, **When** la Home costruisce il riepilogo,
-   **Then** non sostituisce il dato con zero, con un valore precedente o con una ricostruzione
-   automatica e non lo presenta come dato corrente.
+    **Then** non sostituisce il dato con zero, con un valore precedente o con una ricostruzione
+    automatica e non lo presenta come dato corrente.
 21. **Given** la Home contiene dati parziali e un'azione già autorizzata è sicura rispetto ai dati
-   verificabili, **When** l'utente la usa, **Then** l'azione resta disponibile senza cambiare ledger,
-   backend, archivio selezionato o formule finanziarie.
+    verificabili, **When** l'utente la usa, **Then** l'azione resta disponibile senza cambiare ledger,
+    backend, archivio selezionato o formule finanziarie.
 22. **Given** la Home è consultata in Light o Dark, **When** l’utente legge importi, percentuali,
-   stati e controlli, **Then** la gerarchia visiva resta guidata da tipografia, allineamento e
-   spaziatura, le superfici restano essenziali, le tre famiglie cromatiche sono usate in modo
-   controllato e nessuna informazione dipende soltanto dal colore.
- 23. **Given** il popover è aperto, **When** l'utente inserisce un anno nel campo numerico, **Then**
-     può raggiungere direttamente l'anno scelto senza attraversare sequenzialmente gli anni intermedi
-     e vede tutti i dodici mesi disponibili per quell'anno.
+    stati e controlli, **Then** la gerarchia visiva resta guidata da tipografia, allineamento e
+    spaziatura, le superfici restano essenziali, le tre famiglie cromatiche sono usate in modo
+    controllato e nessuna informazione dipende soltanto dal colore.
+23. **Given** il popover è aperto, **When** l'utente inserisce un anno nel campo numerico, **Then**
+    può raggiungere direttamente l'anno scelto senza attraversare sequenzialmente gli anni intermedi
+    e vede tutti i dodici mesi disponibili per quell'anno.
 24. **Given** un mese e un anno sono selezionati nel popover, **When** l'utente modifica la scelta,
     **Then** mese e anno temporaneamente selezionati sono distinguibili dal periodo attivo, nessun KPI
     o grafico cambia prima di `Applica`, e `Applica` o `Annulla` mantengono rispettivamente i
     comportamenti approvati.
- 25. **Given** il popover è aperto, **When** l'utente digita un anno diverso nel campo numerico,
-     **Then** cambia soltanto l'anno della selezione temporanea, senza aggiornare il periodo attivo,
-     i KPI, il grafico o altri contenuti della Home prima di `Applica`.
- 26. **Given** un anno è presente nella selezione temporanea, **When** l'utente sceglie un mese dalla
-      griglia con Invio o Spazio, **Then** il mese focalizzato diventa il mese della selezione
-      temporanea, tutti i dodici mesi restano disponibili e non è richiesta la scelta di un giorno.
- 27. **Given** il campo contiene un valore vuoto, parziale, non numerico o non supportato,
-      **When** l'utente tenta di confermare la selezione, **Then** `Applica` resta disponibile, il
-      popover resta aperto, il periodo attivo e i relativi dati restano invariati, il focus raggiunge il
-      primo controllo responsabile e il messaggio contestuale è associato a quel controllo e annunciabile;
-      la selezione non viene applicata e non sono introdotte correzioni o range arbitrari.
- 28. **Given** campo anno e mese contengono una combinazione valida secondo il dominio,
-     **When** l'utente attiva `Applica`, **Then** il periodo selezionato diventa attivo e i contenuti
-      dipendenti si aggiornano coerentemente e il popover si chiude, senza modificare ledger, formule o
-      persistenza.
- 29. **Given** l'utente ha modificato temporaneamente mese o anno, **When** non attiva `Applica`,
-     **Then** il periodo attivo, i KPI, il grafico e gli altri dati restano quelli precedenti fino a
-     `Annulla`, `Escape`, clic/tocco esterno o conferma esplicita.
- 30. **Given** il valore è valido e identifica un periodo futuro o privo di dati, **When** l'utente
-     attiva `Applica`, **Then** la Home consente la navigazione e mostra lo stato vuoto o non
-     disponibile previsto, senza fabbricare importi, percentuali o movimenti.
- 31. **Given** l'utente sta digitando un anno, **When** il valore è ancora parziale, **Then** la
-     digitazione può proseguire senza un errore definitivo prematuro e il periodo attivo, i KPI e il
-     grafico restano invariati.
- 32. **Given** il campo anno è vuoto prima della conferma, **When** l'utente non ha ancora completato
-     la selezione, **Then** il campo resta correggibile, la selezione rimane temporanea e nessun dato
-     della Home cambia.
- 33. **Given** il campo riceve caratteri non numerici o una rappresentazione non interpretabile,
-     **When** l'utente tenta di completare o applicare la selezione, **Then** il periodo non viene
-      applicato, il popover resta aperto, viene mostrato un messaggio contestuale accessibile, non viene
-      corretto automaticamente e il periodo precedente resta attivo.
- 34. **Given** l'anno e il mese formano una chiave sintatticamente plausibile ma non supportata dai
-     contratti del dominio, **When** l'utente attiva `Applica`, **Then** la selezione viene rifiutata
-      con un messaggio contestuale accessibile, il popover resta aperto e i dati precedenti restano
-      visibili.
- 35. **Given** la coppia mese/anno non è valida o supportata, **When** l'utente tenta `Applica`,
-      **Then** il popover resta aperto e nessun KPI, grafico, etichetta del periodo attivo o dato
-      persistito cambia; l'utente può correggere il valore e ritentare senza riaprire il popover.
-  36. **Given** una validazione fallisce, **When** l'utente corregge il valore secondo i contratti del
-      dominio e completa una selezione valida, **Then** il focus resta utilizzabile per la correzione,
-      `Applica` può confermare il periodo, il popover si chiude e i contenuti dipendenti si aggiornano
-      coerentemente senza modificare ledger o formule.
- 37. **Given** il campo contiene un valore incompleto o non valido, **When** l'utente continua a
-     digitare o lo corregge, **Then** il controllo non sostituisce, arrotonda, completa o normalizza
-     automaticamente il valore inserito.
- 38. **Given** un errore di validazione è mostrato, **When** l'utente usa tastiera o tecnologia
-     assistiva, **Then** il messaggio è associato al campo, comprensibile senza il solo colore e la
-     selezione resta correggibile senza perdere il periodo attivo.
-  39. **Given** l'errore riguarda un controllo correggibile diverso dall'anno, **When** l'utente attiva
-      `Applica`, **Then** il focus raggiunge il primo controllo responsabile secondo l'ordine logico di
-      lettura e non viene spostato indiscriminatamente sul campo anno; il popover resta aperto e il
-      periodo attivo e i dati finanziari restano invariati.
-  40. **Given** la Home ha un periodo attivo e il popover mese/anno è chiuso, **When** l'utente lo apre,
-      **Then** il focus entra nella griglia dei dodici mesi e raggiunge il mese del periodo attivo;
-      il campo anno resta raggiungibile con tastiera e tocco, mentre periodo attivo, KPI, grafico e altri
-      dati restano invariati e il mese focalizzato non viene selezionato automaticamente soltanto per il
-      fatto di ricevere il focus.
-  41. **Given** il focus è su un mese della griglia, **When** l'utente usa una freccia della tastiera,
-      **Then** cambia soltanto il mese focalizzato, senza modificare la selezione temporanea, il periodo
-      attivo, KPI o grafico; **When** usa Invio o Spazio, **Then** il mese focalizzato diventa la selezione
-      temporanea senza modificare il periodo attivo, che cambia soltanto dopo `Applica` valido.
-  42. **Given** lo spazio disponibile consente una griglia leggibile, **When** l'utente apre il popover,
-      **Then** vede tutti i dodici mesi in quattro colonne e tre righe; **When** quattro colonne non
-      garantiscono leggibilità, **Then** la griglia passa a tre colonne e quattro righe senza nascondere
-      mesi, introdurre overflow orizzontale o modificare focus, selezione temporanea, periodo attivo o dati.
-  43. **Given** il focus è su una cella non all'estremità di una riga, **When** l'utente preme Destra o
-      Sinistra, **Then** il focus passa soltanto alla cella adiacente della stessa riga; alla prima o
-      ultima colonna resta sulla cella corrente e non passa automaticamente a un'altra riga.
-  44. **Given** il focus è su una cella con una riga adiacente corrispondente, **When** l'utente preme
-      Su o Giù, **Then** il focus passa soltanto alla cella corrispondente della riga adiacente; alla
-      prima o ultima riga resta sulla cella corrente e non effettua avvolgimento.
-  45. **Given** la griglia è visualizzata a quattro o tre colonne, **When** l'utente usa una freccia,
-      **Then** la navigazione segue le righe e colonne della disposizione corrente, senza cambiare
-      selezione temporanea, periodo attivo, KPI o grafico.
-  46. **Given** l'utente ha spostato il focus con le frecce, **When** preme Invio o Spazio e poi `Applica`,
-      **Then** il mese focalizzato diventa temporaneamente selezionato e soltanto `Applica` valido
-      aggiorna il periodo attivo; il movimento del focus da solo non seleziona né aggiorna la Home.
-  47. **Given** il popover è aperto e il focus entra nella griglia dei dodici mesi, **When** l'utente
-      usa Tab o Shift+Tab, **Then** un solo mese è raggiungibile dalla sequenza di tabulazione in quel
-      momento, Tab esce verso il controllo logico successivo e Shift+Tab torna al controllo precedente
-      senza attraversare gli altri mesi.
-  48. **Given** la griglia è visualizzata nel layout quattro colonne per tre righe oppure tre colonne
-      per quattro righe, **When** l'utente naviga con la sola tastiera, **Then** il focus resta visibile
-      e identificabile, le frecce muovono il focus internamente, Invio/Spazio selezionano temporaneamente,
-      il campo anno e `Applica`/`Annulla` restano raggiungibili e la sequenza Tab non intrappola il focus;
-      non è richiesto attraversare tutti i dodici mesi.
-  49. **Given** il popover resta aperto e l'utente ha spostato il focus dalla griglia a un altro controllo
-      con Tab o Shift+Tab, **When** rientra nella griglia, **Then** il focus torna sull'ultimo mese
-      focalizzato nella stessa apertura; la selezione temporanea, il periodo attivo, KPI e grafici restano
-      invariati, anche se il mese focalizzato è diverso da quello temporaneamente selezionato.
-  50. **Given** il popover è stato chiuso senza conferma, **When** l'utente lo riapre, **Then** il focus
-      riparte dal mese del periodo attivo in quel momento e non dall'ultimo mese focalizzato nella precedente
-      apertura; il comportamento è identico nelle disposizioni 4×3 e 3×4 e non usa persistenza esterna.
-  51. **Given** il focus è su un mese intermedio della griglia, **When** l'utente preme Home o End,
-      **Then** Home porta il focus soltanto su Gennaio ed End soltanto su Dicembre dell'anno temporaneo,
-      senza modificare selezione temporanea, anno, periodo attivo, KPI o grafico.
-  52. **Given** il focus è già su Gennaio o Dicembre, **When** l'utente preme rispettivamente Home o End,
-      **Then** il focus resta sullo stesso mese senza effetti aggiuntivi; il comportamento è identico nelle
-      griglie 4×3 e 3×4 e, dopo Tab/Shift+Tab, il rientro torna sull'ultimo mese focalizzato.
-  53. **Given** Home o End ha spostato il focus, **When** l'utente preme Invio o Spazio,
-      **Then** soltanto il mese focalizzato diventa la selezione temporanea; il periodo attivo, KPI e grafico
-      restano invariati fino ad `Applica` valido.
-  54. **Given** il popover mostra la griglia dei mesi, **When** l'utente la esplora con tecnologia
-      assistiva, **Then** incontra dodici pulsanti nativi con nomi accessibili dei mesi, un solo punto Tab
-      e uno stato temporaneamente selezionato distinguibile dal focus senza dipendere dal solo colore.
-  55. **Given** un mese riceve il focus, **When** l'utente preme Invio o Spazio, **Then** il comportamento
-      nativo del pulsante seleziona soltanto il mese temporaneo; il periodo attivo, KPI e grafici non cambiano
-      prima di `Applica` valido.
-  56. **Given** la griglia passa da 4×3 a 3×4 o viceversa, **When** l'utente conserva il focus o rientra
-      nella griglia, **Then** restano invariati mese focalizzato, mese temporaneo, anno temporaneo e periodo
-      attivo, senza clipping o overflow orizzontale.
-  57. **Given** un mese è focalizzato o temporaneamente selezionato, **When** l'utente usa una tecnologia
-      assistiva, **Then** il pulsante conserva un nome accessibile stabile che identifica il mese e lo
-      stato temporaneamente selezionato è comunicato separatamente dal focus e dal periodo attivo.
-  58. **Given** la griglia è usata con pulsanti nativi, **When** l'utente seleziona un mese con Invio o
-      Spazio, **Then** la comunicazione dello stato resta compatibile con il ruolo del pulsante e non
-      richiede `aria-selected` o un attributo ARIA definitivo scelto in anticipo; la Home, i KPI e i
-      grafici restano invariati fino ad `Applica` valido.
-  59. **Given** lo spazio disponibile cambia tra viewport approvate, **When** le etichette dei mesi
-      vengono adattate, **Then** il nome accessibile completo e stabile in italiano resta invariato,
-      l'etichetta visiva usa il nome completo quando possibile oppure un'abbreviazione comprensibile,
-      tutti i dodici mesi restano visibili e focus, selezione temporanea e periodo attivo mantengono
-      il loro significato senza clipping o sovrapposizioni.
-  60. **Given** il popover è aperto vicino al selettore della Home, **When** lo spazio non consente una
-      presentazione leggibile, **Then** la posizione o la presentazione si adatta mantenendo riconoscibile
-      il rapporto con il selettore, senza overflow orizzontale o clipping e mantenendo raggiungibili
-      griglia, campo anno, messaggi di errore, `Applica` e `Annulla`.
+25. **Given** il popover è aperto, **When** l'utente digita un anno diverso nel campo numerico,
+    **Then** cambia soltanto l'anno della selezione temporanea, senza aggiornare il periodo attivo,
+    i KPI, il grafico o altri contenuti della Home prima di `Applica`.
+26. **Given** un anno è presente nella selezione temporanea, **When** l'utente sceglie un mese dalla
+    griglia con Invio o Spazio, **Then** il mese focalizzato diventa il mese della selezione
+    temporanea, tutti i dodici mesi restano disponibili e non è richiesta la scelta di un giorno.
+27. **Given** il campo contiene un valore vuoto, parziale, non numerico o non supportato,
+    **When** l'utente tenta di confermare la selezione, **Then** `Applica` resta disponibile, il
+    popover resta aperto, il periodo attivo e i relativi dati restano invariati, il focus raggiunge il
+    primo controllo responsabile e il messaggio contestuale è associato a quel controllo e annunciabile;
+    la selezione non viene applicata e non sono introdotte correzioni o range arbitrari.
+28. **Given** campo anno e mese contengono una combinazione valida secondo il dominio,
+    **When** l'utente attiva `Applica`, **Then** il periodo selezionato diventa attivo e i contenuti
+    dipendenti si aggiornano coerentemente e il popover si chiude, senza modificare ledger, formule o
+    persistenza.
+29. **Given** l'utente ha modificato temporaneamente mese o anno, **When** non attiva `Applica`,
+    **Then** il periodo attivo, i KPI, il grafico e gli altri dati restano quelli precedenti fino a
+    `Annulla`, `Escape`, clic/tocco esterno o conferma esplicita.
+30. **Given** il valore è valido e identifica un periodo futuro o privo di dati, **When** l'utente
+    attiva `Applica`, **Then** la Home consente la navigazione e mostra lo stato vuoto o non
+    disponibile previsto, senza fabbricare importi, percentuali o movimenti.
+31. **Given** l'utente sta digitando un anno, **When** il valore è ancora parziale, **Then** la
+    digitazione può proseguire senza un errore definitivo prematuro e il periodo attivo, i KPI e il
+    grafico restano invariati.
+32. **Given** il campo anno è vuoto prima della conferma, **When** l'utente non ha ancora completato
+    la selezione, **Then** il campo resta correggibile, la selezione rimane temporanea e nessun dato
+    della Home cambia.
+33. **Given** il campo riceve caratteri non numerici o una rappresentazione non interpretabile,
+    **When** l'utente tenta di completare o applicare la selezione, **Then** il periodo non viene
+    applicato, il popover resta aperto, viene mostrato un messaggio contestuale accessibile, non viene
+    corretto automaticamente e il periodo precedente resta attivo.
+34. **Given** l'anno e il mese formano una chiave sintatticamente plausibile ma non supportata dai
+    contratti del dominio, **When** l'utente attiva `Applica`, **Then** la selezione viene rifiutata
+    con un messaggio contestuale accessibile, il popover resta aperto e i dati precedenti restano
+    visibili.
+35. **Given** la coppia mese/anno non è valida o supportata, **When** l'utente tenta `Applica`,
+    **Then** il popover resta aperto e nessun KPI, grafico, etichetta del periodo attivo o dato
+    persistito cambia; l'utente può correggere il valore e ritentare senza riaprire il popover.
+36. **Given** una validazione fallisce, **When** l'utente corregge il valore secondo i contratti del
+    dominio e completa una selezione valida, **Then** il focus resta utilizzabile per la correzione,
+    `Applica` può confermare il periodo, il popover si chiude e i contenuti dipendenti si aggiornano
+    coerentemente senza modificare ledger o formule.
+37. **Given** il campo contiene un valore incompleto o non valido, **When** l'utente continua a
+    digitare o lo corregge, **Then** il controllo non sostituisce, arrotonda, completa o normalizza
+    automaticamente il valore inserito.
+38. **Given** un errore di validazione è mostrato, **When** l'utente usa tastiera o tecnologia
+    assistiva, **Then** il messaggio è associato al campo, comprensibile senza il solo colore e la
+    selezione resta correggibile senza perdere il periodo attivo.
+39. **Given** l'errore riguarda un controllo correggibile diverso dall'anno, **When** l'utente attiva
+    `Applica`, **Then** il focus raggiunge il primo controllo responsabile secondo l'ordine logico di
+    lettura e non viene spostato indiscriminatamente sul campo anno; il popover resta aperto e il
+    periodo attivo e i dati finanziari restano invariati.
+40. **Given** la Home ha un periodo attivo e il popover mese/anno è chiuso, **When** l'utente lo apre,
+    **Then** il focus entra nella griglia dei dodici mesi e raggiunge il mese del periodo attivo;
+    il campo anno resta raggiungibile con tastiera e tocco, mentre periodo attivo, KPI, grafico e altri
+    dati restano invariati e il mese focalizzato non viene selezionato automaticamente soltanto per il
+    fatto di ricevere il focus.
+41. **Given** il focus è su un mese della griglia, **When** l'utente usa una freccia della tastiera,
+    **Then** cambia soltanto il mese focalizzato, senza modificare la selezione temporanea, il periodo
+    attivo, KPI o grafico; **When** usa Invio o Spazio, **Then** il mese focalizzato diventa la selezione
+    temporanea senza modificare il periodo attivo, che cambia soltanto dopo `Applica` valido.
+42. **Given** lo spazio disponibile consente una griglia leggibile, **When** l'utente apre il popover,
+    **Then** vede tutti i dodici mesi in quattro colonne e tre righe; **When** quattro colonne non
+    garantiscono leggibilità, **Then** la griglia passa a tre colonne e quattro righe senza nascondere
+    mesi, introdurre overflow orizzontale o modificare focus, selezione temporanea, periodo attivo o dati.
+43. **Given** il focus è su una cella non all'estremità di una riga, **When** l'utente preme Destra o
+    Sinistra, **Then** il focus passa soltanto alla cella adiacente della stessa riga; alla prima o
+    ultima colonna resta sulla cella corrente e non passa automaticamente a un'altra riga.
+44. **Given** il focus è su una cella con una riga adiacente corrispondente, **When** l'utente preme
+    Su o Giù, **Then** il focus passa soltanto alla cella corrispondente della riga adiacente; alla
+    prima o ultima riga resta sulla cella corrente e non effettua avvolgimento.
+45. **Given** la griglia è visualizzata a quattro o tre colonne, **When** l'utente usa una freccia,
+    **Then** la navigazione segue le righe e colonne della disposizione corrente, senza cambiare
+    selezione temporanea, periodo attivo, KPI o grafico.
+46. **Given** l'utente ha spostato il focus con le frecce, **When** preme Invio o Spazio e poi `Applica`,
+    **Then** il mese focalizzato diventa temporaneamente selezionato e soltanto `Applica` valido
+    aggiorna il periodo attivo; il movimento del focus da solo non seleziona né aggiorna la Home.
+47. **Given** il popover è aperto e il focus entra nella griglia dei dodici mesi, **When** l'utente
+    usa Tab o Shift+Tab, **Then** un solo mese è raggiungibile dalla sequenza di tabulazione in quel
+    momento, Tab esce verso il controllo logico successivo e Shift+Tab torna al controllo precedente
+    senza attraversare gli altri mesi.
+48. **Given** la griglia è visualizzata nel layout quattro colonne per tre righe oppure tre colonne
+    per quattro righe, **When** l'utente naviga con la sola tastiera, **Then** il focus resta visibile
+    e identificabile, le frecce muovono il focus internamente, Invio/Spazio selezionano temporaneamente,
+    il campo anno e `Applica`/`Annulla` restano raggiungibili e la sequenza Tab non intrappola il focus;
+    non è richiesto attraversare tutti i dodici mesi.
+49. **Given** il popover resta aperto e l'utente ha spostato il focus dalla griglia a un altro controllo
+    con Tab o Shift+Tab, **When** rientra nella griglia, **Then** il focus torna sull'ultimo mese
+    focalizzato nella stessa apertura; la selezione temporanea, il periodo attivo, KPI e grafici restano
+    invariati, anche se il mese focalizzato è diverso da quello temporaneamente selezionato.
+50. **Given** il popover è stato chiuso senza conferma, **When** l'utente lo riapre, **Then** il focus
+    riparte dal mese del periodo attivo in quel momento e non dall'ultimo mese focalizzato nella precedente
+    apertura; il comportamento è identico nelle disposizioni 4×3 e 3×4 e non usa persistenza esterna.
+51. **Given** il focus è su un mese intermedio della griglia, **When** l'utente preme Home o End,
+    **Then** Home porta il focus soltanto su Gennaio ed End soltanto su Dicembre dell'anno temporaneo,
+    senza modificare selezione temporanea, anno, periodo attivo, KPI o grafico.
+52. **Given** il focus è già su Gennaio o Dicembre, **When** l'utente preme rispettivamente Home o End,
+    **Then** il focus resta sullo stesso mese senza effetti aggiuntivi; il comportamento è identico nelle
+    griglie 4×3 e 3×4 e, dopo Tab/Shift+Tab, il rientro torna sull'ultimo mese focalizzato.
+53. **Given** Home o End ha spostato il focus, **When** l'utente preme Invio o Spazio,
+    **Then** soltanto il mese focalizzato diventa la selezione temporanea; il periodo attivo, KPI e grafico
+    restano invariati fino ad `Applica` valido.
+54. **Given** il popover mostra la griglia dei mesi, **When** l'utente la esplora con tecnologia
+    assistiva, **Then** incontra dodici pulsanti nativi con nomi accessibili dei mesi, un solo punto Tab
+    e uno stato temporaneamente selezionato distinguibile dal focus senza dipendere dal solo colore.
+55. **Given** un mese riceve il focus, **When** l'utente preme Invio o Spazio, **Then** il comportamento
+    nativo del pulsante seleziona soltanto il mese temporaneo; il periodo attivo, KPI e grafici non cambiano
+    prima di `Applica` valido.
+56. **Given** la griglia passa da 4×3 a 3×4 o viceversa, **When** l'utente conserva il focus o rientra
+    nella griglia, **Then** restano invariati mese focalizzato, mese temporaneo, anno temporaneo e periodo
+    attivo, senza clipping o overflow orizzontale.
+57. **Given** un mese è focalizzato o temporaneamente selezionato, **When** l'utente usa una tecnologia
+    assistiva, **Then** il pulsante conserva un nome accessibile stabile che identifica il mese e lo
+    stato temporaneamente selezionato è comunicato separatamente dal focus e dal periodo attivo.
+58. **Given** la griglia è usata con pulsanti nativi, **When** l'utente seleziona un mese con Invio o
+    Spazio, **Then** la comunicazione dello stato resta compatibile con il ruolo del pulsante e non
+    richiede `aria-selected` o un attributo ARIA definitivo scelto in anticipo; la Home, i KPI e i
+    grafici restano invariati fino ad `Applica` valido.
+59. **Given** lo spazio disponibile cambia tra viewport approvate, **When** le etichette dei mesi
+    vengono adattate, **Then** il nome accessibile completo e stabile in italiano resta invariato,
+    l'etichetta visiva usa il nome completo quando possibile oppure un'abbreviazione comprensibile,
+    tutti i dodici mesi restano visibili e focus, selezione temporanea e periodo attivo mantengono
+    il loro significato senza clipping o sovrapposizioni.
+60. **Given** il popover è aperto vicino al selettore della Home, **When** lo spazio non consente una
+    presentazione leggibile, **Then** la posizione o la presentazione si adatta mantenendo riconoscibile
+    il rapporto con il selettore, senza overflow orizzontale o clipping e mantenendo raggiungibili
+    griglia, campo anno, messaggi di errore, `Applica` e `Annulla`.
 
 ---
 
@@ -419,69 +419,69 @@ e alternative testuali ai grafici.
    tabella equivalente accessibile e, per la Torta, separa visibilmente i segmenti adiacenti senza
    affidare la distinzione al solo colore o alla sola posizione.
 9. **Given** la Home mostra importi, percentuali o colonne numeriche, **When** l'utente la consulta
-    in Light, Dark, a 320 px o con zoom 200%, **Then** Inter Variable è usato per UI, testi, etichette,
-    messaggi e percentuali, JetBrains Mono Variable soltanto per importi e colonne che richiedono
-    allineamento, le percentuali usano cifre tabulari e segno, separatori, valuta e formattazione
-    `it-IT` restano quelli del dominio; Entrate e Uscite sono affiancate quando lo spazio è
-    sufficiente e passano verticalmente nell'ordine Entrate, Uscite quando necessario, senza
-    overflow o troncamento.
+   in Light, Dark, a 320 px o con zoom 200%, **Then** Inter Variable è usato per UI, testi, etichette,
+   messaggi e percentuali, JetBrains Mono Variable soltanto per importi e colonne che richiedono
+   allineamento, le percentuali usano cifre tabulari e segno, separatori, valuta e formattazione
+   `it-IT` restano quelli del dominio; Entrate e Uscite sono affiancate quando lo spazio è
+   sufficiente e passano verticalmente nell'ordine Entrate, Uscite quando necessario, senza
+   overflow o troncamento.
 10. **Given** la scala tipografica Balanced è applicata come riferimento documentale, **When** la
-     Home viene verificata a 320, 375, 390, 768, 1024 e 1440 px, con zoom 200%, testo grande,
-     Light/Dark/automatico e importi o percentuali di lunghezza variabile, **Then** la gerarchia
-     resta leggibile, Entrate e Uscite sono affiancate quando lo spazio lo consente e passano
-     verticalmente nell'ordine Entrate, Uscite quando necessario, Risparmi resta prominente, nessun
-     importo è troncato o occultato e non compare overflow orizzontale.
+    Home viene verificata a 320, 375, 390, 768, 1024 e 1440 px, con zoom 200%, testo grande,
+    Light/Dark/automatico e importi o percentuali di lunghezza variabile, **Then** la gerarchia
+    resta leggibile, Entrate e Uscite sono affiancate quando lo spazio lo consente e passano
+    verticalmente nell'ordine Entrate, Uscite quando necessario, Risparmi resta prominente, nessun
+    importo è troncato o occultato e non compare overflow orizzontale.
 11. **Given** la Home è visualizzata su mobile, tablet o desktop, **When** vengono applicati gli
-     intervalli di gutter, gap e padding del riferimento Balanced Layout, **Then** la gerarchia
-     Entrate, Uscite e Risparmi resta leggibile e accessibile, le superfici mantengono una densità
-     sobria, il reflow segue FR-001 e nessun importo viene troncato, occultato o alterato. La
-     verifica deve includere Light, Dark, testo grande, zoom 200%, tastiera e tecnologia assistiva.
-     La verifica deve includere tastiera, focus, tecnologia assistiva, font caricati, fallback,
-     `font-display`, CLS, caching PWA e prima apertura offline, senza considerare tali esiti già
-     superati.
+    intervalli di gutter, gap e padding del riferimento Balanced Layout, **Then** la gerarchia
+    Entrate, Uscite e Risparmi resta leggibile e accessibile, le superfici mantengono una densità
+    sobria, il reflow segue FR-001 e nessun importo viene troncato, occultato o alterato. La
+    verifica deve includere Light, Dark, testo grande, zoom 200%, tastiera e tecnologia assistiva.
+    La verifica deve includere tastiera, focus, tecnologia assistiva, font caricati, fallback,
+    `font-display`, CLS, caching PWA e prima apertura offline, senza considerare tali esiti già
+    superati.
 12. **Given** la Home è visualizzata su mobile, tablet o desktop, **When** il layout applica il
-     reflow o lo scorrimento verticale, **Then** restano presenti e visibili Budget, Prossime uscite,
-     Debiti, Investimenti, Movimenti recenti e Conti, oltre alle sezioni primarie, senza che un
-     modulo secondario scompaia, venga sostituito da un solo collegamento o venga collocato in un
-     pannello espandibile non approvato. La verifica deve distinguere presenza documentale,
-     raggiungibilità, ordine di lettura e leggibilità a 320 px, tablet e desktop; non implica che
-     tali test siano già stati eseguiti.
+    reflow o lo scorrimento verticale, **Then** restano presenti e visibili Budget, Prossime uscite,
+    Debiti, Investimenti, Movimenti recenti e Conti, oltre alle sezioni primarie, senza che un
+    modulo secondario scompaia, venga sostituito da un solo collegamento o venga collocato in un
+    pannello espandibile non approvato. La verifica deve distinguere presenza documentale,
+    raggiungibilità, ordine di lettura e leggibilità a 320 px, tablet e desktop; non implica che
+    tali test siano già stati eseguiti.
 13. **Given** la Home è visualizzata su mobile, tablet o desktop, **When** l'utente raggiunge
-     l'intestazione della pagina, **Then** trova il selettore del periodo prima dei KPI, identifica
-     chiaramente il mese selezionato, raggiunge le frecce con nomi accessibili e focus visibile,
-     raggiunge il popover di selezione diretta da tastiera e comprende quale controllo è attivo.
-     Il focus iniziale entra nel controllo, la chiusura da tastiera torna al trigger e il clic esterno
-     non forza il focus sul trigger. Quando modifica mese o anno, distingue accessibilmente il periodo
-     attivo dalla selezione temporanea e comprende i comandi `Applica` e `Annulla`; questo scenario verifica collocazione
-     e accessibilità del controllo combinato, mentre il cambio periodo resta verificato separatamente
-     nella User Story 2. I dodici mesi devono essere raggiungibili con tastiera e tecnologia
-       assistiva, senza clipping o overflow nei viewport approvati. All'apertura, il focus deve entrare
-      nella griglia e raggiungere il mese del periodo attivo, mentre il campo anno deve restare
-      raggiungibile con tastiera e tocco. Il campo anno deve avere un nome accessibile e un feedback di
-       validità percepibile senza imporre uno specifico pattern ARIA; le frecce devono muovere il solo
-        focus e Invio o Spazio devono rendere riconoscibile la selezione temporanea senza dipendere dal
-        solo colore. Le frecce devono seguire la disposizione corrente, fermarsi ai bordi senza
-         avvolgimento e non intrappolare il focus. La griglia deve esporre un solo punto Tab e, dopo
-         un'uscita temporanea, deve rendere prevedibile il rientro sull'ultimo mese focalizzato;
-         Tab/Shift+Tab devono consentire uscita e ingresso nella sequenza prevista, mentre il campo anno
-     e `Applica`/`Annulla` restano raggiungibili. I dodici mesi devono essere esposti come pulsanti
-     nativi con nomi accessibili stabili; la semantica dello stato temporaneamente selezionato deve
-     essere comunicata separatamente dal focus e verificata con tecnologia assistiva, senza assumere
-     un attributo ARIA definitivo. Home ed End devono avere nomi accessibili e spostare soltanto il focus,
-         senza dipendere dal solo colore. La griglia deve restare leggibile e completa sia a
-        quattro colonne sia a tre colonne, senza clipping o overflow orizzontale; la
-      verifica include tastiera, zoom 200%, testo grande e viewport da 320 px a desktop.
- 14. **Given** l'anno è vuoto, parziale, non interpretabile o non supportato, **When** l'utente prova
-      a confermare con tastiera o tecnologia assistiva, **Then** `Applica` resta disponibile per il
-      tentativo, il feedback contestuale è associato al campo, non dipende dal solo colore, il popover
-      resta aperto, il focus raggiunge il controllo responsabile, il messaggio è annunciabile e il
-      periodo attivo non cambia; la verifica include focus visibile, tastiera, zoom 200%, testo grande
-      e viewport da 320 px a desktop, senza presupporre uno specifico tipo HTML o pattern ARIA.
-  15. **Given** la Home Bilanciata è visualizzata su desktop o mobile, **When** l'utente percorre il
-      contenuto con vista, tastiera o tecnologia assistiva, **Then** Budget, Prossime uscite, Debiti,
-      Investimenti, Movimenti recenti e Conti restano presenti, visibili ed espansi nel flusso; i moduli
-      usano una griglia responsive su desktop e una colonna verticale ordinata su mobile, senza essere
-      sostituiti da soli collegamenti o nascosti dietro pannelli non approvati.
+    l'intestazione della pagina, **Then** trova il selettore del periodo prima dei KPI, identifica
+    chiaramente il mese selezionato, raggiunge le frecce con nomi accessibili e focus visibile,
+    raggiunge il popover di selezione diretta da tastiera e comprende quale controllo è attivo.
+    Il focus iniziale entra nel controllo, la chiusura da tastiera torna al trigger e il clic esterno
+    non forza il focus sul trigger. Quando modifica mese o anno, distingue accessibilmente il periodo
+    attivo dalla selezione temporanea e comprende i comandi `Applica` e `Annulla`; questo scenario verifica collocazione
+    e accessibilità del controllo combinato, mentre il cambio periodo resta verificato separatamente
+    nella User Story 2. I dodici mesi devono essere raggiungibili con tastiera e tecnologia
+    assistiva, senza clipping o overflow nei viewport approvati. All'apertura, il focus deve entrare
+    nella griglia e raggiungere il mese del periodo attivo, mentre il campo anno deve restare
+    raggiungibile con tastiera e tocco. Il campo anno deve avere un nome accessibile e un feedback di
+    validità percepibile senza imporre uno specifico pattern ARIA; le frecce devono muovere il solo
+    focus e Invio o Spazio devono rendere riconoscibile la selezione temporanea senza dipendere dal
+    solo colore. Le frecce devono seguire la disposizione corrente, fermarsi ai bordi senza
+    avvolgimento e non intrappolare il focus. La griglia deve esporre un solo punto Tab e, dopo
+    un'uscita temporanea, deve rendere prevedibile il rientro sull'ultimo mese focalizzato;
+    Tab/Shift+Tab devono consentire uscita e ingresso nella sequenza prevista, mentre il campo anno
+    e `Applica`/`Annulla` restano raggiungibili. I dodici mesi devono essere esposti come pulsanti
+    nativi con nomi accessibili stabili; la semantica dello stato temporaneamente selezionato deve
+    essere comunicata separatamente dal focus e verificata con tecnologia assistiva, senza assumere
+    un attributo ARIA definitivo. Home ed End devono avere nomi accessibili e spostare soltanto il focus,
+    senza dipendere dal solo colore. La griglia deve restare leggibile e completa sia a
+    quattro colonne sia a tre colonne, senza clipping o overflow orizzontale; la
+    verifica include tastiera, zoom 200%, testo grande e viewport da 320 px a desktop.
+14. **Given** l'anno è vuoto, parziale, non interpretabile o non supportato, **When** l'utente prova
+    a confermare con tastiera o tecnologia assistiva, **Then** `Applica` resta disponibile per il
+    tentativo, il feedback contestuale è associato al campo, non dipende dal solo colore, il popover
+    resta aperto, il focus raggiunge il controllo responsabile, il messaggio è annunciabile e il
+    periodo attivo non cambia; la verifica include focus visibile, tastiera, zoom 200%, testo grande
+    e viewport da 320 px a desktop, senza presupporre uno specifico tipo HTML o pattern ARIA.
+15. **Given** la Home Bilanciata è visualizzata su desktop o mobile, **When** l'utente percorre il
+    contenuto con vista, tastiera o tecnologia assistiva, **Then** Budget, Prossime uscite, Debiti,
+    Investimenti, Movimenti recenti e Conti restano presenti, visibili ed espansi nel flusso; i moduli
+    usano una griglia responsive su desktop e una colonna verticale ordinata su mobile, senza essere
+    sostituiti da soli collegamenti o nascosti dietro pannelli non approvati.
 
 ## Edge Cases
 
@@ -526,7 +526,7 @@ e alternative testuali ai grafici.
 - Grafico a torta con zero categorie: fornire un'alternativa testuale e non mostrare una torta
   priva di significato.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -558,12 +558,13 @@ e alternative testuali ai grafici.
   è escluso. La matrice non cambia saldi, formule, split, trasferimenti, rettifiche, precisione o
   semantica di altri modelli.
 
-  | Stato | KPI Home | Categorie Home | Budget |
-  |---|---|---|---|
-  | `expected` | Incluso | Incluso | Escluso |
-  | `booked` | Incluso | Incluso | Incluso |
-  | `reconciled` | Incluso | Incluso | Incluso |
-  | `cancelled` | Escluso | Escluso | Escluso |
+  | Stato        | KPI Home | Categorie Home | Budget  |
+  | ------------ | -------- | -------------- | ------- |
+  | `expected`   | Incluso  | Incluso        | Escluso |
+  | `booked`     | Incluso  | Incluso        | Incluso |
+  | `reconciled` | Incluso  | Incluso        | Incluso |
+  | `cancelled`  | Escluso  | Escluso        | Escluso |
+
 - **FR-005**: La Home MUST offrire un grafico mensile commutabile tra barre e torta che rappresenti
   gli stessi valori di spesa per categoria del periodo selezionato in entrambe le modalità. Le
   spese pertinenti MUST rispettare la matrice degli stati FR-004, inclusi i movimenti `expected`.
@@ -576,13 +577,13 @@ e alternative testuali ai grafici.
   split MUST restare quelle esistenti; la voce `Altre` e ogni trasformazione grafica sono
   esclusivamente rappresentative.
   - **FR-006**: La Home MUST offrire nella propria intestazione una navigazione esplicita tra periodi
-  mensili supportati, inclusi periodi futuri o privi di dati, collocando il selettore prima del
-  blocco KPI Entrate, Uscite e Risparmi nell'ordine visivo e di lettura. Il controllo MUST offrire
-  sia comandi sequenziali per il mese precedente e successivo, con variazione di un mese per
-  attivazione, sia un popover dedicato per la selezione diretta di mese e anno, così da raggiungere
-  periodi distanti senza attraversare tutti i mesi intermedi e senza richiedere la selezione di un
-   giorno. Il popover MUST offrire un campo numerico per la selezione diretta dell'anno e MUST mostrare
-   tutti i dodici mesi dell'anno selezionato in una griglia visibile; mese e anno MUST restare temporanei fino ad
+    mensili supportati, inclusi periodi futuri o privi di dati, collocando il selettore prima del
+    blocco KPI Entrate, Uscite e Risparmi nell'ordine visivo e di lettura. Il controllo MUST offrire
+    sia comandi sequenziali per il mese precedente e successivo, con variazione di un mese per
+    attivazione, sia un popover dedicato per la selezione diretta di mese e anno, così da raggiungere
+    periodi distanti senza attraversare tutti i mesi intermedi e senza richiedere la selezione di un
+    giorno. Il popover MUST offrire un campo numerico per la selezione diretta dell'anno e MUST mostrare
+    tutti i dodici mesi dell'anno selezionato in una griglia visibile; mese e anno MUST restare temporanei fino ad
     `Applica`. All'apertura del popover il focus MUST entrare nella griglia e raggiungere il mese
     corrispondente al periodo attivo in quel momento; il campo numerico dell'anno MUST restare raggiungibile
     tramite tastiera e tocco. L'apertura MUST NOT modificare il periodo attivo, KPI, grafico o altri dati,
@@ -600,65 +601,65 @@ e alternative testuali ai grafici.
     Le frecce su e giù MUST muovere il focus soltanto verso la cella corrispondente della riga adiacente,
     se presente; alla prima o ultima riga il focus MUST restare fermo, senza avvolgimento circolare. La
     mappatura MUST seguire la disposizione effettivamente visualizzata a quattro o tre colonne.
-     La griglia MUST costituire un singolo punto di ingresso/uscita nella sequenza Tab: un solo mese
-     MUST essere raggiungibile con Tab in un dato momento; Tab MUST uscire verso il controllo successivo
-     e Shift+Tab MUST tornare al precedente senza attraversare tutti i dodici mesi. La griglia MUST non
-     intrappolare il focus e il campo anno, `Applica` e `Annulla` MUST restare raggiungibili. Il mese di
-     rientro dopo aver lasciato la griglia MUST essere l'ultimo mese focalizzato durante la stessa apertura,
-     indipendentemente dalla selezione temporanea. La chiusura e una nuova apertura MUST ripristinare il
-     focus sul mese del periodo attivo allora corrente, senza persistenza tra aperture. Breakpoint, misure,
-     etichette e HTML/ARIA restano da definire. Home MUST spostare soltanto il focus su Gennaio ed End
-     MUST spostare soltanto il focus su Dicembre dell'anno temporaneamente visualizzato, in entrambe le
-     disposizioni 4×3 e 3×4; nessuno dei due tasti MUST modificare selezione temporanea, anno, periodo
-     attivo, KPI o grafici, né attivare `Applica` o chiudere il popover.
-     Un reflow durante la stessa apertura MUST conservare il mese logicamente focalizzato, la selezione
-     temporanea, l'anno temporaneo e il periodo attivo.
-     La griglia MUST essere composta progettualmente da dodici pulsanti HTML nativi, ciascuno con nome
-     accessibile del mese, e MUST mantenere un solo punto nella sequenza Tab. Le frecce MUST gestire il
-     focus interno; Invio e Spazio MUST conservare l'attivazione del pulsante per la selezione temporanea.
-     Lo stato selezionato MUST essere comunicato accessibilmente e distinguibile dal focus senza dipendere
-     dal solo colore; `aria-selected` NON DEVE essere applicato automaticamente a button nativi. La
-     semantica concreta dello stato, l'algoritmo di gestione del focus e l'eventuale riesame tramite ARIA
-     Grid restano subordinati a verifiche tecniche e assistive reali. Il nome accessibile di ogni mese
-     MUST restare completo e stabile in italiano; l'etichetta visiva MUST usare il nome completo quando
-     lo spazio lo consente e abbreviazioni comprensibili soltanto quando necessarie per leggibilità e
-     reflow. Il popover MUST mantenere un ancoraggio riconoscibile al selettore e MUST adattare posizione
-     e presentazione su viewport strette senza overflow orizzontale o clipping; il campo anno, gli errori,
-     `Applica` e `Annulla` MUST restare raggiungibili.
+    La griglia MUST costituire un singolo punto di ingresso/uscita nella sequenza Tab: un solo mese
+    MUST essere raggiungibile con Tab in un dato momento; Tab MUST uscire verso il controllo successivo
+    e Shift+Tab MUST tornare al precedente senza attraversare tutti i dodici mesi. La griglia MUST non
+    intrappolare il focus e il campo anno, `Applica` e `Annulla` MUST restare raggiungibili. Il mese di
+    rientro dopo aver lasciato la griglia MUST essere l'ultimo mese focalizzato durante la stessa apertura,
+    indipendentemente dalla selezione temporanea. La chiusura e una nuova apertura MUST ripristinare il
+    focus sul mese del periodo attivo allora corrente, senza persistenza tra aperture. Breakpoint, misure,
+    etichette e HTML/ARIA restano da definire. Home MUST spostare soltanto il focus su Gennaio ed End
+    MUST spostare soltanto il focus su Dicembre dell'anno temporaneamente visualizzato, in entrambe le
+    disposizioni 4×3 e 3×4; nessuno dei due tasti MUST modificare selezione temporanea, anno, periodo
+    attivo, KPI o grafici, né attivare `Applica` o chiudere il popover.
+    Un reflow durante la stessa apertura MUST conservare il mese logicamente focalizzato, la selezione
+    temporanea, l'anno temporaneo e il periodo attivo.
+    La griglia MUST essere composta progettualmente da dodici pulsanti HTML nativi, ciascuno con nome
+    accessibile del mese, e MUST mantenere un solo punto nella sequenza Tab. Le frecce MUST gestire il
+    focus interno; Invio e Spazio MUST conservare l'attivazione del pulsante per la selezione temporanea.
+    Lo stato selezionato MUST essere comunicato accessibilmente e distinguibile dal focus senza dipendere
+    dal solo colore; `aria-selected` NON DEVE essere applicato automaticamente a button nativi. La
+    semantica concreta dello stato, l'algoritmo di gestione del focus e l'eventuale riesame tramite ARIA
+    Grid restano subordinati a verifiche tecniche e assistive reali. Il nome accessibile di ogni mese
+    MUST restare completo e stabile in italiano; l'etichetta visiva MUST usare il nome completo quando
+    lo spazio lo consente e abbreviazioni comprensibili soltanto quando necessarie per leggibilità e
+    reflow. Il popover MUST mantenere un ancoraggio riconoscibile al selettore e MUST adattare posizione
+    e presentazione su viewport strette senza overflow orizzontale o clipping; il campo anno, gli errori,
+    `Applica` e `Annulla` MUST restare raggiungibili.
     Durante la digitazione il campo può restare vuoto o incompleto senza errore definitivo
-   prematuro e senza modificare il periodo attivo. Prima di `Applica`, la coppia mese/anno MUST essere
+    prematuro e senza modificare il periodo attivo. Prima di `Applica`, la coppia mese/anno MUST essere
     validata secondo i contratti effettivi del dominio; un periodo non valido o non supportato MUST non
     essere applicabile e MUST produrre un messaggio contestuale, comprensibile e accessibile. `Applica` MUST
     restare disponibile per il tentativo di conferma; in caso di valore vuoto, incompleto, non valido o non
     supportato il popover MUST restare aperto, il periodo attivo e i contenuti già visualizzati MUST restare
     invariati e la correzione e il nuovo tentativo MUST essere possibili senza riaprire il popover. Per una
     coppia valida e supportata, `Applica` MUST attivare il periodo e chiudere il popover. Il campo
-   MUST non correggere, arrotondare, sostituire, completare o normalizzare automaticamente il valore.
-   Per un periodo con giorno di inizio finanziario pari a 1,
-  l'etichetta primaria MUST mostrare mese e anno senza un intervallo secondario; per un periodo con
-  giorno di inizio diverso da 1, l'etichetta primaria MUST mostrare mese e anno e MUST essere
-  accompagnata dall'intervallo finanziario effettivo completo, con data iniziale e finale. Entrambe
-  le rappresentazioni MUST derivare dalla semantica del dominio esistente e riferirsi allo stesso
-  periodo, senza nuove formule UI. Il periodo selezionato MUST essere chiaramente riconoscibile e il
-  controllo MUST essere accessibile, con nomi comprensibili, focus visibile, lettura del periodo
-  corrente e informazione secondaria non troncata, su mobile, tablet e desktop. Il cambio periodo
-  MUST aggiornare coerentemente KPI, grafico e contenuti dipendenti dal periodo selezionato. Quando
-  il periodo non contiene
-  movimenti pertinenti inclusi secondo la matrice FR-004, con dataset attendibile e realmente vuoto,
-  Entrate e Uscite MUST restare
-  visibili secondo FR-001, entrambe a `0,00 €`, Risparmi MUST mostrare `0,00 €`, la percentuale MUST
-  risultare `Non disponibile` e il grafico MUST essere sostituito dallo stato contestuale "Nessun
-  movimento in questo mese". La navigazione verso altri periodi e le azioni già autorizzate MUST
-  restare disponibili senza generare dati. La preferenza del periodo MUST restare limitata alla
-  sessione corrente; l'ancoraggio adattivo e il fallback responsive sono approvati come comportamento
-  documentale. Restano da definire la struttura tecnica del popover, la posizione puntuale
-  nell'intestazione, le abbreviazioni letterali, il trattamento tipografico, dimensioni, breakpoint,
-  comportamento CSS, collision detection, tecnologia di posizionamento, dettaglio del fallback tecnico
-  e animazioni. `Escape` e clic/tocco esterno MUST annullare la selezione
-  temporanea e chiudere; `Applica` MUST confermare e chiudere; `Annulla` MUST scartare e chiudere.
-  Il focus iniziale MUST entrare nel controllo, la chiusura da tastiera MUST restituire il focus al
-  trigger e la sola perdita del focus MUST non produrre effetti; il focus dopo clic/tocco esterno MUST
-  seguire la destinazione effettivamente scelta.
+    MUST non correggere, arrotondare, sostituire, completare o normalizzare automaticamente il valore.
+    Per un periodo con giorno di inizio finanziario pari a 1,
+    l'etichetta primaria MUST mostrare mese e anno senza un intervallo secondario; per un periodo con
+    giorno di inizio diverso da 1, l'etichetta primaria MUST mostrare mese e anno e MUST essere
+    accompagnata dall'intervallo finanziario effettivo completo, con data iniziale e finale. Entrambe
+    le rappresentazioni MUST derivare dalla semantica del dominio esistente e riferirsi allo stesso
+    periodo, senza nuove formule UI. Il periodo selezionato MUST essere chiaramente riconoscibile e il
+    controllo MUST essere accessibile, con nomi comprensibili, focus visibile, lettura del periodo
+    corrente e informazione secondaria non troncata, su mobile, tablet e desktop. Il cambio periodo
+    MUST aggiornare coerentemente KPI, grafico e contenuti dipendenti dal periodo selezionato. Quando
+    il periodo non contiene
+    movimenti pertinenti inclusi secondo la matrice FR-004, con dataset attendibile e realmente vuoto,
+    Entrate e Uscite MUST restare
+    visibili secondo FR-001, entrambe a `0,00 €`, Risparmi MUST mostrare `0,00 €`, la percentuale MUST
+    risultare `Non disponibile` e il grafico MUST essere sostituito dallo stato contestuale "Nessun
+    movimento in questo mese". La navigazione verso altri periodi e le azioni già autorizzate MUST
+    restare disponibili senza generare dati. La preferenza del periodo MUST restare limitata alla
+    sessione corrente; l'ancoraggio adattivo e il fallback responsive sono approvati come comportamento
+    documentale. Restano da definire la struttura tecnica del popover, la posizione puntuale
+    nell'intestazione, le abbreviazioni letterali, il trattamento tipografico, dimensioni, breakpoint,
+    comportamento CSS, collision detection, tecnologia di posizionamento, dettaglio del fallback tecnico
+    e animazioni. `Escape` e clic/tocco esterno MUST annullare la selezione
+    temporanea e chiudere; `Applica` MUST confermare e chiudere; `Annulla` MUST scartare e chiudere.
+    Il focus iniziale MUST entrare nel controllo, la chiusura da tastiera MUST restituire il focus al
+    trigger e la sola perdita del focus MUST non produrre effetti; il focus dopo clic/tocco esterno MUST
+    seguire la destinazione effettivamente scelta.
 - **FR-007**: Ogni grafico MUST avere titolo, periodo, descrizione testuale dei dati, legenda
   permanente con nome categoria, importo e percentuale e una rappresentazione tabellare accessibile
   equivalente. La Torta MUST avere separatori visibili fra segmenti adiacenti; nessuna informazione
@@ -714,7 +715,7 @@ e alternative testuali ai grafici.
   vettoriale del logo. La scala Balanced e i relativi font-size, line-height e pesi sono il
   riferimento documentale approvato, non CSS pronto all'applicazione. La gerarchia e le
   spaziature MUST inoltre rispettare il riferimento `Layout e spaziature Financial Precision
-  approvati`, che registra Balanced Layout e intervalli documentali senza approvare token CSS,
+approvati`, che registra Balanced Layout e intervalli documentali senza approvare token CSS,
   breakpoint o valori definitivi per viewport.
   Chart 1, Chart 2, Chart 3 e Chart Other/`Altre` MUST usare i valori Light/Dark documentati
   nella sezione cromatica dedicata, associandoli all'ordine delle categorie e non a significati di
@@ -749,25 +750,25 @@ La matrice seguente collega ogni requisito funzionale a scenari di accettazione 
 presenti nella specifica. I riferimenti `USn-Sx` indicano la User Story n e lo scenario x al suo
 interno; la presenza di uno scenario non implica che il test applicativo sia già stato eseguito.
 
-| FR | Sintesi | Scenari o vincoli esistenti | Testabilità documentale | Lacuna o verifica futura |
-|---|---|---|---|---|
-| FR-001 | Entrate e Uscite sono i primi due KPI | US1-S1, US1-S4, US4-S12 | Completa | Verifica reale del reflow |
-| FR-002 | Risparmi prominente con importo e percentuale | US1-S2, US1-S3 | Completa | Percentuale non definibile da verificare |
-| FR-003 | Nessun KPI patrimonio netto sopra i KPI principali | US1-S1 | Completa | Controllo visuale futuro |
-| FR-004 | Proiezioni esistenti; `expected` incluso in KPI Home, Budget distinto | US1-S1, US1-S4 | Completa | Verificare matrice stati, split, valute e precisione |
-| FR-005 | Grafico Barre/Torta Top 3 + Altre sulle spese pertinenti, inclusi gli `expected` | US2-S1, US2-S2, US2-S15, US4-S8 | Completa | Verificare dataset completo, residuo esatto e accessibilità |
-| FR-006 | Navigazione mese/anno e popover accessibile | US2-S3–S14, US2-S23–S60, US4-S13–S14 | Parziale | Browser, screen reader, date estreme e responsive |
-| FR-007 | Legenda, descrizione, tabella e separatori grafici | US2-S1, US2-S2, US2-S15, US4-S8 | Completa | Test reale di grafici e contrasto |
-| FR-008 | Navigazione mobile Home/Movimenti/+ /Analisi/Menu | US3-S1, US3-S3 | Completa | Verifica su viewport reale |
-| FR-009 | Inserimento movimento fullscreen dal comando + | US3-S2 | Completa | Test applicativo futuro |
-| FR-010 | Uso da 320 px a desktop senza overflow | US4-S1, US4-S11, US4-S12, US4-S14 | Parziale | Misure e reflow sui componenti reali |
-| FR-011 | Equivalenza Light/Dark/automatico | US4-S3, US4-S5, US4-S6 | Parziale | Contrasto e rendering reali |
-| FR-012 | Reduced motion e assenza di animazioni decorative | US4-S4, US4-S7 | Completa | Verifica runtime futura |
-| FR-013 | Offline, loading, errore, ledger vuoto e dati parziali | US2-S11–S14, US2-S16–S21, US4-S4, US4-S6 | Parziale | Segnali offline/partial non ancora verificati |
-| FR-014 | Brand, palette, tipografia e ruoli cromatici approvati | US4-S5–S11 | Parziale | Rendering, font fallback, logo master e contrasto |
-| FR-015 | Preservazione di dati, identificatori e infrastruttura | US1-S4, US2-S7, US2-S35 | Completa | Migrazioni e regressioni future |
-| FR-016 | Requisito diretto: nome visibile `Home`, identificativo tecnico `overview` invariato | US4-S3/S13 (contesto indiretto) | Completa | T016/T043 verificano nome su desktop/mobile e route/hash preservato |
-| FR-017 | Home Bilanciata con sei moduli secondari presenti | US4-S12, US4-S15 | Parziale | Colonne, breakpoint, densità e ordine puntuale |
+| FR     | Sintesi                                                                              | Scenari o vincoli esistenti              | Testabilità documentale | Lacuna o verifica futura                                            |
+| ------ | ------------------------------------------------------------------------------------ | ---------------------------------------- | ----------------------- | ------------------------------------------------------------------- |
+| FR-001 | Entrate e Uscite sono i primi due KPI                                                | US1-S1, US1-S4, US4-S12                  | Completa                | Verifica reale del reflow                                           |
+| FR-002 | Risparmi prominente con importo e percentuale                                        | US1-S2, US1-S3                           | Completa                | Percentuale non definibile da verificare                            |
+| FR-003 | Nessun KPI patrimonio netto sopra i KPI principali                                   | US1-S1                                   | Completa                | Controllo visuale futuro                                            |
+| FR-004 | Proiezioni esistenti; `expected` incluso in KPI Home, Budget distinto                | US1-S1, US1-S4                           | Completa                | Verificare matrice stati, split, valute e precisione                |
+| FR-005 | Grafico Barre/Torta Top 3 + Altre sulle spese pertinenti, inclusi gli `expected`     | US2-S1, US2-S2, US2-S15, US4-S8          | Completa                | Verificare dataset completo, residuo esatto e accessibilità         |
+| FR-006 | Navigazione mese/anno e popover accessibile                                          | US2-S3–S14, US2-S23–S60, US4-S13–S14     | Parziale                | Browser, screen reader, date estreme e responsive                   |
+| FR-007 | Legenda, descrizione, tabella e separatori grafici                                   | US2-S1, US2-S2, US2-S15, US4-S8          | Completa                | Test reale di grafici e contrasto                                   |
+| FR-008 | Navigazione mobile Home/Movimenti/+ /Analisi/Menu                                    | US3-S1, US3-S3                           | Completa                | Verifica su viewport reale                                          |
+| FR-009 | Inserimento movimento fullscreen dal comando +                                       | US3-S2                                   | Completa                | Test applicativo futuro                                             |
+| FR-010 | Uso da 320 px a desktop senza overflow                                               | US4-S1, US4-S11, US4-S12, US4-S14        | Parziale                | Misure e reflow sui componenti reali                                |
+| FR-011 | Equivalenza Light/Dark/automatico                                                    | US4-S3, US4-S5, US4-S6                   | Parziale                | Contrasto e rendering reali                                         |
+| FR-012 | Reduced motion e assenza di animazioni decorative                                    | US4-S4, US4-S7                           | Completa                | Verifica runtime futura                                             |
+| FR-013 | Offline, loading, errore, ledger vuoto e dati parziali                               | US2-S11–S14, US2-S16–S21, US4-S4, US4-S6 | Parziale                | Segnali offline/partial non ancora verificati                       |
+| FR-014 | Brand, palette, tipografia e ruoli cromatici approvati                               | US4-S5–S11                               | Parziale                | Rendering, font fallback, logo master e contrasto                   |
+| FR-015 | Preservazione di dati, identificatori e infrastruttura                               | US1-S4, US2-S7, US2-S35                  | Completa                | Migrazioni e regressioni future                                     |
+| FR-016 | Requisito diretto: nome visibile `Home`, identificativo tecnico `overview` invariato | US4-S3/S13 (contesto indiretto)          | Completa                | T016/T043 verificano nome su desktop/mobile e route/hash preservato |
+| FR-017 | Home Bilanciata con sei moduli secondari presenti                                    | US4-S12, US4-S15                         | Parziale                | Colonne, breakpoint, densità e ordine puntuale                      |
 
 Le verifiche indicate come future richiedono componenti o dati sintetici reali e non sono dichiarate
 come già eseguite.
@@ -778,24 +779,24 @@ La seguente base cromatica Light/Dark è approvata per la progettazione document
 Financial Precision. I valori sono ruoli approvati per questa specifica e non costituiscono ancora
 un design system completo né autorizzano modifiche a CSS o design token.
 
-| Ruolo | Light | Dark |
-|---|---|---|
-| Background | `#F7FAFA` | `#0B1E24` |
-| Surface | `#FFFFFF` | `#122C33` |
-| Text primary | `#102A30` | `#E4F0F0` |
-| Text secondary | `#40565A` | `#B3C9C9` |
-| Primary petrolio | `#123B46` | `#8CB8BE` |
-| Income / savings | `#0F6B55` | `#6FD0A9` |
+| Ruolo                      | Light     | Dark      |
+| -------------------------- | --------- | --------- |
+| Background                 | `#F7FAFA` | `#0B1E24` |
+| Surface                    | `#FFFFFF` | `#122C33` |
+| Text primary               | `#102A30` | `#E4F0F0` |
+| Text secondary             | `#40565A` | `#B3C9C9` |
+| Primary petrolio           | `#123B46` | `#8CB8BE` |
+| Income / savings           | `#0F6B55` | `#6FD0A9` |
 | Expense / coral funzionale | `#A94438` | `#F09A8D` |
-| Focus | `#0B5D6B` | `#A9E4E7` |
+| Focus                      | `#0B5D6B` | `#A9E4E7` |
 
 **Ruoli Chart approvati per la progettazione documentale:**
 
-| Serie | Light | Dark | Semantica |
-|---|---|---|---|
-| Chart 1 | `#123B46` | `#8CB8BE` | Prima categoria nell'ordine decrescente |
-| Chart 2 | `#0F6B55` | `#6FD0A9` | Seconda categoria nell'ordine decrescente |
-| Chart 3 | `#A94438` | `#F09A8D` | Terza categoria nell'ordine decrescente |
+| Serie                 | Light     | Dark      | Semantica                                       |
+| --------------------- | --------- | --------- | ----------------------------------------------- |
+| Chart 1               | `#123B46` | `#8CB8BE` | Prima categoria nell'ordine decrescente         |
+| Chart 2               | `#0F6B55` | `#6FD0A9` | Seconda categoria nell'ordine decrescente       |
+| Chart 3               | `#A94438` | `#F09A8D` | Terza categoria nell'ordine decrescente         |
 | Chart Other / `Altre` | `#5A6B70` | `#C9D5D6` | Somma delle categorie restanti, quando presenti |
 
 I ruoli Chart sono associati all'ordine delle categorie e non rappresentano errore, entrata,
@@ -807,13 +808,13 @@ devono essere valutati soltanto se etichette, legenda e separatori non risolvono
 
 **Stati applicativi approvati:**
 
-| Ruolo | Light | Dark | Surface Light | Surface Dark |
-|---|---|---|---|---|
-| Error | `#B42318` | `#FFB4AB` | `#FDECEA` | `#3A2223` |
-| Warning | `#8A4B00` | `#F4C47A` | `#FFF4DB` | `#3A301F` |
-| Success | `#0B5D4D` | `#79D2B7` | `#E7F5EF` | `#17352F` |
-| Info | `#075985` | `#8CC9E8` | `#E7F3F7` | `#18333D` |
-| Offline | `#2C5F68` | `#9BC7CF` | `#E7F1F2` | `#19343A` |
+| Ruolo   | Light     | Dark      | Surface Light | Surface Dark |
+| ------- | --------- | --------- | ------------- | ------------ |
+| Error   | `#B42318` | `#FFB4AB` | `#FDECEA`     | `#3A2223`    |
+| Warning | `#8A4B00` | `#F4C47A` | `#FFF4DB`     | `#3A301F`    |
+| Success | `#0B5D4D` | `#79D2B7` | `#E7F5EF`     | `#17352F`    |
+| Info    | `#075985` | `#8CC9E8` | `#E7F3F7`     | `#18333D`    |
+| Offline | `#2C5F68` | `#9BC7CF` | `#E7F1F2`     | `#19343A`    |
 
 `Error` indica un errore applicativo reale e non una spesa o un saldo negativo. `Warning` indica
 attenzione senza implicare necessariamente un errore. `Success` è distinto da `Income / savings`.
@@ -824,14 +825,14 @@ trasparenze, overlay, focus, zoom, responsive e modalità automatica resta obbli
 
 **Bordi e stati interattivi approvati:**
 
-| Ruolo | Light | Dark |
-|---|---|---|
-| Border subtle | `#A5BBBE` | `#49666B` |
-| Border strong | `#55777D` | `#8AAEB3` |
-| Hover surface | `#E8F0F1` | `#1B3A42` |
-| Pressed surface | `#D9E6E8` | `#244A52` |
+| Ruolo            | Light     | Dark      |
+| ---------------- | --------- | --------- |
+| Border subtle    | `#A5BBBE` | `#49666B` |
+| Border strong    | `#55777D` | `#8AAEB3` |
+| Hover surface    | `#E8F0F1` | `#1B3A42` |
+| Pressed surface  | `#D9E6E8` | `#244A52` |
 | Selected surface | `#DDECEE` | `#1F4650` |
-| Disabled text | `#5B7074` | `#859DA1` |
+| Disabled text    | `#5B7074` | `#859DA1` |
 | Disabled surface | `#E7EFF0` | `#20383D` |
 
 `Focus` mantiene `#0B5D6B` in Light e `#A9E4E7` in Dark. Border subtle è esclusivamente
@@ -858,16 +859,16 @@ fisici, il rendering reale e il comportamento di caricamento non sono considerat
 
 #### Scala Balanced approvata come riferimento documentale
 
-| Ruolo | Mobile | Tablet | Desktop | Peso | Famiglia |
-|---|---:|---:|---:|---:|---|
-| Microtesto non prioritario | 12/16 | 12/16 | 13/18 | 500 | Inter Variable |
-| Etichetta | 13/18 | 13/18 | 14/20 | 550–600 | Inter Variable |
-| Corpo | 16/24 | 16/24 | 16/24 | 400 | Inter Variable |
-| Testo enfatizzato | 18/26 | 18/26 | 18/26 | 600 | Inter Variable |
-| Titolo sezione | 20/26 | 22/28 | 24/30 | 700 | Inter Variable |
-| Titolo pagina | 28/34 | 32/38 | 40/44 | 700 | Inter Variable |
-| KPI finanziario | 28/34 | 32/38 | 40/44 | 700–750 | JetBrains Mono Variable per importi |
-| Percentuale finanziaria | 14/20 | 15/22 | 16/24 | 600 | Inter Variable, cifre tabulari |
+| Ruolo                      | Mobile | Tablet | Desktop |    Peso | Famiglia                            |
+| -------------------------- | -----: | -----: | ------: | ------: | ----------------------------------- |
+| Microtesto non prioritario |  12/16 |  12/16 |   13/18 |     500 | Inter Variable                      |
+| Etichetta                  |  13/18 |  13/18 |   14/20 | 550–600 | Inter Variable                      |
+| Corpo                      |  16/24 |  16/24 |   16/24 |     400 | Inter Variable                      |
+| Testo enfatizzato          |  18/26 |  18/26 |   18/26 |     600 | Inter Variable                      |
+| Titolo sezione             |  20/26 |  22/28 |   24/30 |     700 | Inter Variable                      |
+| Titolo pagina              |  28/34 |  32/38 |   40/44 |     700 | Inter Variable                      |
+| KPI finanziario            |  28/34 |  32/38 |   40/44 | 700–750 | JetBrains Mono Variable per importi |
+| Percentuale finanziaria    |  14/20 |  15/22 |   16/24 |     600 | Inter Variable, cifre tabulari      |
 
 I valori sono approvati come riferimento documentale per Financial Precision e non costituiscono
 CSS pronto all'applicazione, token o breakpoint approvati. Il layout deve essere riorganizzato
@@ -896,13 +897,13 @@ sopra Entrate e Uscite. Non sono introdotti misure, breakpoint, token o colori u
 
 Le spaziature seguenti sono riferimenti documentali approvati:
 
-| Ruolo | Valore |
-|---|---|
-| Gutter mobile | 16–24 px |
-| Gutter tablet | 24 px |
-| Gutter desktop | 32 px |
-| Gap tra card | 16 px |
-| Gap tra sezioni | 24 px |
+| Ruolo                | Valore   |
+| -------------------- | -------- |
+| Gutter mobile        | 16–24 px |
+| Gutter tablet        | 24 px    |
+| Gutter desktop       | 32 px    |
+| Gap tra card         | 16 px    |
+| Gap tra sezioni      | 24 px    |
 | Padding interno card | 20–24 px |
 
 Gli intervalli non determinano automaticamente un valore per ogni viewport e non costituiscono
@@ -938,7 +939,7 @@ dal zoom 200%, dai font effettivi e dai test con tastiera e tecnologie assistive
   movimenti, dati locali disponibili offline e dati parziali, preservando il backend e il contesto
   finanziario scelti; la presentazione dei casi non ancora implementati resta da definire.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
@@ -1061,26 +1062,26 @@ dal zoom 200%, dai font effettivi e dai test con tastiera e tecnologie assistive
   restano da definire posizione puntuale, abbreviazioni letterali, dimensioni, breakpoint, ordine
   puntuale, compattezza, densità, spaziature e dettagli tecnici del reflow.
   - Selettore del periodo: è approvato il modello **C — Frecce precedente/successivo più selezione
-  diretta mese/anno tramite popover dedicato**, collocato nell'intestazione Home prima del blocco
-  KPI. Le frecce cambiano il periodo di un mese per attivazione e il popover consente di raggiungere
-  periodi distanti senza selezionare un giorno. La struttura interna approvata è **C**: un campo
-  numerico consente di selezionare direttamente l'anno e una griglia visibile contiene tutti i dodici
-  mesi dell'anno selezionato;
-  mese e anno restano temporanei fino ad `Applica`, mentre `Annulla` conserva il periodo attivo.
-  Il formato approvato è **A**: mese e anno come
-  etichetta primaria; per i periodi con giorno di inizio diverso da 1, anche l'intervallo finanziario
-  effettivo completo come informazione secondaria. L'intervallo proviene dalla semantica del dominio
-  esistente e non introduce formule UI. Nel popover mese/anno la selezione è temporanea: `Applica`
-  rende attivo il periodo e aggiorna i contenuti dipendenti, mentre `Annulla` conserva il periodo
-  attivo precedente. Le frecce restano immediate e spostano il periodo di un mese senza richiedere
-  `Applica`; nessuna azione modifica ledger, formule o persistenza. `Escape` e clic/tocco esterno
-  annullano e chiudono; `Applica` conferma e chiude; `Annulla` scarta e chiude. Il focus iniziale
-  entra nel controllo, la chiusura da tastiera torna al trigger e la sola perdita del focus non
-  produce effetti. Il valore del campo anno deve essere validato secondo i periodi supportati dal
-  dominio esistente e non deve cambiare il periodo attivo prima di `Applica`; l'elemento interno
-  preciso del focus, l'implementazione tecnica, la struttura
-  HTML/ARIA, l'apertura, il posizionamento, le dimensioni e le verifiche responsive/accessibilità
-  restano da definire.
+    diretta mese/anno tramite popover dedicato**, collocato nell'intestazione Home prima del blocco
+    KPI. Le frecce cambiano il periodo di un mese per attivazione e il popover consente di raggiungere
+    periodi distanti senza selezionare un giorno. La struttura interna approvata è **C**: un campo
+    numerico consente di selezionare direttamente l'anno e una griglia visibile contiene tutti i dodici
+    mesi dell'anno selezionato;
+    mese e anno restano temporanei fino ad `Applica`, mentre `Annulla` conserva il periodo attivo.
+    Il formato approvato è **A**: mese e anno come
+    etichetta primaria; per i periodi con giorno di inizio diverso da 1, anche l'intervallo finanziario
+    effettivo completo come informazione secondaria. L'intervallo proviene dalla semantica del dominio
+    esistente e non introduce formule UI. Nel popover mese/anno la selezione è temporanea: `Applica`
+    rende attivo il periodo e aggiorna i contenuti dipendenti, mentre `Annulla` conserva il periodo
+    attivo precedente. Le frecce restano immediate e spostano il periodo di un mese senza richiedere
+    `Applica`; nessuna azione modifica ledger, formule o persistenza. `Escape` e clic/tocco esterno
+    annullano e chiudono; `Applica` conferma e chiude; `Annulla` scarta e chiude. Il focus iniziale
+    entra nel controllo, la chiusura da tastiera torna al trigger e la sola perdita del focus non
+    produce effetti. Il valore del campo anno deve essere validato secondo i periodi supportati dal
+    dominio esistente e non deve cambiare il periodo attivo prima di `Applica`; l'elemento interno
+    preciso del focus, l'implementazione tecnica, la struttura
+    HTML/ARIA, l'apertura, il posizionamento, le dimensioni e le verifiche responsive/accessibilità
+    restano da definire.
   - Focus iniziale del popover: all'apertura il focus entra nella griglia dei dodici mesi e raggiunge
     il mese corrispondente al periodo attivo in quel momento. Il campo anno resta raggiungibile con
     tastiera e tocco; l'apertura non modifica periodo attivo, KPI, grafico o altri dati e il focus non
@@ -1134,18 +1135,18 @@ dal zoom 200%, dai font effettivi e dai test con tastiera e tecnologie assistive
     Debiti, Investimenti, Movimenti recenti e Conti restano presenti, visibili ed espansi; la presentazione
     usa una griglia responsive su desktop e una colonna verticale ordinata su mobile. Numero di colonne,
     breakpoint, ordine puntuale, densità, altezze e spaziature restano da definire senza ridurre funzionalità.
- - Validazione progressiva dell'anno: la digitazione temporaneamente incompleta è consentita senza
-    errore definitivo prematuro; `Applica` resta disponibile per il tentativo e la validazione completa
-    precede la conferma, usando i contratti del dominio inclusi i casi estremi. Periodi non validi o non
-    supportati vengono rifiutati mantenendo aperto il popover, mostrando un messaggio contestuale
-    accessibile e conservando il periodo attivo e i contenuti precedenti; la correzione e il nuovo
-    tentativo sono possibili senza riaprire il popover. Nessuna correzione automatica è approvata.
- - Focus dopo `Applica` non valido: il popover resta aperto, la selezione temporanea, il periodo attivo
-   e i dati finanziari restano invariati; il focus raggiunge il primo controllo effettivamente
-   responsabile dell'errore, normalmente il campo anno quando l'errore riguarda l'anno. Il messaggio è
-   semanticamente associato al controllo e annunciabile con tecnologie assistive. La correzione e il
-   nuovo tentativo sono possibili senza riaprire il popover; errori su altri controlli non spostano il
-   focus indiscriminatamente sul campo anno.
+- Validazione progressiva dell'anno: la digitazione temporaneamente incompleta è consentita senza
+  errore definitivo prematuro; `Applica` resta disponibile per il tentativo e la validazione completa
+  precede la conferma, usando i contratti del dominio inclusi i casi estremi. Periodi non validi o non
+  supportati vengono rifiutati mantenendo aperto il popover, mostrando un messaggio contestuale
+  accessibile e conservando il periodo attivo e i contenuti precedenti; la correzione e il nuovo
+  tentativo sono possibili senza riaprire il popover. Nessuna correzione automatica è approvata.
+- Focus dopo `Applica` non valido: il popover resta aperto, la selezione temporanea, il periodo attivo
+  e i dati finanziari restano invariati; il focus raggiunge il primo controllo effettivamente
+  responsabile dell'errore, normalmente il campo anno quando l'errore riguarda l'anno. Il messaggio è
+  semanticamente associato al controllo e annunciabile con tecnologie assistive. La correzione e il
+  nuovo tentativo sono possibili senza riaprire il popover; errori su altri controlli non spostano il
+  focus indiscriminatamente sul campo anno.
 
 ## Open Decisions Requiring Clarification
 
@@ -1165,27 +1166,27 @@ dal zoom 200%, dai font effettivi e dai test con tastiera e tecnologie assistive
   intervalli di gutter e padding documentati, senza introdurre breakpoint o token CSS non approvati.
 - Definire abbreviazioni e trattamento tipografico delle date nell'etichetta primaria e
   nell'intervallo secondario, senza modificare il formato A approvato.
- - Definire l'implementazione tecnica del focus management, mantenendo il ritorno al trigger dopo le
-   chiusure da tastiera.
+- Definire l'implementazione tecnica del focus management, mantenendo il ritorno al trigger dopo le
+  chiusure da tastiera.
 - Definire la modalità esatta di apertura, la struttura HTML/ARIA e il reflow del contenuto interno,
   senza riaprire la semantica approvata di chiusura e applicazione.
- - Definire il testo definitivo dei messaggi, il trattamento tecnico dei valori non numerici, il tipo
-   HTML e la modalità mobile del campo, il
-   comportamento di Invio, i limiti effettivi agli estremi del dominio, la struttura ARIA e le verifiche
-   reali; la validazione completa avviene su `Applica` e un errore mantiene aperto il popover senza
-   modificare il periodo attivo.
- - Definire breakpoint, misure e disposizione tecnica della griglia dei dodici mesi, mantenendo la scelta
-   adattiva già approvata tra quattro colonne/tre righe e tre colonne/quattro righe, senza introdurre una
-   selezione obbligatoria del giorno.
-     - Definire la semantica concreta dello stato selezionato e la navigazione interna tra campo anno e
-       griglia, mantenendo approvati i nomi accessibili completi e stabili, le abbreviazioni visive
-       adattive, i dodici pulsanti HTML nativi come riferimento progettuale, il singolo punto Tab, il
-       rientro sull'ultimo mese focalizzato nella stessa apertura, Home su Gennaio, End su Dicembre, la
-       mappatura direzionale, l'arresto ai bordi, il focus separato, la selezione con Invio/Spazio e la
-       conferma tramite `Applica`. Restano aperti l'attributo o la semantica ARIA concreta, inclusa la
-       valutazione di `aria-pressed`, e la validazione reale; `aria-selected`, `aria-current`,
-       `aria-checked`, ruoli alternativi e messaggi live non sono approvati automaticamente. ARIA Grid
-       resta soltanto un'alternativa da riesaminare se le verifiche reali evidenziano insufficienze.
+- Definire il testo definitivo dei messaggi, il trattamento tecnico dei valori non numerici, il tipo
+  HTML e la modalità mobile del campo, il
+  comportamento di Invio, i limiti effettivi agli estremi del dominio, la struttura ARIA e le verifiche
+  reali; la validazione completa avviene su `Applica` e un errore mantiene aperto il popover senza
+  modificare il periodo attivo.
+- Definire breakpoint, misure e disposizione tecnica della griglia dei dodici mesi, mantenendo la scelta
+  adattiva già approvata tra quattro colonne/tre righe e tre colonne/quattro righe, senza introdurre una
+  selezione obbligatoria del giorno.
+  - Definire la semantica concreta dello stato selezionato e la navigazione interna tra campo anno e
+    griglia, mantenendo approvati i nomi accessibili completi e stabili, le abbreviazioni visive
+    adattive, i dodici pulsanti HTML nativi come riferimento progettuale, il singolo punto Tab, il
+    rientro sull'ultimo mese focalizzato nella stessa apertura, Home su Gennaio, End su Dicembre, la
+    mappatura direzionale, l'arresto ai bordi, il focus separato, la selezione con Invio/Spazio e la
+    conferma tramite `Applica`. Restano aperti l'attributo o la semantica ARIA concreta, inclusa la
+    valutazione di `aria-pressed`, e la validazione reale; `aria-selected`, `aria-current`,
+    `aria-checked`, ruoli alternativi e messaggi live non sono approvati automaticamente. ARIA Grid
+    resta soltanto un'alternativa da riesaminare se le verifiche reali evidenziano insufficienze.
 - Definire la posizione puntuale del controllo combinato rispetto al titolo Home, oltre alla posizione
   già approvata prima dei KPI.
 - Definire dimensioni e disposizione responsive delle frecce e della selezione diretta, senza

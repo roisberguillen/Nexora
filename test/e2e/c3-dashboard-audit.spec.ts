@@ -20,7 +20,9 @@ test("C3.3 Dashboard: stato vuoto, dati reali e responsive senza overflow", asyn
   await page.keyboard.press("Enter");
 
   await expect(page.getByRole("heading", { name: "Movimenti recenti" })).toBeVisible();
-  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText("Disponibilità attuale");
+  await expect(page.getByRole("complementary", { name: "Conti" })).toContainText(
+    "Disponibilità attuale",
+  );
   await expect(page.getByText("Entrate del periodo")).toBeVisible();
   await expect(page.getByText("Uscite del periodo", { exact: true })).toBeVisible();
   await expect(page.getByText("Risparmi del periodo")).toBeVisible();

@@ -315,7 +315,10 @@ async function navigateToSurface(
   if (await mobile.isVisible()) {
     if (surface === "accounts") {
       await mobile.getByRole("link", { name: "Menu", exact: true }).click();
-      await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: "Conti", exact: true }).click();
+      await page
+        .getByRole("navigation", { name: "Sezioni Menu" })
+        .getByRole("link", { name: "Conti", exact: true })
+        .click();
       return;
     }
     const labels = {

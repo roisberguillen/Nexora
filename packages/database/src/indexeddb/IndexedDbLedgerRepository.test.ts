@@ -137,46 +137,80 @@ describe("IndexedDbLedgerRepository", () => {
     await ledger.close();
   });
 
-  it.each(["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions"] as const)(
-    "detects %s in the atomic financial presence read", async (store) => {
-      expect(await ledger.repository.hasFinancialEntities()).toBe(false);
-      const transaction = ledger.database.transaction(store, "readwrite");
-      transaction.objectStore(store).put({ id: `synthetic-${store}` });
-      await new Promise<void>((resolve, reject) => {
-        transaction.oncomplete = () => resolve();
-        transaction.onabort = () => reject(transaction.error);
-      });
-      expect(await ledger.repository.hasFinancialEntities()).toBe(true);
-    },
-  );
+  it.each([
+    "accounts",
+    "transactions",
+    "transfers",
+    "budgets",
+    "recurring_rules",
+    "loans",
+    "investment_positions",
+  ] as const)("detects %s in the atomic financial presence read", async (store) => {
+    expect(await ledger.repository.hasFinancialEntities()).toBe(false);
+    const transaction = ledger.database.transaction(store, "readwrite");
+    transaction.objectStore(store).put({ id: `synthetic-${store}` });
+    await new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error);
+    });
+    expect(await ledger.repository.hasFinancialEntities()).toBe(true);
+  });
 
-  it.each(["accounts", "transactions", "transfers", "budgets", "recurring_rules", "loans", "investment_positions", "categories"] as const)(
-    "refuses demo when %s contains a retained record", async (store) => {
-      const tx = ledger.database.transaction(store, "readwrite");
-      tx.objectStore(store).put({ id: `occupied-${store}` });
-      await new Promise<void>((resolve, reject) => { tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error); });
-      expect(await ledger.repository.canSeedDemo()).toBe(false);
-      await expect(seedDemoLedger(ledger.repository)).rejects.toMatchObject({ code: "non_empty_ledger" });
-      const check = ledger.database.transaction("accounts", "readonly").objectStore("accounts").count();
-      const count = await new Promise<number>((resolve, reject) => { check.onsuccess = () => resolve(check.result); check.onerror = () => reject(check.error); });
-      expect(count).toBe(store === "accounts" ? 1 : 0);
-    },
-  );
+  it.each([
+    "accounts",
+    "transactions",
+    "transfers",
+    "budgets",
+    "recurring_rules",
+    "loans",
+    "investment_positions",
+    "categories",
+  ] as const)("refuses demo when %s contains a retained record", async (store) => {
+    const tx = ledger.database.transaction(store, "readwrite");
+    tx.objectStore(store).put({ id: `occupied-${store}` });
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error);
+    });
+    expect(await ledger.repository.canSeedDemo()).toBe(false);
+    await expect(seedDemoLedger(ledger.repository)).rejects.toMatchObject({
+      code: "non_empty_ledger",
+    });
+    const check = ledger.database
+      .transaction("accounts", "readonly")
+      .objectStore("accounts")
+      .count();
+    const count = await new Promise<number>((resolve, reject) => {
+      check.onsuccess = () => resolve(check.result);
+      check.onerror = () => reject(check.error);
+    });
+    expect(count).toBe(store === "accounts" ? 1 : 0);
+  });
 
   it("rolls back every demo insert if a later insert fails", async () => {
     const seed = createDemoLedgerSeed();
-    await expect(ledger.repository.insertDemoIfEmpty({ ...seed, accounts: [seed.accounts[0]!, seed.accounts[0]!] })).rejects.toThrow();
+    await expect(
+      ledger.repository.insertDemoIfEmpty({
+        ...seed,
+        accounts: [seed.accounts[0]!, seed.accounts[0]!],
+      }),
+    ).rejects.toThrow();
     expect(await ledger.repository.canSeedDemo()).toBe(true);
   });
 
   it("permits at most one demo insertion across two IndexedDB connections", async () => {
     const other = await openIndexedDbLedger({ databaseName, factory });
     try {
-      const results = await Promise.allSettled([seedDemoLedger(ledger.repository), seedDemoLedger(other.repository)]);
+      const results = await Promise.allSettled([
+        seedDemoLedger(ledger.repository),
+        seedDemoLedger(other.repository),
+      ]);
       expect(results.filter((item) => item.status === "fulfilled")).toHaveLength(1);
       expect(results.filter((item) => item.status === "rejected")).toHaveLength(1);
       expect(await ledger.repository.listAccounts()).toHaveLength(4);
-    } finally { await other.close(); }
+    } finally {
+      await other.close();
+    }
   });
 
   it("refuses demo if another connection writes after eligibility was read", async () => {
@@ -185,9 +219,13 @@ describe("IndexedDbLedgerRepository", () => {
     try {
       const write = other.database.transaction("budgets", "readwrite");
       write.objectStore("budgets").put({ id: "concurrent-budget" });
-      await expect(seedDemoLedger(ledger.repository)).rejects.toMatchObject({ code: "non_empty_ledger" });
+      await expect(seedDemoLedger(ledger.repository)).rejects.toMatchObject({
+        code: "non_empty_ledger",
+      });
       expect(await ledger.repository.listAccounts()).toHaveLength(0);
-    } finally { await other.close(); }
+    } finally {
+      await other.close();
+    }
   });
 
   it("observes a pending write from a second IndexedDB connection", async () => {
@@ -215,7 +253,9 @@ describe("IndexedDbLedgerRepository", () => {
       write.objectStore("accounts").delete("before");
       write.objectStore("loans").put({ id: "after" });
       await expect(ledger.repository.hasFinancialEntities()).resolves.toBe(true);
-    } finally { await other.close(); }
+    } finally {
+      await other.close();
+    }
   });
 
   it("updates a transaction with split and tags atomically", async () => {

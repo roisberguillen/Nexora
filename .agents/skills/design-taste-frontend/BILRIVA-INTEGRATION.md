@@ -5,6 +5,7 @@
 Taste Skill v2.1.4 is an advisory visual-design tool.
 
 Priority:
+
 1. Bilriva Constitution v0.3.0
 2. Approved Bilriva Design System
 3. Existing application architecture and UX decisions

@@ -1,9 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { HOME_FINANCIAL_COLLECTIONS, type HomeFinancialSnapshot, type HomeFinancialSnapshotResult } from "./HomeFinancialSnapshot";
+import {
+  HOME_FINANCIAL_COLLECTIONS,
+  type HomeFinancialSnapshot,
+  type HomeFinancialSnapshotResult,
+} from "./HomeFinancialSnapshot";
 
 const emptySnapshot = (): HomeFinancialSnapshot => ({
-  accounts: [], transactions: [], transfers: [], transactionSplits: [], categories: [],
-  investmentPositions: [], budgets: [], loans: [], recurringRules: [],
+  accounts: [],
+  transactions: [],
+  transfers: [],
+  transactionSplits: [],
+  categories: [],
+  investmentPositions: [],
+  budgets: [],
+  loans: [],
+  recurringRules: [],
 });
 
 describe("HomeFinancialSnapshot additive contract", () => {
@@ -12,11 +23,17 @@ describe("HomeFinancialSnapshot additive contract", () => {
       status: "coherent",
       snapshot: emptySnapshot(),
       provenance: {
-        backend: "in-memory", ledgerIdentity: "test-ledger", readIdentity: "read-1",
+        backend: "in-memory",
+        ledgerIdentity: "test-ledger",
+        readIdentity: "read-1",
         scope: {
-          kind: "home-financial-v1", collections: HOME_FINANCIAL_COLLECTIONS,
-          currentPeriod: "2026-08", previousPeriod: "2026-07", currency: "EUR",
-          financialMonthStartDay: 1, historicalDataRequired: true,
+          kind: "home-financial-v1",
+          collections: HOME_FINANCIAL_COLLECTIONS,
+          currentPeriod: "2026-08",
+          previousPeriod: "2026-07",
+          currency: "EUR",
+          financialMonthStartDay: 1,
+          historicalDataRequired: true,
         },
         transactionalEvidence: "backend-transaction-complete",
       },
@@ -41,10 +58,23 @@ describe("HomeFinancialSnapshot additive contract", () => {
 
   it("does not make the application revision a transaction certificate", () => {
     const result: HomeFinancialSnapshotResult = {
-      status: "coherent", snapshot: emptySnapshot(), provenance: {
-        backend: "in-memory", ledgerIdentity: "ledger", readIdentity: "read", scope: {
-          kind: "home-financial-v1", collections: HOME_FINANCIAL_COLLECTIONS, currentPeriod: "2026-08", previousPeriod: "2026-07", currency: "EUR", financialMonthStartDay: 1, historicalDataRequired: true,
-        }, transactionalEvidence: "backend-transaction-complete", applicationRevision: 4,
+      status: "coherent",
+      snapshot: emptySnapshot(),
+      provenance: {
+        backend: "in-memory",
+        ledgerIdentity: "ledger",
+        readIdentity: "read",
+        scope: {
+          kind: "home-financial-v1",
+          collections: HOME_FINANCIAL_COLLECTIONS,
+          currentPeriod: "2026-08",
+          previousPeriod: "2026-07",
+          currency: "EUR",
+          financialMonthStartDay: 1,
+          historicalDataRequired: true,
+        },
+        transactionalEvidence: "backend-transaction-complete",
+        applicationRevision: 4,
       },
     };
     expect(result.provenance.transactionalEvidence).toBe("backend-transaction-complete");

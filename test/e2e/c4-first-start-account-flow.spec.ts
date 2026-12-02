@@ -199,7 +199,10 @@ async function navigateToSurface(
   if (isMobileNavigationVisible) {
     if (surface === "profile" || surface === "accounts") {
       await mobileNavigation.getByRole("link", { name: "Menu", exact: true }).click();
-      await page.getByRole("navigation", { name: "Sezioni Menu" }).getByRole("link", { name: surface === "profile" ? "Profilo" : "Conti", exact: true }).click();
+      await page
+        .getByRole("navigation", { name: "Sezioni Menu" })
+        .getByRole("link", { name: surface === "profile" ? "Profilo" : "Conti", exact: true })
+        .click();
       return;
     }
     const labels = {
