@@ -8,6 +8,7 @@ Update this file only when package ownership, entry points or authoritative sour
 | `apps/web/src-tauri` | Tauri native shell | `src/lib.rs`, `tauri.conf.json` | capabilities, Cargo config | `cargo check`; native smoke | ADR 0017, platform matrix |
 | `apps/local-host` | local host foundation | package entry point | network exposure | package tests | ADR 0016 |
 | `packages/application` | shared read/use-case layer | `src/index.ts` | command boundaries | colocated Vitest | architecture |
+| `packages/ledger-contracts` | neutral HOME-013 transactional read contract | `src/index.ts`, `src/TransactionalReadPort.ts` | scope typing and provenance branches | `src/TransactionalReadPort.test.ts` | HOME-013 dossier and Passo 9.2.7 reports; Domain-only dependency |
 | `packages/domain` | entities and financial invariants | `src/index.ts` | Money, transfers, import rows | colocated Vitest | PRD, data model, ADRs |
 | `packages/database` | repositories, migrations, browser adapters | `src/index.ts` | migrations, backup, OPFS/IndexedDB | colocated Vitest; persistence E2E | data model, ADR 0007–0013 |
 | `packages/database-tauri` | native SQLite adapter | `src/openTauriLedger.ts` | SQL adapter, native path | colocated Vitest; Cargo/native smoke | ADR 0017 |
