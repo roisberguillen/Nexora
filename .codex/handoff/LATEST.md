@@ -1,5 +1,18 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-TYPESCRIPT-CONTRACT-VERIFICATION`
+- Step: Passo 9.2.7-A1 — TypeScript Contract Verification
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `TYPESCRIPT CONTRACT VERIFIED — PASS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-TYPESCRIPT-CONTRACT-VERIFICATION.md`](reports/PASSO-9.2.7-A1-HOME013-TYPESCRIPT-CONTRACT-VERIFICATION.md)
+- BatchFor union/open-rest/broad scopes: verified as `never`
+- TS2578: not reproduced under official package tsconfig
+- Main unchanged; merge and Passo 9.2.7-B not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-DIFFERENTIAL-DIAGNOSIS-2026-12-02`
 - Step: Passo 9.2.7-A1 — Final Differential Diagnosis
 - Branch: `codex/home013-a1-contract-hardening`
