@@ -1,5 +1,13 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-VISUAL-ACCEPTANCE`
+- Step: Passo 9.2.7-A1 — Final Visual Acceptance
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FINAL-VISUAL-ACCEPTANCE-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-FINAL-VISUAL-ACCEPTANCE-2026-12-02.md)
+- Main/candidate actual screenshots are pixel-identical; committed expected snapshot is an older Nexora visual baseline
+- Candidate baseline not substituted automatically; user approval remains required
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-MANIFEST-ROOT-CAUSE-FIX`
 - Step: Passo 9.2.7-A1 — Manifest Root Cause Fix
 - Branch: `codex/home013-a1-contract-hardening`
