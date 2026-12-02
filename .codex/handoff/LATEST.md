@@ -1,5 +1,19 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-CORRECTIVE-FINALIZATION-2026-12-02`
+- Step: Passo 9.2.7-A1 — Corrective Finalization
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `A1 PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-CORRECTIVE-FINALIZATION-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-CORRECTIVE-FINALIZATION-2026-12-02.md)
+- Manifest: regenerated and verified in a clean candidate worktree excluding Cargo
+- HOME-013: contract verified; backend lifecycle pending
+- CP1, CP4 and T033: open; Passo 9.2.7-B not authorized
+- Main merge: requires explicit user decision
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-CI-RECONCILIATION-2026-12-02`
 - Step: Passo 9.2.7-A1 — Final CI Reconciliation
 - Branch: `codex/home013-a1-contract-hardening`

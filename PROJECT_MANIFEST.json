@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 6539,
-      "sha256": "104ba19bbac17ddfc7bb7cbf11053aa6f30252909368c91879f470db2ba14524"
+      "size": 9203,
+      "sha256": "3b7216efd65cc506c4f7499b613144ed658da0d19f2dacf4b35ce752b8712af8"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1458,9 +1458,19 @@
       "sha256": "9ccfc232c1f3a11ac9c963f70fe52fce0275d3938b3a05605d7ea8bdbb3a406a"
     },
     {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-CI-RECONCILIATION-2026-12-02.md",
+      "size": 3217,
+      "sha256": "c4215df0e95fdf8609c449379c986fb203e90aa6d1f41b71a0bab01e2e0efb99"
+    },
+    {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-DIAGNOSTIC-COMPLETION-2026-12-02.md",
       "size": 2432,
       "sha256": "e8d0e1a99041f7feb4d196f76b33f8f4039dc758a0cff0a569fad7eb848bedc9"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-DIFFERENTIAL-DIAGNOSIS-2026-12-02.md",
+      "size": 2330,
+      "sha256": "7f13ac1f6ed1b892b17d6c57a0b3e56f7e20de52ea4b48ced7d033d4049ffb0a"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-INDEPENDENT-CI-DIAGNOSTICS-2026-12-02.md",
@@ -1468,9 +1478,19 @@
       "sha256": "b4fa00c1a4fc01d1b9fc0aa280b67568f67e5281131feccd64177f19bfd8816e"
     },
     {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-LOCKFILE-RECOVERY-2026-12-02.md",
+      "size": 2051,
+      "sha256": "ffec1a164b202d325f6637aaf60bb26893503603c4e818056d7a8386945b3b66"
+    },
+    {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-QUALITY-GATE-RECOVERY-2026-12-02.md",
       "size": 4965,
       "sha256": "54736f2cb02c9a17ce5c48c9d9d58a64a50150699dbb4373268393e4785e40bd"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-TYPESCRIPT-CONTRACT-VERIFICATION.md",
+      "size": 3107,
+      "sha256": "af48660915154f26944cf27f18579ed71fc94763a775ba7b7614b4ab1b6bc4ea"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02.md",
@@ -3173,14 +3193,24 @@
       "sha256": "760e3fb2bbf9f8ff902adeddaeabc4bab4c773178fc1fbc861e2a3e7b4ba03e9"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-differential-review.md",
+      "size": 1584,
+      "sha256": "cdf62bf416e4a0df818274c5248a733d320dfee84344fe084f1fe4d01c309a50"
+    },
+    {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-acceptance-review.md",
       "size": 1618,
       "sha256": "ca1aa8ed610058d52abdb12218cf8c8299356a46df5a672b80383d8470b7ae53"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-ci-reconciliation-review.md",
+      "size": 1521,
+      "sha256": "3e0b462091efea78e39d346e21a0152e2555addd2eee49e60ed3374bcfe6cebc"
+    },
+    {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-final-diagnostic-review.md",
-      "size": 1524,
-      "sha256": "e53010c4ed23bc9bd6c0adf882ea39e77054bf54a91f63a5b905ab332e0393f2"
+      "size": 1547,
+      "sha256": "01cb2ff718561d0e79006ec36c1487b237c021db1ae344df6a4cfd2033f0384b"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-independent-ci-review.md",
@@ -3188,9 +3218,19 @@
       "sha256": "e201f64d47fb633746771426d71b415e15ddd24bb6255f151e80ca6850e0b30d"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-lockfile-recovery-review.md",
+      "size": 1412,
+      "sha256": "def9d731f406e19757e84c57af5f1172ac256e9e943b59468b0eccbb89e4e476"
+    },
+    {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-quality-gate-recovery-review.md",
       "size": 1570,
       "sha256": "faebb86f76c98d3bbd4b4228c27ba77dd29693e529c4068779357217fd649fe6"
+    },
+    {
+      "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
+      "size": 1498,
+      "sha256": "cd14c59dd6290467edf637a6743a9bf588104ec977b9fafab173a43c204d70bb"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-validation-branch-handoff-review.md",
@@ -3779,8 +3819,8 @@
     },
     {
       "path": ".github/workflows/home013-a1-diagnostics.yml",
-      "size": 4462,
-      "sha256": "2b03362a2e30c6469f435261afd9708067e158cc7fefdaeb70b4834d96404057"
+      "size": 5490,
+      "sha256": "96e4000bfd0a4c2fb2e5eabcab57e9af167a6e95e59aebafefb16341ba9c2834"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",
