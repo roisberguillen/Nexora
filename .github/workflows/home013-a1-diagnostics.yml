@@ -126,10 +126,41 @@ jobs:
         if: always()
         run: |
           mkdir -p diagnostics
+          git rev-parse HEAD > diagnostics/checkout-sha.txt
           pnpm exec eslint . --max-warnings=0 > diagnostics/eslint.txt 2>&1 || true
           pnpm exec prettier --check . > diagnostics/prettier.txt 2>&1 || true
+          node scripts/project-manifest.mjs --check > diagnostics/manifest.txt 2>&1 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: home013-comparison-${{ matrix.ref }}
           path: diagnostics/
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build candidate before Playwright
+        run: pnpm run build
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Dashboard visual test
+        run: pnpm exec playwright test test/e2e/dashboard.spec.ts --project=chromium-1440
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home013-d02-dashboard-candidate
+          path: |
+            test-results/
+            playwright-report/
