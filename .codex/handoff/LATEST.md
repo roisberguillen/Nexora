@@ -1,5 +1,13 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-MANIFEST-ROOT-CAUSE-FIX`
+- Step: Passo 9.2.7-A1 — Manifest Root Cause Fix
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-MANIFEST-ROOT-CAUSE-FIX-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-MANIFEST-ROOT-CAUSE-FIX-2026-12-02.md)
+- Excluded generated `__pycache__` directories and local `.specify/feature.json`; diagnostics now use RUNNER_TEMP
+- Main unchanged; Cargo preserved; visual closure remains pending
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-MANIFEST-VISUAL-CLOSURE-2026-12-02`
 - Step: Passo 9.2.7-A1 — Manifest and Visual Closure
 - Branch: `codex/home013-a1-contract-hardening`

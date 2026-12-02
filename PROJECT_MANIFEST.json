@@ -1053,21 +1053,6 @@
       "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5"
     },
     {
-      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/core.cpython-314.pyc",
-      "size": 50513,
-      "sha256": "e1b3181bde516cd36e64181a84f27f97a37086a181549433332dbbb450e91eea"
-    },
-    {
-      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/design_system.cpython-314.pyc",
-      "size": 100063,
-      "sha256": "544d11ed3634ce85e50cdb17293b7bb3493474ad21c234d22c2212e6be3e66d1"
-    },
-    {
-      "path": ".agents/skills/ui-ux-pro-max/scripts/__pycache__/reasoning_contract.cpython-314.pyc",
-      "size": 8366,
-      "sha256": "3930fca82038df7c058efa3f5f949dfda8308c63474f04446d20417aabaae971"
-    },
-    {
       "path": ".agents/skills/ui-ux-pro-max/scripts/core.py",
       "size": 41234,
       "sha256": "e544826963efefce3c59b65e18d83d92a5baf571f05458025bf1fa9021eced42"
@@ -1244,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 12961,
-      "sha256": "3ea7e3aa896861825258a89797aedc8ab11a98188eff896a9bdb67bef75f487d"
+      "size": 13489,
+      "sha256": "d7addbaa3820f54eed53d3e92fea30d20b77479d2ea3953bd2aa655e0bd03b81"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1516,6 +1501,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-LOCKFILE-RECOVERY-2026-12-02.md",
       "size": 2051,
       "sha256": "ffec1a164b202d325f6637aaf60bb26893503603c4e818056d7a8386945b3b66"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-MANIFEST-ROOT-CAUSE-FIX-2026-12-02.md",
+      "size": 1658,
+      "sha256": "7c980229b9fc39a72d84b39e6d0b323be7ccbe9179de908f605958941ce45e39"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-MANIFEST-VISUAL-CLOSURE-2026-12-02.md",
@@ -3284,8 +3274,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1685,
-      "sha256": "3ded69e620786b384935d1a424ebc976fade30f10a6ee6fbdc33548c94f965a0"
+      "size": 1667,
+      "sha256": "48ea227d64bec7d17af0cb3dfd93865c75c690533f5e2ea18283917fecca4701"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
@@ -3879,8 +3869,8 @@
     },
     {
       "path": ".github/workflows/home013-a1-diagnostics.yml",
-      "size": 7118,
-      "sha256": "3349f03956afe04550a5cacb77cbffe3bc09ba5d506f66e0274d1a93eb3cd6ce"
+      "size": 7279,
+      "sha256": "df1c19055f8e89f471b5e1bfc0f6906a850523bfb2ffd95191f0128c33d2c36e"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",
@@ -3921,11 +3911,6 @@
       "path": ".specify/.gitignore",
       "size": 586,
       "sha256": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
-    },
-    {
-      "path": ".specify/feature.json",
-      "size": 55,
-      "sha256": "6b898371ca7daf1597b2e3cb7ee53ae5447d01600763c48c07c10014e809ec30"
     },
     {
       "path": ".specify/init-options.json",
@@ -7094,8 +7079,8 @@
     },
     {
       "path": "scripts/project-manifest.mjs",
-      "size": 3199,
-      "sha256": "aca892b92c8125bcce87ea736014bd63ff847e5215ddc9a00fddf538ff6b6811"
+      "size": 3243,
+      "sha256": "b6d6b017ffaf31156b422f9b9125f04f9f56d129c14bf07b09a5dbce07cd65bb"
     },
     {
       "path": "scripts/run-tauri-isolated.mjs",

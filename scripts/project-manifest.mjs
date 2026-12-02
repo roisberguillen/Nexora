@@ -15,11 +15,13 @@ const ignoredDirectories = new Set([
   "playwright-report",
   "target",
   "test-results",
+  "__pycache__",
 ]);
 const ignoredFiles = new Set(["PROJECT_MANIFEST.json"]);
 const ignoredLocalPaths = new Set([
   ".codex/tmp",
   ".codex/tools",
+  ".specify/feature.json",
   "apps/web/.env",
   "apps/web/src-tauri/gen",
   "Nexora-desktop.exe",

@@ -94,12 +94,15 @@ jobs:
         shell: bash
         run: |
           mkdir -p diagnostics
-          cp PROJECT_MANIFEST.json diagnostics-committed-manifest.json
+          committed_manifest="$RUNNER_TEMP/diagnostics-committed-manifest.json"
+          generated_manifest="$RUNNER_TEMP/diagnostics-generated-manifest.json"
+          cp PROJECT_MANIFEST.json "$committed_manifest"
           node scripts/project-manifest.mjs --write
-          sha256sum diagnostics-committed-manifest.json PROJECT_MANIFEST.json > diagnostics/manifest-sha256.txt
-          diff -u diagnostics-committed-manifest.json PROJECT_MANIFEST.json > diagnostics/manifest-diff.txt || true
+          cp PROJECT_MANIFEST.json "$generated_manifest"
+          sha256sum "$committed_manifest" "$generated_manifest" > diagnostics/manifest-sha256.txt
+          diff -u "$committed_manifest" "$generated_manifest" > diagnostics/manifest-diff.txt || true
           git status --short > diagnostics/manifest-status.txt
-          mv diagnostics-committed-manifest.json PROJECT_MANIFEST.json
+          cp "$committed_manifest" PROJECT_MANIFEST.json
       - name: Collect global diagnostics
         if: always()
         run: |
