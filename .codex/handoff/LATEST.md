@@ -1,5 +1,19 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-LOCKFILE-RECOVERY-2026-12-02`
+- Step: Passo 9.2.7-A1 — Frozen Lockfile Recovery
+- Status: `BLOCKED`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-LOCKFILE-RECOVERY-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-LOCKFILE-RECOVERY-2026-12-02.md)
+- Branch: `codex/home013-a1-contract-hardening`
+- Local frozen/offline gate: BLOCKED by Corepack registry DNS (`ENOTFOUND registry.npmjs.org`)
+- Prior CI frozen install: PASS in run `46930048056`
+- Code and Cargo: preserved, not staged
+- HOME-013, CP1, CP4 and T033: open; Passo 9.2.7-B not authorized
+
+This pointer is updated only when a new report is published.
+
+## Previous handoff
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-TYPESCRIPT-CONTRACT-VERIFICATION`
 - Step: Passo 9.2.7-A1 — TypeScript Contract Verification
 - Branch: `codex/home013-a1-contract-hardening`
