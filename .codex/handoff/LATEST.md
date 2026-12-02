@@ -1,5 +1,13 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-MANIFEST-VISUAL-CLOSURE-2026-12-02`
+- Step: Passo 9.2.7-A1 — Manifest and Visual Closure
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-MANIFEST-VISUAL-CLOSURE-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-MANIFEST-VISUAL-CLOSURE-2026-12-02.md)
+- Manifest ordering made locale-independent; CI now emits manifest diff artifacts and compares main/candidate visual runs
+- Independent visual run still pending; Cargo preserved and main unchanged
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-INDEPENDENT-VALIDATION-2026-12-02`
 - Step: Passo 9.2.7-A1 — Final Independent Validation
 - Branch: `codex/home013-a1-contract-hardening`

@@ -81,7 +81,11 @@ async function describeFile(relativePath) {
 
 async function buildManifest() {
   const packageJson = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const paths = (await collectFiles(root)).sort((left, right) => left.localeCompare(right, "en"));
+  // Use a locale-independent bytewise ordering so Windows and Linux produce
+  // identical manifests for the same versioned tree.
+  const paths = (await collectFiles(root)).sort((left, right) =>
+    left < right ? -1 : left > right ? 1 : 0,
+  );
   const files = await Promise.all(paths.map(describeFile));
 
   return {

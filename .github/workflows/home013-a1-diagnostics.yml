@@ -89,6 +89,17 @@ jobs:
             manifest) pnpm run manifest:check ;;
             playwright) pnpm run build && pnpm exec playwright install --with-deps chromium && pnpm exec playwright test test/e2e/dashboard.spec.ts ;;
           esac
+      - name: Explain manifest result
+        if: always() && matrix.check == 'manifest'
+        shell: bash
+        run: |
+          mkdir -p diagnostics
+          cp PROJECT_MANIFEST.json diagnostics-committed-manifest.json
+          node scripts/project-manifest.mjs --write
+          sha256sum diagnostics-committed-manifest.json PROJECT_MANIFEST.json > diagnostics/manifest-sha256.txt
+          diff -u diagnostics-committed-manifest.json PROJECT_MANIFEST.json > diagnostics/manifest-diff.txt || true
+          git status --short > diagnostics/manifest-status.txt
+          mv diagnostics-committed-manifest.json PROJECT_MANIFEST.json
       - name: Collect global diagnostics
         if: always()
         run: |
@@ -137,12 +148,18 @@ jobs:
           path: diagnostics/
 
   visual:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref:
+          - 5cf7c6e0452d40dd571150578dc748cff65a6e16
+          - a9644902afa9b555432fce33bd7f6dc003d52c50
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ matrix.ref }}
       - uses: pnpm/action-setup@v4
         with:
           version: 11.9.0
@@ -160,7 +177,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: home013-d02-dashboard-candidate
+          name: home013-d02-dashboard-${{ matrix.ref }}
           path: |
             test-results/
             playwright-report/
