@@ -28,7 +28,7 @@ P1 aperti: Global Prettier drift and frozen/offline pnpm DNS block; documented r
 
 Perimetro di accettazione corrente: ACCEPT WITH RESERVATIONS.
 Riserve aperte: global Prettier and network-enabled frozen/offline install.
-Prove mancanti: registry access only; repository-wide and targeted Prettier formatting is now green.
+Prove mancanti: independent GitHub run and visual artifacts; repository-wide and targeted Prettier formatting is green.
 Stato dei difetti storici: invariato; nessun difetto UI chiuso da questo mandato.
 
 Gate result: PASS_CON_P1.

@@ -1244,8 +1244,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 11747,
-      "sha256": "3559e79b28f68b6a3972b70ffe3c7c075e219bb06bb4595f34660fe7baf1b3ea"
+      "size": 12401,
+      "sha256": "d1e99bac6a61e1dc4758326b502b465400d3246be271b3496ac34f979c16b418"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1496,6 +1496,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-GATE-REMEDIATION-2026-12-02.md",
       "size": 2550,
       "sha256": "ddec1948908d8a197553d4634ffc9df15c92d92e242f41f6f8d6637d79c7d9d7"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-INDEPENDENT-VALIDATION-2026-12-02.md",
+      "size": 2202,
+      "sha256": "f75a1e5c6b8fdabc807759a74b820eeb96e7de998e3d34c44a669e408dda40fc"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FORMAT-MANIFEST-REMEDIATION-2026-12-02.md",
@@ -3274,8 +3279,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1699,
-      "sha256": "d9e2e67e6a9fdb9fbac1c3e994a28a5fddc6f1ebe3b96249c783f3d98a0f0a69"
+      "size": 1653,
+      "sha256": "9370fcbd8da5d709d3f648800cd4466cd3c4a3fd5e4f7d802c0d27e203f772b4"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
@@ -3869,8 +3874,8 @@
     },
     {
       "path": ".github/workflows/home013-a1-diagnostics.yml",
-      "size": 5490,
-      "sha256": "96e4000bfd0a4c2fb2e5eabcab57e9af167a6e95e59aebafefb16341ba9c2834"
+      "size": 6300,
+      "sha256": "375b777500fd46a90ea995d2efbd6b4040c8635ad78fccbd801cfbefc1283057"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",

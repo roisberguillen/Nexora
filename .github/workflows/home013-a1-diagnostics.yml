@@ -19,7 +19,7 @@ jobs:
       matrix:
         ref:
           - 5cf7c6e0452d40dd571150578dc748cff65a6e16
-          - 90e7f9d83d5cba220adccf44bf61dd31a69b3e3d
+          - a9644902afa9b555432fce33bd7f6dc003d52c50
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -107,7 +107,7 @@ jobs:
       matrix:
         ref:
           - 5cf7c6e0452d40dd571150578dc748cff65a6e16
-          - 90e7f9d83d5cba220adccf44bf61dd31a69b3e3d
+          - a9644902afa9b555432fce33bd7f6dc003d52c50
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -164,3 +164,27 @@ jobs:
           path: |
             test-results/
             playwright-report/
+
+  frozen-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: pnpm
+      - name: Seed the official pnpm store
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Remove installed modules before offline verification
+        shell: bash
+        run: rm -rf node_modules packages/*/node_modules apps/*/node_modules
+      - name: Frozen offline lockfile gate
+        run: corepack pnpm install --frozen-lockfile --offline --ignore-scripts
+      - name: Record lockfile integrity
+        run: sha256sum pnpm-lock.yaml
