@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS`
+- Step: IndexedDB financial mapping and transactional correctness
+- Branch: `codex/home013-b-backend-producer`
+- Status: `BLOCKED — SPECIFIC ARCHITECTURAL DECISION REQUIRED`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS.md`](reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS.md)
+- Mapping must reuse official record/domain mappers; package graph requires an explicit workspace dependency and lockfile decision.
+
 - Mandate: `PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION`
 - Step: IndexedDB transactional backend
 - Branch: `codex/home013-b-backend-producer`
