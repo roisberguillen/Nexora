@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 14633,
-      "sha256": "8459ceed1c06c4e748810f4aa7911a8b43a7d7b4552ac5ae0f5b6e51ee64ba69"
+      "size": 15120,
+      "sha256": "4674a077cd9008d37df2eb982ce05d5a1a94c57034f6978ebf6730ccd7341d5d"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1441,6 +1441,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A-HOME013-LEDGER-CONTRACTS-IMPLEMENTATION-2026-12-01.md",
       "size": 5279,
       "sha256": "c7562309d8891912987cc269675b561c0034d526a9aa867a506d8241d2e3df7b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03.md",
+      "size": 1745,
+      "sha256": "dcbec32bddc87e70757d1afaddef050fa0d58c60b3c7f7343c023fc7d0126c8e"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-APPROVED-VISUAL-BASELINE-UPDATE-2026-12-02.md",
@@ -3284,8 +3289,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1663,
-      "sha256": "dc891d0048690386e3a9fa4582b8014288e1b0b193c29714f21b6a4213d3d0fc"
+      "size": 1674,
+      "sha256": "a8d4deec6b1f1b630dcae29aff4d74180a84d9f2daf1cd8a4d4bda73db7356b6"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
@@ -7420,7 +7425,7 @@
     {
       "path": "test/e2e/transactions.spec.ts",
       "size": 20483,
-      "sha256": "f6d3dec619f7ad8d15f2c14117ae2428f013b28762148010b8e50a6c259d5c4f"
+      "sha256": "5b4784f0430c0a200d5cb80e0a0204d416bf57095a2b255b4cddde48074ebfb9"
     },
     {
       "path": "test/project-privacy.test.ts",

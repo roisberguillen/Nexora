@@ -1,5 +1,11 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03`
+- Step: Passo 9.2.7-A1 — Global Design System Test Reconciliation
+- Status: `PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03.md`](reports/PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03.md)
+- Transactions expectations reconciled to approved Financial Precision surface tokens; Conti snapshot remains pending user approval
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-APPROVED-VISUAL-BASELINE-UPDATE-2026-12-02`
 - Step: Passo 9.2.7-A1 — Approved Visual Baseline Update
 - Branch: `codex/home013-a1-contract-hardening`

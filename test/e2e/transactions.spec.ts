@@ -366,7 +366,7 @@ test("le impostazioni applicano il tema chiaro e scuro anche dopo il reload", as
 
   await theme.selectOption("dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(16, 24, 39)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 30, 36)");
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -374,7 +374,7 @@ test("le impostazioni applicano il tema chiaro e scuro anche dopo il reload", as
   await page.goto("/#settings");
   await page.getByLabel("Tema").selectOption("light");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(246, 247, 251)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 250, 250)");
 });
 
 test("le impostazioni applicano dimensione testo e riduzione animazioni", async ({ page }) => {
