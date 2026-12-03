@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { createTransactionalReadPort, type TransactionalCollectionReader } from "./TransactionalReadProducer";
+
+const evidence = {
+  backend: "in-memory" as const,
+  ledgerIdentity: "ledger-1",
+  readIdentity: "read-1",
+  historicalDataProvided: true as const,
+  transactionalEvidence: "backend-transaction-complete" as const,
+};
+
+function reader(readAtomically: TransactionalCollectionReader["readAtomically"]): TransactionalCollectionReader {
+  return { evidence, readAtomically };
+}
+
+describe("transactional read producer", () => {
+  it("returns a coherent scoped batch with complete provenance", async () => {
+    const port = createTransactionalReadPort(
+      reader(async () => ({ accounts: [{ id: "a" }] as never })),
+    );
+    const result = await port.read({ collections: ["accounts"], historicalDataRequired: true });
+    expect(result).toEqual({
+      status: "coherent",
+      batch: { accounts: [{ id: "a" }] },
+      provenance: { ...evidence, scopeEvidence: ["accounts"] },
+    });
+  });
+
+  it("fails closed for incomplete, duplicate, empty and unknown scopes", async () => {
+    const port = createTransactionalReadPort(reader(async () => ({ accounts: [] as never })));
+    for (const request of [
+      { collections: [], historicalDataRequired: true },
+      { collections: ["accounts", "accounts"], historicalDataRequired: true },
+      { collections: ["unknown"], historicalDataRequired: true },
+      { collections: ["accounts"] },
+    ]) {
+      const result = await port.read(request as never);
+      expect(result).toEqual({ status: "unsupported", reason: "scope-incomplete" });
+    }
+  });
+
+  it("does not emit a partial batch when the backend omits a requested collection", async () => {
+    const port = createTransactionalReadPort(reader(async () => ({ accounts: [] as never })));
+    const result = await port.read({
+      collections: ["accounts", "categories"],
+      historicalDataRequired: true,
+    } as never);
+    expect(result).toEqual({ status: "unsupported", reason: "scope-incomplete" });
+  });
+
+  it.each([
+    ["write-during-read", "invalidated", "write-during-read"],
+    ["ledger-changed", "invalidated", "ledger-changed"],
+    ["connection-closed", "invalidated", "connection-closed"],
+    ["transaction-failed", "failed", "transaction-failed"],
+    ["other failure", "failed", "read-failed"],
+  ])("classifies %s without provenance", async (message, status, reason) => {
+    const port = createTransactionalReadPort(reader(async () => {
+      throw new Error(message);
+    }));
+    const result = await port.read({ collections: ["accounts"], historicalDataRequired: true });
+    expect(result).toEqual(status === "invalidated" ? { status, reason } : { status, code: reason });
+  });
+});

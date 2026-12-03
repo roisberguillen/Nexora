@@ -12,3 +12,8 @@ export {
   type TransactionalReadRequest,
   type TransactionalReadResult,
 } from "./TransactionalReadPort";
+export {
+  createTransactionalReadPort,
+  type TransactionalCollectionReader,
+  type TransactionalReadEvidence,
+} from "./TransactionalReadProducer";

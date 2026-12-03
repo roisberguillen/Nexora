@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03`
+- Step: HOME-013 backend transactional producer
+- Branch: `codex/home013-b-backend-producer`
+- Status: `B VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md`](reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md)
+- Neutral producer and fail-closed scope/provenance handling implemented; persistent backend transaction adapters still require independent integration evidence
+
 - Mandate: `PASSO-9.2.7-A1-EXECUTE-FINAL-MERGE-2026-12-03`
 - Step: Final Acceptance and Authorized Merge
 - Status: `A1 ACCEPTED — MERGED — POST-MERGE VALIDATION PENDING`

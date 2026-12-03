@@ -1,0 +1,29 @@
+# UI/UX change review
+
+Manifest: nexora-ui-ux-mobile-desktop/v1
+Data: 2026-12-03
+Schermata: Nessuna superficie UI — producer ledger neutrale
+Route: N/A — nessuna route modificata
+Flusso principale: N/A — producer non integrato nell’applicazione
+Reviewer/fase: Codex — Passo 9.2.7-B backend producer
+Modifiche: `packages/ledger-contracts` producer e test; nessun React, shell, Home o token.
+
+| Area | ID | Esito | Evidenza / N.A. |
+| --- | --- | --- | --- |
+| Universale | U-01 | PASS | Producer neutrale, fail-closed e senza superficie UI. |
+| Mobile | M-01 | N/A | Nessuna superficie mobile modificata. |
+| Desktop | D-01 | N/A | Nessuna superficie desktop modificata. |
+| Tablet | T-01 | N/A | Nessuna superficie tablet modificata. |
+| Visuale | V-01 | N/A | Nessun componente visivo modificato. |
+| Ricerca | R-01 | N/A | Nessun flusso di ricerca modificato. |
+| Form | F-01 | N/A | Nessun form modificato. |
+| Feedback | FB-01 | N/A | Nessuno stato UI modificato. |
+| Accessibilità | A-01 | N/A | Nessun controllo interattivo modificato. |
+| Finanza | FN-01 | PASS | Solo tipi di dominio esistenti; nessuna formula o persistenza modificata. |
+| Performance | P-01 | N/A | Nessun percorso runtime integrato. |
+
+P0 aperti: Nessuno
+P1/P2 aperti: Nessuno
+Esito: PASS
+
+Riserva: la futura integrazione Home richiede una review separata e non è approvata da questo documento.

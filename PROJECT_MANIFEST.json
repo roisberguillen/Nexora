@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 16589,
-      "sha256": "d8de932f7acffc26841ebcc35c98825b6d4df53709e1f2faeb106e2226f888ea"
+      "size": 17095,
+      "sha256": "e47a5a89d1238777fea6b7fc8dcc15763cbeacd1407ae5d337a41bdb2e68b840"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1561,6 +1561,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-VALIDATION-BRANCH-2026-12-02.md",
       "size": 1717,
       "sha256": "6c58a2fc90af4832188a0a88b2e00fd1054a63ae463a1943860890b2349e3613"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md",
+      "size": 2874,
+      "sha256": "0118d2dcc05ae7eb8a8e76e301225678fde59dc631181e1dbaa6ba7ecbcb0b29"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3328,6 +3333,11 @@
       "sha256": "c367d8e6d7a499917bc6bdc7926e932402bc93af5400e37676193b4d11490dc5"
     },
     {
+      "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
+      "size": 1385,
+      "sha256": "434dba545ee628c1880894094fb7bd6be5e5c602bcb34793a00e1094517f8ce1"
+    },
+    {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
       "size": 1359,
       "sha256": "60ed2b9d6fb167afff0ab6f6b59d6c26de03bec920ba86a94333515432935b87"
@@ -3794,8 +3804,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 620,
-      "sha256": "a4c3f64a4b14db7b12785b1109048058cdd2cf00b453312ff75912f0ab5765be"
+      "size": 565,
+      "sha256": "906824efb19cc1034edd1339b338e6ebefc95b04bfeba9d888add9b18341313d"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3824,8 +3834,8 @@
     },
     {
       "path": ".codex/state/roadmap-progress.md",
-      "size": 25081,
-      "sha256": "02063331b563079758366830ad2b5b850659af1e9a41b921611af7b7f114417a"
+      "size": 25234,
+      "sha256": "697bb4aa832d1228fd206f5c3f80c141b649b5cb5cb0540496db60e084f8bd16"
     },
     {
       "path": ".codex/state/test-evidence.md",
@@ -6893,9 +6903,19 @@
       "sha256": "786346daea176d8a54151ebbbf1dda380f944fc97a2f3ea1320186bd98ddafba"
     },
     {
+      "path": "packages/ledger-contracts/src/TransactionalReadProducer.test.ts",
+      "size": 2782,
+      "sha256": "3baa0e911c20105ef3128b23c7a31e793fda0e7a01d45187b7c19998a0822551"
+    },
+    {
+      "path": "packages/ledger-contracts/src/TransactionalReadProducer.ts",
+      "size": 2684,
+      "sha256": "185297da98db916efee75b229a36143ee44a3a2ae85d0bf38dff902ee8efb4dd"
+    },
+    {
       "path": "packages/ledger-contracts/src/index.ts",
-      "size": 398,
-      "sha256": "3e738a2a06330d06a662d30aacb423bb9d6aafc274ff94a4336ec5b9fa38e3d4"
+      "size": 548,
+      "sha256": "3b95f193e12fc202a7331823f3e61ecd833dfa2babeb37ad25b489463e6f707e"
     },
     {
       "path": "packages/ledger-contracts/tsconfig.json",

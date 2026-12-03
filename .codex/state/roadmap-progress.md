@@ -5,6 +5,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 
 | Phase | Verified state | Evidence location |
 |---|---|---|
+| 9.2.7-B | implementation slice complete — validation pending | `.codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md` |
 | 0–6 | complete | roadmap evidence sections |
 | 7 | complete | roadmap Phase 7 evidence; native schema 13 verification |
 | 8 | complete | roadmap Phase 8 evidence and phase audit |
