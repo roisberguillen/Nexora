@@ -34,14 +34,27 @@ describe("IndexedDB transactional producer", () => {
       expect(result.status).toBe("coherent");
       if (result.status === "coherent") {
         expect(result.batch.accounts).toHaveLength(seed.accounts.length);
-        expect(result.batch.transactions).toHaveLength(seed.transactions.length);
-        expect(result.batch.accounts[0]).toHaveProperty("currency");
-        const expected = seed.transactions.find(
-          (item) => item.id === result.batch.transactions[0]?.id,
+        const expectedTransactions = [
+          ...seed.transactions,
+          ...seed.transfers.flatMap((bundle) => [
+            bundle.debitTransaction,
+            bundle.creditTransaction,
+            ...(bundle.feeTransaction ? [bundle.feeTransaction] : []),
+          ]),
+        ];
+        expect(result.batch.transactions).toHaveLength(expectedTransactions.length);
+        expect(new Set(result.batch.transactions.map((item) => item.id)).size).toBe(
+          expectedTransactions.length,
         );
-        expect(result.batch.transactions[0]?.amount.amountMinor).toBe(expected?.amount.amountMinor);
+        for (const expected of expectedTransactions) {
+          const actual = result.batch.transactions.find((item) => item.id === expected.id);
+          expect(actual?.amount.amountMinor).toBe(expected.amount.amountMinor);
+          expect(actual?.amount.currency).toBe(expected.amount.currency);
+          expect(actual?.kind).toBe(expected.kind);
+          expect(actual?.accountId).toBe(expected.accountId);
+        }
+        expect(result.batch.accounts[0]).toHaveProperty("currency");
         expect(typeof result.batch.transactions[0]?.amount.amountMinor).toBe("bigint");
-        expect(result.batch.transactions[0]?.amount.currency).toBe(expected?.amount.currency);
       }
     } finally {
       await ledger.close();

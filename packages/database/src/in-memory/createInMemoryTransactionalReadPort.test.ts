@@ -40,11 +40,29 @@ describe("in-memory transactional backend", () => {
     expect(result.status).toBe("coherent");
     if (result.status === "coherent") {
       expect(result.batch.accounts).toHaveLength(seed.accounts.length);
-      expect(result.batch.transactions).toHaveLength(seed.transactions.length);
+      const expectedTransactions = [
+        ...seed.transactions,
+        ...seed.transfers.flatMap((bundle) => [
+          bundle.debitTransaction,
+          bundle.creditTransaction,
+          ...(bundle.feeTransaction ? [bundle.feeTransaction] : []),
+        ]),
+      ];
+      expect(result.batch.transactions).toHaveLength(expectedTransactions.length);
+      expect(new Set(result.batch.transactions.map((item) => item.id)).size).toBe(
+        expectedTransactions.length,
+      );
+      for (const expected of expectedTransactions) {
+        const actual = result.batch.transactions.find((item) => item.id === expected.id);
+        expect(actual?.amount.amountMinor).toBe(expected.amount.amountMinor);
+        expect(actual?.amount.currency).toBe(expected.amount.currency);
+        expect(actual?.kind).toBe(expected.kind);
+        expect(actual?.accountId).toBe(expected.accountId);
+      }
       const before = result.batch.accounts[0]?.name;
       const account = result.batch.accounts[0]!;
       await repository.updateAccount(account.update({ name: "changed" }));
-      expect((await repository.listAccounts())[0]?.name).toBe("changed");
+      expect((await repository.findAccountById(account.id))?.name).toBe("changed");
       expect(result.batch.accounts[0]?.name).toBe(before);
     }
   });

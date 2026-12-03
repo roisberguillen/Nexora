@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22-HOME013-FIXTURE-CORRECTION`
+- Step: Financial fixture expectation correction
+- Status: `CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B22-HOME013-FIXTURE-CORRECTION.md`](reports/PASSO-9.2.7-B22-HOME013-FIXTURE-CORRECTION.md)
+- Expectations now include seed transactions plus transfer legs and compare IDs, Money, currency, kind and account relationships.
 - Mandate: `PASSO-9.2.7-B22-HOME013-TARGETED-CI-FIX`
 - Step: Targeted CI blocker fix
 - Status: `CI VALIDATION PENDING`

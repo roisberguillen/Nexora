@@ -42,3 +42,4 @@ Le nuove fixture e verifiche finanziarie sono test-only e non modificano superfi
 La chiusura residua del producer è backend/test-only e non modifica superfici UI.
 La correzione CI e dei test producer è backend/test-only e non modifica superfici UI.
 Il fix del test di stabilizzazione scope è test-only e non modifica superfici UI.
+La correzione delle aspettative fixture è test-only e non modifica superfici UI.
