@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 18953,
-      "sha256": "2999ad36abd79ee4d0ef6f84bba0a3992e17518ecfcf1646e828d8bd89fdc524"
+      "size": 19422,
+      "sha256": "34368622d96606b2116382aa167491bf2334028123833e034ddd8b4cee9ecf2e"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1581,6 +1581,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION.md",
       "size": 1118,
       "sha256": "c032a4b7fcf97d895773b5fbe8172ffabd7d49532638884fdc5b2dd0eb23df97"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-AUTHORIZED-FINANCIAL-CORRECTNESS.md",
+      "size": 1110,
+      "sha256": "c2b8aee5b9ea2157815563f36424d1782a4e021e1f965a5c36d4c516fde162fb"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS.md",
@@ -3354,8 +3359,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 1703,
-      "sha256": "c5327c4bd883cc1431649fd20093a487bb613da42b7f89dd802f37e475004a1a"
+      "size": 1801,
+      "sha256": "e87645bcbcfca73deebd2f0953eed50e65001e465b7f8fcf18c40f9adc3a5328"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",

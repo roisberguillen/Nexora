@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-AUTHORIZED-UNBLOCK`
+- Step: Financial mapping and transactional correctness
+- Status: `VALIDATION PENDING — ENVIRONMENT BLOCKED`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-AUTHORIZED-FINANCIAL-CORRECTNESS.md`](reports/PASSO-9.2.7-B21-HOME013-AUTHORIZED-FINANCIAL-CORRECTNESS.md)
+- DEC-B01/B02 are approved, but the official pnpm 11.9.0 offline lockfile procedure is unavailable because Corepack cannot resolve registry.npmjs.org.
 
 - Mandate: `PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS`
 - Step: IndexedDB financial mapping and transactional correctness
