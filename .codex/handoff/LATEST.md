@@ -1,4 +1,10 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-CI-WORKSPACE-RECOVERY`
+- Step: CI-assisted workspace recovery
+- Status: `ARTIFACT READY — RECOVERY REQUIRED`
+- Workflow: `.github/workflows/home013-b-workspace-recovery.yml`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-CI-WORKSPACE-RECOVERY.md`](reports/PASSO-9.2.7-B21-HOME013-CI-WORKSPACE-RECOVERY.md)
+- The workflow is manual, read-only to repository contents, and performs no commit/push.
 - Mandate: `PASSO-9.2.7-B21-HOME013-AUTHORIZED-UNBLOCK`
 - Step: Financial mapping and transactional correctness
 - Status: `VALIDATION PENDING — ENVIRONMENT BLOCKED`

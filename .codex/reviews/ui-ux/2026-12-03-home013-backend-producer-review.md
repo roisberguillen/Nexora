@@ -32,3 +32,4 @@ La slice B.1 aggiunge solo un adapter database in-memory e test; nessuna superfi
 La slice B.2 aggiunge solo l'adapter IndexedDB e test; nessuna superficie UI cambia.
 Il mandato B.2.1 è bloccato prima di modifiche applicative; nessuna superficie UI cambia.
 DEC-B01/B02 sono documentate; la validazione resta bloccata dall'ambiente pnpm e non modifica UI.
+Il workflow CI di recovery è solo infrastrutturale e non modifica superfici UI.
