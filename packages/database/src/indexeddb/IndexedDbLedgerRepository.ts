@@ -59,6 +59,11 @@ import {
 } from "../records/LedgerRecords";
 import { PersistenceError } from "../sqlite/PersistenceError";
 import type { ValidatedPortableLedgerSnapshot } from "../backup/PortableLedgerSnapshot";
+import {
+  createTransactionalReadPort,
+  type LedgerCollection,
+  type NeutralTransactionalReadPort,
+} from "../../../ledger-contracts/src";
 
 type EntityStore =
   | "accounts"
@@ -106,6 +111,55 @@ interface TransactionTrashRecord {
 export class IndexedDbLedgerRepository implements LedgerRepository {
   private operationTail: Promise<void> = Promise.resolve();
   private isClosed = false;
+
+  public createTransactionalReadPort(ledgerIdentity: string): NeutralTransactionalReadPort {
+    let readSequence = 0;
+    return createTransactionalReadPort({
+      readAtomically: async (collections: readonly LedgerCollection[]) => {
+        const stores = collections.flatMap((collection) =>
+          collection === "transactions" || collection === "transfers"
+            ? ["transactions", "transfers", "transaction_trash"]
+            : collection === "transactionSplits"
+              ? ["transaction_splits"]
+              : [
+                  collection === "investmentPositions"
+                    ? "investment_positions"
+                    : collection === "recurringRules"
+                      ? "recurring_rules"
+                      : collection,
+                ],
+        ) as EntityStore[];
+        const uniqueStores = [...new Set(stores)];
+        return this.withTransaction(uniqueStores, "readonly", async (transaction) => {
+          const batch: Record<string, readonly unknown[]> = {};
+          for (const collection of collections) {
+            const store =
+              collection === "transactionSplits"
+                ? "transaction_splits"
+                : collection === "investmentPositions"
+                  ? "investment_positions"
+                  : collection === "recurringRules"
+                    ? "recurring_rules"
+                    : collection;
+            const rows = await requestResult<unknown[]>(
+              transaction.objectStore(store as EntityStore).getAll(),
+            );
+            batch[collection] = rows;
+          }
+          return {
+            batch,
+            evidence: {
+              backend: "indexeddb" as const,
+              ledgerIdentity,
+              readIdentity: `${ledgerIdentity}:read:${++readSequence}`,
+              historicalDataProvided: true as const,
+              transactionalEvidence: "backend-transaction-complete" as const,
+            },
+          };
+        });
+      },
+    });
+  }
 
   public constructor(private readonly database: IDBDatabase) {}
 

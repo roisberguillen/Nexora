@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 18051,
-      "sha256": "ed9320860c1e78c305701c5a6afe81a699ddfc9922d8c455ef3a343d5e1e7057"
+      "size": 18456,
+      "sha256": "be01e1ddda7d4aed2e09de3e0be4b3eca44e180865058e06d773098f521dbbcd"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1576,6 +1576,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B1-HOME013-INMEMORY-INTEGRATION.md",
       "size": 1518,
       "sha256": "719c8a36e45b351622ecc38587ed6a7d50fe248e6b2656c20e95c549e194c8de"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION.md",
+      "size": 1118,
+      "sha256": "c032a4b7fcf97d895773b5fbe8172ffabd7d49532638884fdc5b2dd0eb23df97"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3344,8 +3349,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 1527,
-      "sha256": "eab5b7db4070ffb3ebe63ef97b1f52b56e6c17da4de3c9f7655eb80e5dd74aac"
+      "size": 1612,
+      "sha256": "40892f1337d28b97ae63203a4036b308bb3edc40a6d104c7b619423df1148515"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3814,8 +3819,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 565,
-      "sha256": "906824efb19cc1034edd1339b338e6ebefc95b04bfeba9d888add9b18341313d"
+      "size": 549,
+      "sha256": "0b7fa1c21325a5470c13e53e1ea63fd5428e664ee7db356e62acee704233a160"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -6249,8 +6254,13 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbLedgerRepository.ts",
-      "size": 110015,
-      "sha256": "28383e30e4a2e4d70e48d30f724b8dfd2179849c7875a180fc3be29a15c5aa03"
+      "size": 112156,
+      "sha256": "c83977a6d6748ea5d7a4efc691cbc8786c80f1f39b7609ecb0dda974243c9002"
+    },
+    {
+      "path": "packages/database/src/indexeddb/IndexedDbTransactionalRead.test.ts",
+      "size": 975,
+      "sha256": "bd4c9bebc7be36b9807455cfff96ebb6635460181d984ca4f72f69c86ddb698c"
     },
     {
       "path": "packages/database/src/indexeddb/openIndexedDbLedger.ts",

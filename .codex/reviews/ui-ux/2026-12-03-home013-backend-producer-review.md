@@ -29,3 +29,4 @@ Esito: PASS
 Riserva: la futura integrazione Home richiede una review separata e non è approvata da questo documento.
 L'hardening B02/B03 resta privo di impatto UI.
 La slice B.1 aggiunge solo un adapter database in-memory e test; nessuna superficie UI cambia.
+La slice B.2 aggiunge solo l'adapter IndexedDB e test; nessuna superficie UI cambia.

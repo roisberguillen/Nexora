@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION`
+- Step: IndexedDB transactional backend
+- Branch: `codex/home013-b-backend-producer`
+- Status: `B.2 IMPLEMENTED AND VERIFIED`
+- Report: [`reports/PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION.md`](reports/PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION.md)
+- Real IndexedDB readonly multi-store transaction verified; OPFS/Tauri remain outside scope.
+
 - Mandate: `PASSO-9.2.7-B1-HOME013-INMEMORY-INTEGRATION`
 - Step: In-memory transactional backend
 - Branch: `codex/home013-b-backend-producer`
