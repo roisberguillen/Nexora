@@ -1,5 +1,11 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03`
+- Step: Passo 9.2.7-A1 — Accounts Visual Baseline Review
+- Status: `VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03.md`](reports/PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03.md)
+- Added independent main/candidate Accounts visual job with always-uploaded artifacts; official snapshot unchanged
+
 - Mandate: `PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03`
 - Step: Passo 9.2.7-A1 — Global Design System Test Reconciliation
 - Status: `PASS WITH RESERVATIONS`

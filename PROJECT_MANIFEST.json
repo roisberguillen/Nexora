@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 15120,
-      "sha256": "4674a077cd9008d37df2eb982ce05d5a1a94c57034f6978ebf6730ccd7341d5d"
+      "size": 15550,
+      "sha256": "f401aa7936f22fc8c4de2d09e05e57b93bc528ac873778f1cc4dad2e83a02d23"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1441,6 +1441,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A-HOME013-LEDGER-CONTRACTS-IMPLEMENTATION-2026-12-01.md",
       "size": 5279,
       "sha256": "c7562309d8891912987cc269675b561c0034d526a9aa867a506d8241d2e3df7b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03.md",
+      "size": 1190,
+      "sha256": "f41e8d3d3179e3ac1f0f2dc2b7a31e6d092669616430d32d921fbb51c24fa205"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03.md",
@@ -3289,8 +3294,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1674,
-      "sha256": "a8d4deec6b1f1b630dcae29aff4d74180a84d9f2daf1cd8a4d4bda73db7356b6"
+      "size": 1690,
+      "sha256": "9bfa6d78374cd8c087b747d728eb5d7096c3120cef83e677891f79161b867092"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
@@ -3884,8 +3889,8 @@
     },
     {
       "path": ".github/workflows/home013-a1-diagnostics.yml",
-      "size": 7216,
-      "sha256": "6ad4c1cff0a5da284163218a2e539d68e3289ed4d8607477e31dc8d4a3b4261d"
+      "size": 8257,
+      "sha256": "021d24fa05d0bebbf9bbe5071fffb59a0e37f54ab6c5fb2d2c7aa81e8bfabd70"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",

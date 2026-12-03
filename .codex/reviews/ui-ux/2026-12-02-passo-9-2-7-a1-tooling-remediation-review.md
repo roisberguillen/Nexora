@@ -28,7 +28,7 @@ P1 aperti: Global Prettier drift and frozen/offline pnpm DNS block; documented r
 
 Perimetro di accettazione corrente: ACCEPT WITH RESERVATIONS.
 Riserve aperte: global Prettier and network-enabled frozen/offline install.
-Prove mancanti: separate Conti visual artifact comparison and user approval; Transactions assertions now use approved global surface tokens.
+Prove mancanti: Accounts main/candidate artifacts and user approval of any replacement baseline; Transactions assertions use approved global surface tokens.
 Stato dei difetti storici: invariato; nessun difetto UI chiuso da questo mandato.
 
 Gate result: PASS_CON_P1.

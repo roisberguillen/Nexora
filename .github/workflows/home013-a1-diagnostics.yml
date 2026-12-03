@@ -185,6 +185,41 @@ jobs:
             test-results/
             playwright-report/
 
+  accounts-visual:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref:
+          - 5cf7c6e0452d40dd571150578dc748cff65a6e16
+          - "${{ github.sha }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build before Accounts Playwright
+        run: pnpm run build
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Accounts visual test
+        run: pnpm exec playwright test test/e2e/accounts.spec.ts --project=chromium-1440
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home013-accounts-visual-${{ matrix.ref }}
+          path: |
+            test-results/
+            playwright-report/
+
   frozen-offline:
     runs-on: ubuntu-latest
     timeout-minutes: 30
