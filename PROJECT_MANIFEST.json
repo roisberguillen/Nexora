@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 22853,
-      "sha256": "19c2c2356db2fa4a120b20f87b85b8b1a27b1861851e797566b940ca37c3cdf6"
+      "size": 23207,
+      "sha256": "240f1fb530ef92bedad2d2eb3a65e4a76d38eb5b1ae2ea25cb92fb5af2441b3d"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1621,6 +1621,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-VERIFIED-RECOVERY-IMPLEMENTATION.md",
       "size": 1109,
       "sha256": "ef2c9fe882020ec60e4d45006043021135752d50d7c5ce2e66afa3d68910998e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B22-HOME013-CI-RESTORATION.md",
+      "size": 1394,
+      "sha256": "d9759cd3e33382d853e1c87f7882c721461b0234c08ee0e2d07a078b6b040a64"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE.md",
@@ -3399,8 +3404,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 2487,
-      "sha256": "707f91262e3eeb71080726085735c67747c60f59fd1eec245ef1a6f68835f434"
+      "size": 2574,
+      "sha256": "2c78923d0e3019fccd3629ed9d68d1f6518a69cbff327666ab37ed843718458c"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -6289,8 +6294,8 @@
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.test.ts",
-      "size": 2446,
-      "sha256": "c6dc5c5d5f76bf84c79febb988711a7e88850fdcdbecbd4b213a0fab165bd2fc"
+      "size": 2555,
+      "sha256": "f38d81c55930bbaffd377a6029538a66028482bed206348874c3248fc3ceedcb"
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.ts",
@@ -6314,8 +6319,8 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbTransactionalRead.test.ts",
-      "size": 2062,
-      "sha256": "b4eb808529d9ca99702d9e440c5ff76ffc2d992c8d5ac2ef248109f31d679546"
+      "size": 2340,
+      "sha256": "7e2757de0d7703c6adfcc16740b683998ffd9147dc8ba7c5458c7c0113aa7381"
     },
     {
       "path": "packages/database/src/indexeddb/openIndexedDbLedger.ts",
@@ -6989,13 +6994,13 @@
     },
     {
       "path": "packages/ledger-contracts/src/TransactionalReadProducer.test.ts",
-      "size": 4043,
-      "sha256": "38bfcd0fb8d6d5d18097590e6ead8afc24320086ebbd050e2ffe589aea3d54ac"
+      "size": 4712,
+      "sha256": "d90658980f3131f476373af67a3f4146217857a54c4f46aa3b404220919d97b5"
     },
     {
       "path": "packages/ledger-contracts/src/TransactionalReadProducer.ts",
-      "size": 3871,
-      "sha256": "f2b38fa3e2a13daf9443b3728d9efb67a7e85b9bbe65e02fb0f65503bc18e177"
+      "size": 4009,
+      "sha256": "09813a21cb0dcf806af339684226c84298bbe4ac0a083adc87d9b147f18a37e0"
     },
     {
       "path": "packages/ledger-contracts/src/index.ts",

@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22-HOME013-CI-RESTORATION`
+- Step: CI restoration and producer verification
+- Status: `CI RESTORED — R01/R02 VERIFIED`
+- Report: [`reports/PASSO-9.2.7-B22-HOME013-CI-RESTORATION.md`](reports/PASSO-9.2.7-B22-HOME013-CI-RESTORATION.md)
+- Producer tests now pass with strict identity validation; R03–R07 remain explicitly open.
 - Mandate: `PASSO-9.2.7-B22-HOME013-RESIDUAL-CLOSURE`
 - Step: Residual requirements closure
 - Status: `RESIDUAL VALIDATION PENDING — R03/R04/R05/R07 OPEN`

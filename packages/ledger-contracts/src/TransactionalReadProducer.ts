@@ -66,8 +66,10 @@ export function createTransactionalReadPort(
         ].includes(evidence.backend);
         if (
           !validBackend ||
-          !evidence.ledgerIdentity ||
-          !evidence.readIdentity ||
+          typeof evidence.ledgerIdentity !== "string" ||
+          evidence.ledgerIdentity.trim() === "" ||
+          typeof evidence.readIdentity !== "string" ||
+          evidence.readIdentity.trim() === "" ||
           evidence.historicalDataProvided !== true ||
           evidence.transactionalEvidence !== "backend-transaction-complete"
         )

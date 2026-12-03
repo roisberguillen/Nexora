@@ -42,7 +42,9 @@ describe("in-memory transactional backend", () => {
       expect(result.batch.accounts).toHaveLength(seed.accounts.length);
       expect(result.batch.transactions).toHaveLength(seed.transactions.length);
       const before = result.batch.accounts[0]?.name;
-      await repository.updateAccount({ ...result.batch.accounts[0]!, name: "changed" });
+      const account = result.batch.accounts[0]!;
+      await repository.updateAccount(account.update({ name: "changed" }));
+      expect((await repository.listAccounts())[0]?.name).toBe("changed");
       expect(result.batch.accounts[0]?.name).toBe(before);
     }
   });

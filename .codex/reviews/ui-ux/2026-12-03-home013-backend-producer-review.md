@@ -40,3 +40,4 @@ L'applicazione dell'artifact e la normalizzazione package non modificano superfi
 La finalizzazione del mapping IndexedDB è backend-only e non modifica superfici UI.
 Le nuove fixture e verifiche finanziarie sono test-only e non modificano superfici UI.
 La chiusura residua del producer è backend/test-only e non modifica superfici UI.
+La correzione CI e dei test producer è backend/test-only e non modifica superfici UI.

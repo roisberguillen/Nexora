@@ -88,6 +88,23 @@ describe("transactional read producer", () => {
   });
 
   it.each([
+    ["ledgerIdentity", { ledgerIdentity: " " }],
+    ["readIdentity", { readIdentity: "" }],
+    ["historicalDataProvided", { historicalDataProvided: false }],
+    ["transactionalEvidence", { transactionalEvidence: "other" }],
+  ])("rejects invalid provenance field %s", async (_field, override) => {
+    const port = createTransactionalReadPort({
+      readAtomically: async () => ({
+        batch: { accounts: [] as never },
+        evidence: { ...evidence, ...override } as never,
+      }),
+    });
+    await expect(
+      port.read({ collections: ["accounts"], historicalDataRequired: true }),
+    ).resolves.toMatchObject({ status: "failed" });
+  });
+
+  it.each([
     ["write-during-read", "invalidated", "write-during-read"],
     ["ledger-changed", "invalidated", "ledger-changed"],
     ["connection-closed", "invalidated", "connection-closed"],

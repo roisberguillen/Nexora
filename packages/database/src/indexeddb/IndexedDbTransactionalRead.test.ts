@@ -36,9 +36,12 @@ describe("IndexedDB transactional producer", () => {
         expect(result.batch.accounts).toHaveLength(seed.accounts.length);
         expect(result.batch.transactions).toHaveLength(seed.transactions.length);
         expect(result.batch.accounts[0]).toHaveProperty("currency");
-        expect(result.batch.transactions[0]?.amount.minorUnits).toBe(
-          seed.transactions[0]?.amount.minorUnits,
+        const expected = seed.transactions.find(
+          (item) => item.id === result.batch.transactions[0]?.id,
         );
+        expect(result.batch.transactions[0]?.amount.amountMinor).toBe(expected?.amount.amountMinor);
+        expect(typeof result.batch.transactions[0]?.amount.amountMinor).toBe("bigint");
+        expect(result.batch.transactions[0]?.amount.currency).toBe(expected?.amount.currency);
       }
     } finally {
       await ledger.close();
