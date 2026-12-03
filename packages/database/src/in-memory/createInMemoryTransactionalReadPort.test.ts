@@ -66,4 +66,18 @@ describe("in-memory transactional backend", () => {
       expect(result.batch.accounts[0]?.name).toBe(before);
     }
   });
+
+  it("keeps read identities distinct across ports sharing a ledger identity", async () => {
+    const repository = new InMemoryLedgerRepository();
+    const first = await createInMemoryTransactionalReadPort(repository, "shared").read({
+      collections: ["accounts"],
+      historicalDataRequired: true,
+    });
+    const second = await createInMemoryTransactionalReadPort(repository, "shared").read({
+      collections: ["accounts"],
+      historicalDataRequired: true,
+    });
+    if (first.status === "coherent" && second.status === "coherent")
+      expect(first.provenance.readIdentity).not.toBe(second.provenance.readIdentity);
+  });
 });

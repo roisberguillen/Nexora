@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22-HOME013-R03-R07-FINALIZATION`
+- Step: Final financial and transactional validation
+- Status: `FINANCIAL EVIDENCE COMPLETE — CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B22-HOME013-R03-R07-FINALIZATION.md`](reports/PASSO-9.2.7-B22-HOME013-R03-R07-FINALIZATION.md)
+- Read identities are now unique across ports sharing a ledger identity; R03–R05/R07 remain evidence-limited.
 - Mandate: `PASSO-9.2.7-B22-HOME013-FIXTURE-CORRECTION`
 - Step: Financial fixture expectation correction
 - Status: `CI VALIDATION PENDING`

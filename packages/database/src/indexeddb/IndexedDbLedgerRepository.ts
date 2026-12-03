@@ -108,12 +108,13 @@ interface TransactionTrashRecord {
   readonly deletion_group_id: string;
 }
 
+const ledgerReadSequences = new Map<string, number>();
+
 export class IndexedDbLedgerRepository implements LedgerRepository {
   private operationTail: Promise<void> = Promise.resolve();
   private isClosed = false;
 
   public createTransactionalReadPort(ledgerIdentity: string): NeutralTransactionalReadPort {
-    let readSequence = 0;
     return createTransactionalReadPort({
       readAtomically: async (collections: readonly LedgerCollection[]) => {
         const stores = collections.flatMap((collection) =>
@@ -197,7 +198,7 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
             evidence: {
               backend: "indexeddb" as const,
               ledgerIdentity,
-              readIdentity: `${ledgerIdentity}:read:${++readSequence}`,
+              readIdentity: `${ledgerIdentity}:read:${nextReadSequence(ledgerIdentity)}`,
               historicalDataProvided: true as const,
               transactionalEvidence: "backend-transaction-complete" as const,
             },
@@ -2396,6 +2397,12 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
     const value = await requestResult<unknown>(store.get(id));
     return value === undefined ? undefined : categoryFromRecord(value as CategoryRecord);
   }
+}
+
+function nextReadSequence(ledgerIdentity: string): number {
+  const next = (ledgerReadSequences.get(ledgerIdentity) ?? 0) + 1;
+  ledgerReadSequences.set(ledgerIdentity, next);
+  return next;
 }
 
 interface ImportBatchRecord {
