@@ -63,7 +63,7 @@ import {
   createTransactionalReadPort,
   type LedgerCollection,
   type NeutralTransactionalReadPort,
-} from "../../../ledger-contracts/src";
+} from "@nexora/ledger-contracts";
 
 type EntityStore =
   | "accounts"

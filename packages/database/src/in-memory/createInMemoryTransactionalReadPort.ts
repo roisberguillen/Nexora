@@ -2,7 +2,7 @@ import {
   createTransactionalReadPort,
   type LedgerCollection,
   type NeutralTransactionalReadPort,
-} from "../../../ledger-contracts/src";
+} from "@nexora/ledger-contracts";
 import type { InMemoryLedgerRepository } from "./InMemoryLedgerRepository";
 
 export function createInMemoryTransactionalReadPort(

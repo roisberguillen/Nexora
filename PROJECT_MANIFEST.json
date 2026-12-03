@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 21146,
-      "sha256": "2a8bfe24db9d4d6b1a72dc97255035ae1e8549509a3a29af2d6549fe93d5488a"
+      "size": 21561,
+      "sha256": "212b4b211f974c8d3c00bada81233fcd22a7be4a5fd0663b42ffb5c2b0848492"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1581,6 +1581,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B2-HOME013-INDEXEDDB-INTEGRATION.md",
       "size": 1118,
       "sha256": "c032a4b7fcf97d895773b5fbe8172ffabd7d49532638884fdc5b2dd0eb23df97"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-APPLY-VERIFIED-ARTIFACT.md",
+      "size": 1194,
+      "sha256": "94038bd76e11f16b7116c572d4eeb5c37abc705c605619d09f898ab73e43c32a"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-AUTHORIZED-FINANCIAL-CORRECTNESS.md",
@@ -3379,8 +3384,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 2145,
-      "sha256": "be63e6aedaa25c549a38c498c51d6d20d490e1868559c41e90812e1b8f241104"
+      "size": 2232,
+      "sha256": "cd699836654eee5c3f37703a933e5e3b33f4603b45d46f136eca203d37a8e1d9"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -6189,8 +6194,8 @@
     },
     {
       "path": "packages/database/package.json",
-      "size": 389,
-      "sha256": "1af02b98c17b6d27a88a17c1776804c4c10322d8f702447dacb891e00b17dadd"
+      "size": 436,
+      "sha256": "084cf818a58d0a59541e89b48d5978c092ba423bab6b16dcfa2302104d993b5a"
     },
     {
       "path": "packages/database/src/Ledger.ts",
@@ -6274,8 +6279,8 @@
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.ts",
-      "size": 1812,
-      "sha256": "cc316560606bad2289f37d897553f2e43b630b4899449693ebdc4901fd30075c"
+      "size": 1807,
+      "sha256": "ecd3f51ea41fc519a10c2e7989be8c9bd608f98e13d913fe96d181686987d42b"
     },
     {
       "path": "packages/database/src/index.ts",
@@ -6289,8 +6294,8 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbLedgerRepository.ts",
-      "size": 112156,
-      "sha256": "c83977a6d6748ea5d7a4efc691cbc8786c80f1f39b7609ecb0dda974243c9002"
+      "size": 112151,
+      "sha256": "023d7d08f9c400ddde47576facfc50b5282e4a592edb36db5490322762bb9758"
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbTransactionalRead.test.ts",
@@ -7139,8 +7144,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "size": 205783,
-      "sha256": "419ab10bd85396ab2a96c581e4ef4c52a5bef8e7300f2d2b5418694ee535d16b"
+      "size": 205890,
+      "sha256": "a0220408c62cf004385cfe2e2438ca4572ae3d2df2171acb14256863ed65d496"
     },
     {
       "path": "pnpm-workspace.yaml",

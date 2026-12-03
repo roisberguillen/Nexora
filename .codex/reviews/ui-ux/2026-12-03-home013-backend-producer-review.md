@@ -36,3 +36,4 @@ Il workflow CI di recovery è solo infrastrutturale e non modifica superfici UI.
 La correzione del trigger/checkout resta infrastrutturale e non modifica superfici UI.
 La correzione del comando di recovery è infrastrutturale e non modifica superfici UI.
 Il recupero CI verificato è documentale/infrastrutturale; nessuna superficie UI cambia.
+L'applicazione dell'artifact e la normalizzazione package non modificano superfici UI.

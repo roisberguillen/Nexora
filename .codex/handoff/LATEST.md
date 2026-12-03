@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-APPLY-VERIFIED-ARTIFACT`
+- Step: Apply verified workspace artifact and implement
+- Status: `WORKSPACE APPLIED — FINANCIAL VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-APPLY-VERIFIED-ARTIFACT.md`](reports/PASSO-9.2.7-B21-HOME013-APPLY-VERIFIED-ARTIFACT.md)
+- Verified package/lockfile hashes applied; mapper and non-empty financial validation remain pending.
 - Mandate: `PASSO-9.2.7-B21-HOME013-VERIFIED-RECOVERY-IMPLEMENTATION`
 - Step: Verified workspace recovery and financial implementation
 - Status: `WORKSPACE RECOVERED — FINANCIAL VALIDATION PENDING`

@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@nexora/domain": "workspace:*",
-    "@sqlite.org/sqlite-wasm": "3.53.0-build1"
+    "@sqlite.org/sqlite-wasm": "3.53.0-build1",
+    "@nexora/ledger-contracts": "workspace:*"
   },
   "devDependencies": {
     "fake-indexeddb": "6.2.5"
