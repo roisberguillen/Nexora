@@ -44,3 +44,4 @@ La correzione CI e dei test producer è backend/test-only e non modifica superfi
 Il fix del test di stabilizzazione scope è test-only e non modifica superfici UI.
 La correzione delle aspettative fixture è test-only e non modifica superfici UI.
 La finalizzazione R03–R07 resta backend/test-only e non modifica superfici UI.
+La valutazione R03/R04 è documentale e non modifica superfici UI.

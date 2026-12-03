@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22A-HOME013-R03-R04`
+- Step: R03/R04 financial correctness
+- Status: `R03/R04 PARTIAL — SPECIFIC RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-B22A-HOME013-R03-R04.md`](reports/PASSO-9.2.7-B22A-HOME013-R03-R04.md)
+- Existing evidence covers seeded accounts/transactions/categories only; the required nine-collection and transfer/trash/split matrix is not yet demonstrated.
 - Mandate: `PASSO-9.2.7-B22-HOME013-R03-R07-FINALIZATION`
 - Step: Final financial and transactional validation
 - Status: `FINANCIAL EVIDENCE COMPLETE — CI VALIDATION PENDING`
