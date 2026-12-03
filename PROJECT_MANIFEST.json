@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 20293,
-      "sha256": "752191d972a1d596aec947f9d2b2c8505cfbb634d9161f93a5389d1fce26d059"
+      "size": 20693,
+      "sha256": "ff156632fed69716cafbea47912830a68e7c047a0982c2ca81452f92eed73dd5"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1601,6 +1601,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS.md",
       "size": 1984,
       "sha256": "72eea291a8f93e4bc3cd191d9ccac9a3d72f634fd1f3960171cb7e865fa212b5"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-RECOVERY-COMMAND-FIX.md",
+      "size": 620,
+      "sha256": "7be77a73e3f34f80fc10e69bafa55031f15f7363db5fa4db6c1ccbfcf6e0e75b"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3369,8 +3374,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 1969,
-      "sha256": "f853a378fd271bd0a8446937df386d9e81f8e8bcf79e340d1ecc555e33681332"
+      "size": 2056,
+      "sha256": "381fd06fb30ae7e1229719dd0fe4c4142ec58521b24c97b654ddeed1af2ea85b"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3949,8 +3954,8 @@
     },
     {
       "path": ".github/workflows/home013-b-workspace-recovery.yml",
-      "size": 1979,
-      "sha256": "956794b98b4b102b86d750d02afada3a1f5af8d90be395ae12cde3442545862f"
+      "size": 2729,
+      "sha256": "356dc8a492a2767ac3f0edaadcf8988bb8f34388e96609b8d5e98f9b68b0d787"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",

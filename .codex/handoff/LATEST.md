@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-RECOVERY-COMMAND-FIX`
+- Step: Workspace recovery command fix
+- Status: `WORKSPACE RECOVERY RUNNING`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-RECOVERY-COMMAND-FIX.md`](reports/PASSO-9.2.7-B21-HOME013-RECOVERY-COMMAND-FIX.md)
+- Manifest editing now uses deterministic Node.js JSON editing; validated artifact is emitted only after all frozen/offline checks pass.
 - Mandate: `PASSO-9.2.7-B21-HOME013-EXECUTE-WORKSPACE-RECOVERY`
 - Step: Execute CI workspace recovery
 - Status: `WORKSPACE RECOVERY RUNNING`

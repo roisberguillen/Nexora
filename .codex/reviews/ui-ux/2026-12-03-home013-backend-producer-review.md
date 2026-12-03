@@ -34,3 +34,4 @@ Il mandato B.2.1 è bloccato prima di modifiche applicative; nessuna superficie 
 DEC-B01/B02 sono documentate; la validazione resta bloccata dall'ambiente pnpm e non modifica UI.
 Il workflow CI di recovery è solo infrastrutturale e non modifica superfici UI.
 La correzione del trigger/checkout resta infrastrutturale e non modifica superfici UI.
+La correzione del comando di recovery è infrastrutturale e non modifica superfici UI.

@@ -38,22 +38,42 @@ jobs:
           sha256sum pnpm-lock.yaml
       - name: Apply approved workspace dependency
         shell: bash
-        run: pnpm pkg set 'dependencies.@nexora/ledger-contracts=workspace:*' --dir packages/database
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = "packages/database/package.json";
+          const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
+          pkg.dependencies["@nexora/ledger-contracts"] = "workspace:*";
+          fs.writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
+          NODE
+          git diff -- packages/database/package.json
       - name: Generate and verify lockfile
         shell: bash
         run: |
           pnpm install --lockfile-only --ignore-scripts
           pnpm install --frozen-lockfile --ignore-scripts
+          pnpm install --frozen-lockfile --offline --ignore-scripts
           pnpm doctor
           git diff -- packages/database/package.json pnpm-lock.yaml > recovery.diff
           sha256sum packages/database/package.json pnpm-lock.yaml > recovery.sha256
           git diff --check
-      - name: Publish recovery artifact
+      - name: Publish diagnostic artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: home013-b-workspace-recovery
+          name: home013-b-workspace-recovery-diagnostic
           if-no-files-found: warn
+          path: |
+            packages/database/package.json
+            pnpm-lock.yaml
+            recovery.diff
+            recovery.sha256
+            workflow-evidence.txt
+      - name: Publish validated recovery artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: home013-b-workspace-recovery-validated
           path: |
             packages/database/package.json
             pnpm-lock.yaml
