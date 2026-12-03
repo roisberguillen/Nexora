@@ -1,17 +1,21 @@
 # PASSO 9.2.7-A1 — Accounts Visual Baseline Review
 
-## Scope
+## CI evidence
 
-The diagnostic workflow now includes `accounts-visual`, a fail-fast-disabled matrix running `test/e2e/accounts.spec.ts --project=chromium-1440` on main and the triggering candidate SHA with identical Node, pnpm, Chromium, build and fixture conditions. Artifacts are uploaded with `if: always()` and include `test-results/` and `playwright-report/`.
+- Run: `47099950952`
+- Candidate job: `144230780372`; artifact `15713909361`
+- Main job: `144230781153`; artifact `15715582619`
+- Candidate/main actual SHA-256: `d3bc4aebece40a5d9ab568b88e20470adc445d1c605f686be85b4b6654456d98`
+- Candidate/main diff SHA-256: `5d0b443fb272f17aeb860c637ad49d03ee77681ffa0a0b96159443a444e9519c`
+- Candidate/main expected SHA-256: `81f91609b7c3f585463fba75afaffe8e61acc38ea957c4462a1125f4778866fc`
+- All image classes are `1440×1173`.
 
-## Baseline protection
+The main and candidate actual screenshots are byte-identical. Both differ from the expected snapshot by the same diff. The expected image visibly contains the previous Nexora dark-blue shell and blue accent; actual images contain the approved BILRIVA shell and Financial Precision teal surfaces. The difference is therefore an obsolete baseline, not a candidate regression.
 
-`test/e2e/accounts.spec.ts-snapshots/accounts-1440-chromium-1440-linux.png` was not modified. No Accounts UI, Design System, Transactions, Home or other snapshot was changed.
+## Decision
 
-## Required evidence
-
-The next workflow run will publish separate artifact names `home013-accounts-visual-<sha>` for main and candidate. ChatGPT can then compare expected, actual and diff PNGs, traces, dimensions and SHA-256 values under the same environment. This report does not pre-classify the baseline or approve its replacement.
+The evidence justifies proposing the candidate actual image as the new Accounts baseline. The official snapshot `test/e2e/accounts.spec.ts-snapshots/accounts-1440-chromium-1440-linux.png` was not changed. User approval specific to Conti is required before replacement.
 
 ## Outcome
 
-`VALIDATION PENDING`. The candidate is ready for independent Accounts artifact production; snapshot replacement remains subject to a separate user approval. Main, Cargo, HOME-013 and all previously green gates remain unchanged.
+`PASS WITH RESERVATIONS`. Artifact IDs and hashes are available for independent review. No UI, test expectation, dependency, HOME-013 or other snapshot changes were made.

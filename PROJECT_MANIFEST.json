@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 15550,
-      "sha256": "f401aa7936f22fc8c4de2d09e05e57b93bc528ac873778f1cc4dad2e83a02d23"
+      "size": 15614,
+      "sha256": "9177e273d474cec0d083ac4812310494336d5b8e795e5b50f823e1a1dd31660f"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1444,8 +1444,8 @@
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03.md",
-      "size": 1190,
-      "sha256": "f41e8d3d3179e3ac1f0f2dc2b7a31e6d092669616430d32d921fbb51c24fa205"
+      "size": 1378,
+      "sha256": "ca9d33fccfc95df474e9644745c2fcaded85cc776dd0a69c8d7a7042a3b7f381"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-GLOBAL-DESIGN-SYSTEM-TEST-RECONCILIATION-2026-12-03.md",
@@ -3294,8 +3294,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1690,
-      "sha256": "9bfa6d78374cd8c087b747d728eb5d7096c3120cef83e677891f79161b867092"
+      "size": 1657,
+      "sha256": "b1b827785f06459b31530c7433ce673e05e35b200cb2b27abb10b120806490b4"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
