@@ -144,7 +144,53 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
             const rows = await requestResult<unknown[]>(
               transaction.objectStore(store as EntityStore).getAll(),
             );
-            batch[collection] = rows;
+            if (collection === "accounts")
+              batch[collection] = rows.map((row) => accountFromRecord(row as AccountRecord));
+            else if (collection === "categories")
+              batch[collection] = rows.map((row) => categoryFromRecord(row as CategoryRecord));
+            else if (collection === "transactions") {
+              const trash = await requestResult<unknown[]>(
+                transaction.objectStore("transaction_trash").getAll(),
+              );
+              const trashed = new Set(
+                (trash as readonly TransactionTrashRecord[]).map((row) => row.transaction_id),
+              );
+              batch[collection] = rows
+                .map((row) => transactionFromRecord(row as TransactionRecord))
+                .filter((row) => !trashed.has(row.id));
+            } else if (collection === "transactionSplits")
+              batch[collection] = rows.map((row) =>
+                transactionSplitFromRecord(row as TransactionSplitRecord),
+              );
+            else if (collection === "transfers") {
+              const trash = await requestResult<unknown[]>(
+                transaction.objectStore("transaction_trash").getAll(),
+              );
+              const trashed = new Set(
+                (trash as readonly TransactionTrashRecord[]).map((row) => row.transaction_id),
+              );
+              const transactionRows = await requestResult<unknown[]>(
+                transaction.objectStore("transactions").getAll(),
+              );
+              const transactions = transactionRecordMap(
+                transactionRows as readonly TransactionRecord[],
+              );
+              batch[collection] = rows
+                .map((row) => row as TransferRecord)
+                .filter((row) => transferRecordTransactionIds(row).every((id) => !trashed.has(id)))
+                .map((row) => transferFromRecord(row, transactions));
+            } else if (collection === "budgets")
+              batch[collection] = rows.map((row) => budgetFromRecord(row as BudgetRecord));
+            else if (collection === "loans")
+              batch[collection] = rows.map((row) => loanFromRecord(row as LoanRecord));
+            else if (collection === "investmentPositions")
+              batch[collection] = rows.map((row) =>
+                investmentPositionFromRecord(row as InvestmentPositionRecord),
+              );
+            else if (collection === "recurringRules")
+              batch[collection] = rows.map((row) =>
+                recurringRuleFromRecord(row as RecurringRuleRecord),
+              );
           }
           return {
             batch,

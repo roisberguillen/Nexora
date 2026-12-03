@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-FINANCIAL-IMPLEMENTATION-FINALIZATION`
+- Step: Financial implementation finalization
+- Status: `FINANCIAL IMPLEMENTATION COMPLETE — CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-IMPLEMENTATION-FINALIZATION.md`](reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-IMPLEMENTATION-FINALIZATION.md)
+- IndexedDB mapping now uses official domain mappers and trash/transfer filtering; local runtime lacks installed workspace links.
 - Mandate: `PASSO-9.2.7-B21-HOME013-APPLY-VERIFIED-ARTIFACT`
 - Step: Apply verified workspace artifact and implement
 - Status: `WORKSPACE APPLIED — FINANCIAL VALIDATION PENDING`

@@ -37,3 +37,4 @@ La correzione del trigger/checkout resta infrastrutturale e non modifica superfi
 La correzione del comando di recovery è infrastrutturale e non modifica superfici UI.
 Il recupero CI verificato è documentale/infrastrutturale; nessuna superficie UI cambia.
 L'applicazione dell'artifact e la normalizzazione package non modificano superfici UI.
+La finalizzazione del mapping IndexedDB è backend-only e non modifica superfici UI.
