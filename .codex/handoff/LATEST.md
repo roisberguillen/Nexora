@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22-HOME013-RESIDUAL-CLOSURE`
+- Step: Residual requirements closure
+- Status: `RESIDUAL VALIDATION PENDING — R03/R04/R05/R07 OPEN`
+- Report: [`reports/PASSO-9.2.7-B22-HOME013-RESIDUAL-CLOSURE.md`](reports/PASSO-9.2.7-B22-HOME013-RESIDUAL-CLOSURE.md)
+- R01/R02 hardened with stable scope and provenance validation; financial/lifecycle/browser evidence remains incomplete.
 - Mandate: `PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE`
 - Step: Financial evidence and transactional validation
 - Status: `FINANCIAL EVIDENCE COMPLETE — CI VALIDATION PENDING`

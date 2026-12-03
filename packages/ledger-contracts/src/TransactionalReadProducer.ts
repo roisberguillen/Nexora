@@ -52,17 +52,33 @@ export function createTransactionalReadPort(
     ): Promise<TransactionalReadResult<C>> {
       const validation = validateTransactionalReadRequest(request);
       if (!validation.valid) return { status: "unsupported", reason: validation.reason };
+      const stableScope = [...request.collections] as NonEmptyCollections;
 
       try {
-        const completed = await reader.readAtomically(request.collections);
+        const completed = await reader.readAtomically(stableScope);
         const batch = completed.batch;
         const evidence = completed.evidence;
-        if (!evidence.ledgerIdentity || !evidence.readIdentity)
+        const validBackend = [
+          "opfs-sqlite-wasm",
+          "indexeddb",
+          "tauri-sqlite",
+          "in-memory",
+        ].includes(evidence.backend);
+        if (
+          !validBackend ||
+          !evidence.ledgerIdentity ||
+          !evidence.readIdentity ||
+          evidence.historicalDataProvided !== true ||
+          evidence.transactionalEvidence !== "backend-transaction-complete"
+        )
           return { status: "failed", code: "read-failed" };
         const keys = Object.keys(batch);
-        if (keys.some((key) => !request.collections.includes(key as LedgerCollection)))
+        if (
+          keys.some((key) => !stableScope.includes(key as LedgerCollection)) ||
+          keys.length !== stableScope.length
+        )
           return { status: "unsupported", reason: "scope-incomplete" };
-        for (const collection of request.collections) {
+        for (const collection of stableScope) {
           if (
             !Object.prototype.hasOwnProperty.call(batch, collection) ||
             !Array.isArray(batch[collection])
@@ -75,7 +91,7 @@ export function createTransactionalReadPort(
           batch: batch as BatchFor<C>,
           provenance: {
             ...evidence,
-            scopeEvidence: request.collections,
+            scopeEvidence: stableScope as never,
           },
         };
       } catch (cause) {

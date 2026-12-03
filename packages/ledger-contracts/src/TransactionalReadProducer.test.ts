@@ -58,6 +58,35 @@ describe("transactional read producer", () => {
     expect(result).toEqual({ status: "unsupported", reason: "scope-incomplete" });
   });
 
+  it("stabilizes scope before an asynchronous reader can mutate the caller array", async () => {
+    const collections = ["accounts"] as const;
+    let received: readonly string[] = [];
+    const port = createTransactionalReadPort({
+      readAtomically: async (scope) => {
+        received = scope;
+        collections as unknown as string[];
+        return { batch: { accounts: [] as never }, evidence };
+      },
+    });
+    await port.read({ collections, historicalDataRequired: true });
+    expect(received).toEqual(["accounts"]);
+  });
+
+  it("rejects invalid provenance without batch or provenance", async () => {
+    const port = createTransactionalReadPort({
+      readAtomically: async () => ({
+        batch: { accounts: [] as never },
+        evidence: { ...evidence, backend: "unknown" as never },
+      }),
+    });
+    await expect(
+      port.read({ collections: ["accounts"], historicalDataRequired: true }),
+    ).resolves.toEqual({
+      status: "failed",
+      code: "read-failed",
+    });
+  });
+
   it.each([
     ["write-during-read", "invalidated", "write-during-read"],
     ["ledger-changed", "invalidated", "ledger-changed"],

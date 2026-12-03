@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 22456,
-      "sha256": "a243e6176cc9d550a3f6fe992a6f0e67a3f3447b17f6a869b5327826a58e622f"
+      "size": 22853,
+      "sha256": "19c2c2356db2fa4a120b20f87b85b8b1a27b1861851e797566b940ca37c3cdf6"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1626,6 +1626,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE.md",
       "size": 932,
       "sha256": "4df0ca98e5e516c6870f1616dc64d572f84669d94865727c7d40871dc27ccb94"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B22-HOME013-RESIDUAL-CLOSURE.md",
+      "size": 1480,
+      "sha256": "cc14a40d040d03f0627d8bc29cd394d7d8f1a0403c9793f714988db88784d5cf"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3394,8 +3399,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 2404,
-      "sha256": "2e1010669aaa36d43602a71d54754e325ac008bdb1dc096b7419b6c20cb2d5ee"
+      "size": 2487,
+      "sha256": "707f91262e3eeb71080726085735c67747c60f59fd1eec245ef1a6f68835f434"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -6984,13 +6989,13 @@
     },
     {
       "path": "packages/ledger-contracts/src/TransactionalReadProducer.test.ts",
-      "size": 3028,
-      "sha256": "708b399ba904ecaaa4f1ac283d39f796df5aa2f80dd8e9e562bd9d2b4f82506e"
+      "size": 4043,
+      "sha256": "38bfcd0fb8d6d5d18097590e6ead8afc24320086ebbd050e2ffe589aea3d54ac"
     },
     {
       "path": "packages/ledger-contracts/src/TransactionalReadProducer.ts",
-      "size": 3390,
-      "sha256": "3409691e1b55d50a11106124340a6c884eef6a89ac00a3a0d913c08bdef741d0"
+      "size": 3871,
+      "sha256": "f2b38fa3e2a13daf9443b3728d9efb67a7e85b9bbe65e02fb0f65503bc18e177"
     },
     {
       "path": "packages/ledger-contracts/src/index.ts",
