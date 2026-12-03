@@ -1,5 +1,13 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-HOME013-APPROVED-VISUAL-BASELINE-UPDATE-2026-12-02`
+- Step: Passo 9.2.7-A1 — Approved Visual Baseline Update
+- Branch: `codex/home013-a1-contract-hardening`
+- Status: `VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-APPROVED-VISUAL-BASELINE-UPDATE-2026-12-02.md`](reports/PASSO-9.2.7-A1-HOME013-APPROVED-VISUAL-BASELINE-UPDATE-2026-12-02.md)
+- Approved Dashboard snapshot replaced exclusively; SHA-256 `19b759ba121b71802f3ac8e364d215b2b3e3c4c03c077db0912434012ac124ca`
+- Acceptance workflow now targets the triggering candidate SHA; main unchanged
+
 - Mandate: `PASSO-9.2.7-A1-HOME013-FINAL-VISUAL-ACCEPTANCE`
 - Step: Passo 9.2.7-A1 — Final Visual Acceptance
 - Branch: `codex/home013-a1-contract-hardening`

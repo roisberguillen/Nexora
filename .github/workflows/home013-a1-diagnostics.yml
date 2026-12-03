@@ -19,7 +19,7 @@ jobs:
       matrix:
         ref:
           - 5cf7c6e0452d40dd571150578dc748cff65a6e16
-          - a9644902afa9b555432fce33bd7f6dc003d52c50
+          - "${{ github.sha }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -121,7 +121,7 @@ jobs:
       matrix:
         ref:
           - 5cf7c6e0452d40dd571150578dc748cff65a6e16
-          - a9644902afa9b555432fce33bd7f6dc003d52c50
+          - "${{ github.sha }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -156,7 +156,7 @@ jobs:
       matrix:
         ref:
           - 5cf7c6e0452d40dd571150578dc748cff65a6e16
-          - a9644902afa9b555432fce33bd7f6dc003d52c50
+          - "${{ github.sha }}"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

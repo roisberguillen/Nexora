@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 14040,
-      "sha256": "8e39e36a345bab9433b5187df48439a2705a6b0ac61ea4aedeeda7a709724c34"
+      "size": 14633,
+      "sha256": "8459ceed1c06c4e748810f4aa7911a8b43a7d7b4552ac5ae0f5b6e51ee64ba69"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1441,6 +1441,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A-HOME013-LEDGER-CONTRACTS-IMPLEMENTATION-2026-12-01.md",
       "size": 5279,
       "sha256": "c7562309d8891912987cc269675b561c0034d526a9aa867a506d8241d2e3df7b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-APPROVED-VISUAL-BASELINE-UPDATE-2026-12-02.md",
+      "size": 1504,
+      "sha256": "0577fd17404c30abfd24649f08beb4e86f387482a2feea3cbc3b1b79bb153f4a"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-CONTRACT-HARDENING-2026-12-01.md",
@@ -3279,8 +3284,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1701,
-      "sha256": "737050acc68e4e490320c535abfa7c8ff4d8201014175683d51defb031d8344e"
+      "size": 1663,
+      "sha256": "dc891d0048690386e3a9fa4582b8014288e1b0b193c29714f21b6a4213d3d0fc"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
@@ -3874,8 +3879,8 @@
     },
     {
       "path": ".github/workflows/home013-a1-diagnostics.yml",
-      "size": 7279,
-      "sha256": "df1c19055f8e89f471b5e1bfc0f6906a850523bfb2ffd95191f0128c33d2c36e"
+      "size": 7216,
+      "sha256": "6ad4c1cff0a5da284163218a2e539d68e3289ed4d8607477e31dc8d4a3b4261d"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",
@@ -7279,8 +7284,8 @@
     },
     {
       "path": "test/e2e/dashboard.spec.ts-snapshots/dashboard-1440-chromium-1440-linux.png",
-      "size": 223345,
-      "sha256": "2ab06d69ac538c600cc7bcd09eaff4b718342043399fc3ca3fb2952fcfdda7c3"
+      "size": 298781,
+      "sha256": "19b759ba121b71802f3ac8e364d215b2b3e3c4c03c077db0912434012ac124ca"
     },
     {
       "path": "test/e2e/dashboard.spec.ts-snapshots/dashboard-1440-chromium-1440-win32.png",
