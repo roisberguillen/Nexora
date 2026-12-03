@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 15614,
-      "sha256": "9177e273d474cec0d083ac4812310494336d5b8e795e5b50f823e1a1dd31660f"
+      "size": 16102,
+      "sha256": "5be522f9261c5a4555b3ef310e4b3f6013f242bcb0bde46672f6987a16a526f5"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1441,6 +1441,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A-HOME013-LEDGER-CONTRACTS-IMPLEMENTATION-2026-12-01.md",
       "size": 5279,
       "sha256": "c7562309d8891912987cc269675b561c0034d526a9aa867a506d8241d2e3df7b"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-ACCOUNTS-BASELINE-FINAL-MERGE-2026-12-03.md",
+      "size": 1218,
+      "sha256": "8c3c34e7d93c2e4dce2479da3164b6f6b652b4630669d16b3615ad7adf65e6a4"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03.md",
@@ -3295,7 +3300,7 @@
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
       "size": 1657,
-      "sha256": "b1b827785f06459b31530c7433ce673e05e35b200cb2b27abb10b120806490b4"
+      "sha256": "905e5d8a1d454feabe9e15e2e560b64191af703d8c31b32c8aec86195b6642a6"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
@@ -7169,8 +7174,8 @@
     },
     {
       "path": "test/e2e/accounts.spec.ts-snapshots/accounts-1440-chromium-1440-linux.png",
-      "size": 123296,
-      "sha256": "81f91609b7c3f585463fba75afaffe8e61acc38ea957c4462a1125f4778866fc"
+      "size": 108526,
+      "sha256": "d3bc4aebece40a5d9ab568b88e20470adc445d1c605f686be85b4b6654456d98"
     },
     {
       "path": "test/e2e/accounts.spec.ts-snapshots/accounts-1440-chromium-1440-win32.png",

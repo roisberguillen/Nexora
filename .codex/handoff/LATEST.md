@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-ACCOUNTS-BASELINE-FINAL-MERGE-2026-12-03`
+- Step: Approved Accounts Baseline and Final Merge
+- Status: `VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-A1-ACCOUNTS-BASELINE-FINAL-MERGE-2026-12-03.md`](reports/PASSO-9.2.7-A1-ACCOUNTS-BASELINE-FINAL-MERGE-2026-12-03.md)
+- Approved Accounts snapshot installed exclusively; SHA-256 `d3bc4aebece40a5d9ab568b88e20470adc445d1c605f686be85b4b6654456d98`
+- Merge remains conditional on CI for the new candidate SHA
+
 - Mandate: `PASSO-9.2.7-A1-ACCOUNTS-VISUAL-BASELINE-REVIEW-2026-12-03`
 - Step: Passo 9.2.7-A1 — Accounts Visual Baseline Review
 - Status: `PASS WITH RESERVATIONS`

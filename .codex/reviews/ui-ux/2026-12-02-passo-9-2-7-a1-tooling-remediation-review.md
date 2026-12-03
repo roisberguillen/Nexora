@@ -28,7 +28,7 @@ P1 aperti: Global Prettier drift and frozen/offline pnpm DNS block; documented r
 
 Perimetro di accettazione corrente: ACCEPT WITH RESERVATIONS.
 Riserve aperte: global Prettier and network-enabled frozen/offline install.
-Prove mancanti: user approval of the proposed Accounts replacement baseline; main/candidate actual PNGs are byte-identical.
+Prove mancanti: post-update official CI on the candidate SHA; the user-approved Accounts replacement baseline is installed.
 Stato dei difetti storici: invariato; nessun difetto UI chiuso da questo mandato.
 
 Gate result: PASS_CON_P1.
