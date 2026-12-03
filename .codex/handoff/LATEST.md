@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-A1-EXECUTE-FINAL-MERGE-2026-12-03`
+- Step: Final Acceptance and Authorized Merge
+- Status: `A1 ACCEPTED — MERGED — POST-MERGE VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-MERGE-2026-12-03.md`](reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-MERGE-2026-12-03.md)
+- Candidate `dab3bcc` fast-forwarded to main; post-merge CI is running
+- Historical main baseline failures remain non-regressions; A1 candidate gates were green
+
 - Mandate: `PASSO-9.2.7-A1-ACCOUNTS-BASELINE-FINAL-MERGE-2026-12-03`
 - Step: Approved Accounts Baseline and Final Merge
 - Status: `VALIDATION PENDING`

@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 16102,
-      "sha256": "5be522f9261c5a4555b3ef310e4b3f6013f242bcb0bde46672f6987a16a526f5"
+      "size": 16589,
+      "sha256": "d8de932f7acffc26841ebcc35c98825b6d4df53709e1f2faeb106e2226f888ea"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1481,6 +1481,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-2026-12-02.md",
       "size": 2951,
       "sha256": "9ccfc232c1f3a11ac9c963f70fe52fce0275d3938b3a05605d7ea8bdbb3a406a"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-ACCEPTANCE-MERGE-2026-12-03.md",
+      "size": 1710,
+      "sha256": "5bea35fed142b68a7d556301233ac6f99cd34c801dd9ea7d040c398d64058b85"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-A1-HOME013-FINAL-CI-RECONCILIATION-2026-12-02.md",
@@ -3299,8 +3304,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-tooling-remediation-review.md",
-      "size": 1657,
-      "sha256": "905e5d8a1d454feabe9e15e2e560b64191af703d8c31b32c8aec86195b6642a6"
+      "size": 1650,
+      "sha256": "42f1e65b2b68f55b7168a7e6c68c173c54b7cdf72552e9ce83382a3c97489b30"
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-02-passo-9-2-7-a1-typescript-review.md",
