@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 17095,
-      "sha256": "e47a5a89d1238777fea6b7fc8dcc15763cbeacd1407ae5d337a41bdb2e68b840"
+      "size": 17614,
+      "sha256": "f4d0450604bd0f0ba20a67cc8759371bad70d1966e37b5bc83c855411d225380"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1566,6 +1566,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md",
       "size": 2874,
       "sha256": "0118d2dcc05ae7eb8a8e76e301225678fde59dc631181e1dbaa6ba7ecbcb0b29"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-INTEGRATION-2026-12-03.md",
+      "size": 2119,
+      "sha256": "94b7f37abc3eb251c927fac874cf6bd3d9699e77fd444346fddaec556e478729"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3334,8 +3339,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 1385,
-      "sha256": "434dba545ee628c1880894094fb7bd6be5e5c602bcb34793a00e1094517f8ce1"
+      "size": 1432,
+      "sha256": "88848c80787896959aad0d36479ee4b72e564709bb96df5577095fc4293670fc"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3829,8 +3834,8 @@
     },
     {
       "path": ".codex/state/repository-map.md",
-      "size": 2300,
-      "sha256": "cea6545072b71d6b2a4154e82efb6e0b080e34d8b1d6c0cb29efef2e770d6cc9"
+      "size": 2616,
+      "sha256": "3434b38125366ff3c25a643a25d2a21b3a6bfb36f324ebe2b7c4df1182a33504"
     },
     {
       "path": ".codex/state/roadmap-progress.md",
@@ -6904,18 +6909,18 @@
     },
     {
       "path": "packages/ledger-contracts/src/TransactionalReadProducer.test.ts",
-      "size": 2782,
-      "sha256": "3baa0e911c20105ef3128b23c7a31e793fda0e7a01d45187b7c19998a0822551"
+      "size": 3028,
+      "sha256": "708b399ba904ecaaa4f1ac283d39f796df5aa2f80dd8e9e562bd9d2b4f82506e"
     },
     {
       "path": "packages/ledger-contracts/src/TransactionalReadProducer.ts",
-      "size": 2684,
-      "sha256": "185297da98db916efee75b229a36143ee44a3a2ae85d0bf38dff902ee8efb4dd"
+      "size": 3390,
+      "sha256": "3409691e1b55d50a11106124340a6c884eef6a89ac00a3a0d913c08bdef741d0"
     },
     {
       "path": "packages/ledger-contracts/src/index.ts",
-      "size": 548,
-      "sha256": "3b95f193e12fc202a7331823f3e61ecd833dfa2babeb37ad25b489463e6f707e"
+      "size": 613,
+      "sha256": "a7f0d338edcff276307229457d7cad5c8c4cc314d3e0b902e6ce58bb63069d3e"
     },
     {
       "path": "packages/ledger-contracts/tsconfig.json",

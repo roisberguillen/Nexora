@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createTransactionalReadPort, type TransactionalCollectionReader } from "./TransactionalReadProducer";
+import {
+  createTransactionalReadPort,
+  TransactionalReadFailure,
+  type TransactionalCollectionReader,
+} from "./TransactionalReadProducer";
 
 const evidence = {
   backend: "in-memory" as const,
@@ -9,14 +13,16 @@ const evidence = {
   transactionalEvidence: "backend-transaction-complete" as const,
 };
 
-function reader(readAtomically: TransactionalCollectionReader["readAtomically"]): TransactionalCollectionReader {
-  return { evidence, readAtomically };
+function reader(
+  readAtomically: TransactionalCollectionReader["readAtomically"],
+): TransactionalCollectionReader {
+  return { readAtomically };
 }
 
 describe("transactional read producer", () => {
   it("returns a coherent scoped batch with complete provenance", async () => {
     const port = createTransactionalReadPort(
-      reader(async () => ({ accounts: [{ id: "a" }] as never })),
+      reader(async () => ({ batch: { accounts: [{ id: "a" }] as never }, evidence })),
     );
     const result = await port.read({ collections: ["accounts"], historicalDataRequired: true });
     expect(result).toEqual({
@@ -27,7 +33,9 @@ describe("transactional read producer", () => {
   });
 
   it("fails closed for incomplete, duplicate, empty and unknown scopes", async () => {
-    const port = createTransactionalReadPort(reader(async () => ({ accounts: [] as never })));
+    const port = createTransactionalReadPort(
+      reader(async () => ({ batch: { accounts: [] as never }, evidence })),
+    );
     for (const request of [
       { collections: [], historicalDataRequired: true },
       { collections: ["accounts", "accounts"], historicalDataRequired: true },
@@ -40,7 +48,9 @@ describe("transactional read producer", () => {
   });
 
   it("does not emit a partial batch when the backend omits a requested collection", async () => {
-    const port = createTransactionalReadPort(reader(async () => ({ accounts: [] as never })));
+    const port = createTransactionalReadPort(
+      reader(async () => ({ batch: { accounts: [] as never }, evidence })),
+    );
     const result = await port.read({
       collections: ["accounts", "categories"],
       historicalDataRequired: true,
@@ -55,10 +65,16 @@ describe("transactional read producer", () => {
     ["transaction-failed", "failed", "transaction-failed"],
     ["other failure", "failed", "read-failed"],
   ])("classifies %s without provenance", async (message, status, reason) => {
-    const port = createTransactionalReadPort(reader(async () => {
-      throw new Error(message);
-    }));
+    const port = createTransactionalReadPort(
+      reader(async () => {
+        throw message === "other failure"
+          ? new Error(message)
+          : new TransactionalReadFailure(message as never);
+      }),
+    );
     const result = await port.read({ collections: ["accounts"], historicalDataRequired: true });
-    expect(result).toEqual(status === "invalidated" ? { status, reason } : { status, code: reason });
+    expect(result).toEqual(
+      status === "invalidated" ? { status, reason } : { status, code: reason },
+    );
   });
 });

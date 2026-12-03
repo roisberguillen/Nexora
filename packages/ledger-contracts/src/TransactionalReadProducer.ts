@@ -17,11 +17,25 @@ export interface TransactionalReadEvidence {
   readonly transactionalEvidence: "backend-transaction-complete";
 }
 
+export type TransactionalProducerFailure =
+  | "write-during-read"
+  | "ledger-changed"
+  | "connection-closed"
+  | "transaction-failed"
+  | "read-failed";
+
+export class TransactionalReadFailure extends Error {
+  public constructor(public readonly code: TransactionalProducerFailure) {
+    super(code);
+    this.name = "TransactionalReadFailure";
+  }
+}
+
 export interface TransactionalCollectionReader {
-  readonly evidence: TransactionalReadEvidence;
-  readonly readAtomically: (
-    collections: readonly LedgerCollection[],
-  ) => Promise<Readonly<Partial<LedgerCollectionMap>>>;
+  readonly readAtomically: (collections: readonly LedgerCollection[]) => Promise<{
+    readonly batch: Readonly<Partial<LedgerCollectionMap>>;
+    readonly evidence: TransactionalReadEvidence;
+  }>;
 }
 
 /**
@@ -40,9 +54,19 @@ export function createTransactionalReadPort(
       if (!validation.valid) return { status: "unsupported", reason: validation.reason };
 
       try {
-        const batch = await reader.readAtomically(request.collections);
+        const completed = await reader.readAtomically(request.collections);
+        const batch = completed.batch;
+        const evidence = completed.evidence;
+        if (!evidence.ledgerIdentity || !evidence.readIdentity)
+          return { status: "failed", code: "read-failed" };
+        const keys = Object.keys(batch);
+        if (keys.some((key) => !request.collections.includes(key as LedgerCollection)))
+          return { status: "unsupported", reason: "scope-incomplete" };
         for (const collection of request.collections) {
-          if (!Object.prototype.hasOwnProperty.call(batch, collection)) {
+          if (
+            !Object.prototype.hasOwnProperty.call(batch, collection) ||
+            !Array.isArray(batch[collection])
+          ) {
             return { status: "unsupported", reason: "scope-incomplete" };
           }
         }
@@ -50,20 +74,20 @@ export function createTransactionalReadPort(
           status: "coherent",
           batch: batch as BatchFor<C>,
           provenance: {
-            ...reader.evidence,
+            ...evidence,
             scopeEvidence: request.collections,
           },
         };
       } catch (cause) {
-        const reason = cause instanceof Error ? cause.message : "";
-        if (reason.includes("write-during-read"))
-          return { status: "invalidated", reason: "write-during-read" };
-        if (reason.includes("ledger-changed"))
-          return { status: "invalidated", reason: "ledger-changed" };
-        if (reason.includes("connection-closed"))
-          return { status: "invalidated", reason: "connection-closed" };
-        if (reason.includes("transaction-failed"))
-          return { status: "failed", code: "transaction-failed" };
+        if (cause instanceof TransactionalReadFailure) {
+          if (
+            cause.code === "write-during-read" ||
+            cause.code === "ledger-changed" ||
+            cause.code === "connection-closed"
+          )
+            return { status: "invalidated", reason: cause.code };
+          if (cause.code === "transaction-failed") return { status: "failed", code: cause.code };
+        }
         return { status: "failed", code: "read-failed" };
       }
     },

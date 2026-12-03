@@ -16,4 +16,6 @@ export {
   createTransactionalReadPort,
   type TransactionalCollectionReader,
   type TransactionalReadEvidence,
+  TransactionalReadFailure,
+  type TransactionalProducerFailure,
 } from "./TransactionalReadProducer";

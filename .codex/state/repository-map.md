@@ -19,3 +19,8 @@ Update this file only when package ownership, entry points or authoritative sour
 
 Targeted search rule: begin at the listed entry point and test; expand by at most five files with a
 recorded reason.
+### HOME-013 transactional producer
+
+`packages/ledger-contracts/src/TransactionalReadProducer.ts` contains the neutral producer. It
+requires a backend-owned atomic callback returning the batch and evidence for the same read;
+application integration is intentionally not present. Persistent adapters remain separate.

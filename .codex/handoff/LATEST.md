@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-B-HOME013-BACKEND-INTEGRATION-2026-12-03`
+- Step: Backend integration and producer hardening
+- Branch: `codex/home013-b-backend-producer`
+- Status: `B PASS WITH RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-B-HOME013-BACKEND-INTEGRATION-2026-12-03.md`](reports/PASSO-9.2.7-B-HOME013-BACKEND-INTEGRATION-2026-12-03.md)
+- Producer provenance is now per completed read, runtime batch shape is fail-closed, and structured producer failures are supported; persistent adapter wiring remains pending.
+
 - Mandate: `PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03`
 - Step: HOME-013 backend transactional producer
 - Branch: `codex/home013-b-backend-producer`
