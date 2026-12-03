@@ -1,5 +1,12 @@
 # Latest operational handoff
 
+- Mandate: `PASSO-9.2.7-B1-HOME013-INMEMORY-INTEGRATION`
+- Step: In-memory transactional backend
+- Branch: `codex/home013-b-backend-producer`
+- Status: `B.1 IMPLEMENTED AND VERIFIED`
+- Report: [`reports/PASSO-9.2.7-B1-HOME013-INMEMORY-INTEGRATION.md`](reports/PASSO-9.2.7-B1-HOME013-INMEMORY-INTEGRATION.md)
+- Real `InMemoryLedgerRepository` snapshot adapter and integration tests passed; persistent backends remain outside this slice.
+
 - Mandate: `PASSO-9.2.7-B-HOME013-BACKEND-INTEGRATION-2026-12-03`
 - Step: Backend integration and producer hardening
 - Branch: `codex/home013-b-backend-producer`

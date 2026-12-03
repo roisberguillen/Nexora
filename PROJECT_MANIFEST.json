@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 17614,
-      "sha256": "f4d0450604bd0f0ba20a67cc8759371bad70d1966e37b5bc83c855411d225380"
+      "size": 18051,
+      "sha256": "ed9320860c1e78c305701c5a6afe81a699ddfc9922d8c455ef3a343d5e1e7057"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1571,6 +1571,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-INTEGRATION-2026-12-03.md",
       "size": 2119,
       "sha256": "94b7f37abc3eb251c927fac874cf6bd3d9699e77fd444346fddaec556e478729"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B1-HOME013-INMEMORY-INTEGRATION.md",
+      "size": 1518,
+      "sha256": "719c8a36e45b351622ecc38587ed6a7d50fe248e6b2656c20e95c549e194c8de"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3339,8 +3344,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 1432,
-      "sha256": "88848c80787896959aad0d36479ee4b72e564709bb96df5577095fc4293670fc"
+      "size": 1527,
+      "sha256": "eab5b7db4070ffb3ebe63ef97b1f52b56e6c17da4de3c9f7655eb80e5dd74aac"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -6219,13 +6224,23 @@
     },
     {
       "path": "packages/database/src/in-memory/InMemoryLedgerRepository.ts",
-      "size": 49185,
-      "sha256": "267a587f3ab1d8832969855157144586ea2a2f61439bcb675f83d2e795c95032"
+      "size": 50175,
+      "sha256": "509d0362b8d9de9a58fcb47a354fdea85c946390197231a90f55faffe4c0e9a5"
+    },
+    {
+      "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.test.ts",
+      "size": 1485,
+      "sha256": "4ffbff5f4eb5e40045e1c516dfb639a4e52c5dc3a010e4fd51dd4891514293b6"
+    },
+    {
+      "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.ts",
+      "size": 1812,
+      "sha256": "cc316560606bad2289f37d897553f2e43b630b4899449693ebdc4901fd30075c"
     },
     {
       "path": "packages/database/src/index.ts",
-      "size": 5507,
-      "sha256": "83dde507797080865eaec4a525eafeec3ed1abbd1bc2dbba7e99412c9fd20219"
+      "size": 5610,
+      "sha256": "c855baff99e0cede75f6cbdbef19ad083b8bad5ccb9bd5701726ad0a34caa092"
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbLedgerRepository.test.ts",

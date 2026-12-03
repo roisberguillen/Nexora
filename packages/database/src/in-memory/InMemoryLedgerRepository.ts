@@ -48,6 +48,34 @@ export class InMemoryLedgerRepository implements LedgerRepository {
   private readonly investmentPositions = new Map<string, InvestmentPosition>();
   private readonly monthlyJournals = new Map<string, MonthlyJournal>();
 
+  public listAccountsSync(): readonly Account[] {
+    return [...this.accounts.values()];
+  }
+  public listCategoriesSync(): readonly Category[] {
+    return [...this.categories.values()];
+  }
+  public listTransactionsSync(): readonly Transaction[] {
+    return [...this.transactions.values()].filter((item) => !this.transactionTrash.has(item.id));
+  }
+  public listTransfersSync(): readonly Transfer[] {
+    return [...this.transfers.values()];
+  }
+  public listAllTransactionSplitsSync(): readonly TransactionSplit[] {
+    return [...this.transactionSplits.values()];
+  }
+  public listRecurringRulesSync(): readonly RecurringRule[] {
+    return [...this.recurringRules.values()];
+  }
+  public listBudgetsSync(): readonly Budget[] {
+    return [...this.budgets.values()];
+  }
+  public listLoansSync(): readonly Loan[] {
+    return [...this.loans.values()];
+  }
+  public listInvestmentPositionsSync(): readonly InvestmentPosition[] {
+    return [...this.investmentPositions.values()];
+  }
+
   public async hasFinancialEntities(): Promise<boolean> {
     return [
       this.accounts,
