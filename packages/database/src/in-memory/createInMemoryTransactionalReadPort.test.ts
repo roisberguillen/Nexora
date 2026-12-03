@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createInMemoryTransactionalReadPort, InMemoryLedgerRepository } from "../index";
+import { createDemoLedgerSeed } from "../seed/demoLedgerSeed";
 
 describe("in-memory transactional backend", () => {
   it("reads authentic empty collections with per-read identities", async () => {
@@ -25,5 +26,24 @@ describe("in-memory transactional backend", () => {
     const result = await port.read({ collections: ["categories"], historicalDataRequired: true });
     expect(result.status).toBe("coherent");
     if (result.status === "coherent") expect(result.batch.categories).toEqual([]);
+  });
+
+  it("reads non-empty typed financial entities and keeps the snapshot stable", async () => {
+    const repository = new InMemoryLedgerRepository();
+    const seed = createDemoLedgerSeed();
+    await repository.insertDemoIfEmpty(seed);
+    const port = createInMemoryTransactionalReadPort(repository, "memory-seeded");
+    const result = await port.read({
+      collections: ["accounts", "transactions"],
+      historicalDataRequired: true,
+    });
+    expect(result.status).toBe("coherent");
+    if (result.status === "coherent") {
+      expect(result.batch.accounts).toHaveLength(seed.accounts.length);
+      expect(result.batch.transactions).toHaveLength(seed.transactions.length);
+      const before = result.batch.accounts[0]?.name;
+      await repository.updateAccount({ ...result.batch.accounts[0]!, name: "changed" });
+      expect(result.batch.accounts[0]?.name).toBe(before);
+    }
   });
 });

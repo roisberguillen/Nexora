@@ -38,3 +38,4 @@ La correzione del comando di recovery è infrastrutturale e non modifica superfi
 Il recupero CI verificato è documentale/infrastrutturale; nessuna superficie UI cambia.
 L'applicazione dell'artifact e la normalizzazione package non modificano superfici UI.
 La finalizzazione del mapping IndexedDB è backend-only e non modifica superfici UI.
+Le nuove fixture e verifiche finanziarie sono test-only e non modificano superfici UI.

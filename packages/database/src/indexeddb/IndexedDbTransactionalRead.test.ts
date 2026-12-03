@@ -1,6 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { openIndexedDbLedger } from "./openIndexedDbLedger";
+import { createDemoLedgerSeed, seedDemoLedger } from "../seed/demoLedgerSeed";
 
 describe("IndexedDB transactional producer", () => {
   it("reads requested stores in one real readonly transaction", async () => {
@@ -15,6 +16,29 @@ describe("IndexedDB transactional producer", () => {
         expect(result.provenance.backend).toBe("indexeddb");
         expect(result.provenance.transactionalEvidence).toBe("backend-transaction-complete");
         expect(result.batch).toEqual({ accounts: [], transactions: [], categories: [] });
+      }
+    } finally {
+      await ledger.close();
+    }
+  });
+
+  it("maps non-empty financial records to domain entities and preserves values", async () => {
+    const ledger = await openIndexedDbLedger({ databaseName: `home013-seeded-${Date.now()}` });
+    try {
+      const seed = createDemoLedgerSeed();
+      await seedDemoLedger(ledger.repository);
+      const result = await ledger.repository.createTransactionalReadPort("idb-seeded").read({
+        collections: ["accounts", "transactions", "categories"],
+        historicalDataRequired: true,
+      });
+      expect(result.status).toBe("coherent");
+      if (result.status === "coherent") {
+        expect(result.batch.accounts).toHaveLength(seed.accounts.length);
+        expect(result.batch.transactions).toHaveLength(seed.transactions.length);
+        expect(result.batch.accounts[0]).toHaveProperty("currency");
+        expect(result.batch.transactions[0]?.amount.minorUnits).toBe(
+          seed.transactions[0]?.amount.minorUnits,
+        );
       }
     } finally {
       await ledger.close();

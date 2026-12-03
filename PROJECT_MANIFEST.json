@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 22045,
-      "sha256": "f7da758b5f8cb3fa6876a78775528273ac4d5a56bc956157108d198e8498a15c"
+      "size": 22456,
+      "sha256": "a243e6176cc9d550a3f6fe992a6f0e67a3f3447b17f6a869b5327826a58e622f"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1621,6 +1621,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-VERIFIED-RECOVERY-IMPLEMENTATION.md",
       "size": 1109,
       "sha256": "ef2c9fe882020ec60e4d45006043021135752d50d7c5ce2e66afa3d68910998e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE.md",
+      "size": 932,
+      "sha256": "4df0ca98e5e516c6870f1616dc64d572f84669d94865727c7d40871dc27ccb94"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3389,8 +3394,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 2317,
-      "sha256": "7be9279a2a0b851e8d77a522c3c95eda96a198e0d495b7f836575d1c5b114d38"
+      "size": 2404,
+      "sha256": "2e1010669aaa36d43602a71d54754e325ac008bdb1dc096b7419b6c20cb2d5ee"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -6279,8 +6284,8 @@
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.test.ts",
-      "size": 1485,
-      "sha256": "4ffbff5f4eb5e40045e1c516dfb639a4e52c5dc3a010e4fd51dd4891514293b6"
+      "size": 2446,
+      "sha256": "c6dc5c5d5f76bf84c79febb988711a7e88850fdcdbecbd4b213a0fab165bd2fc"
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.ts",
@@ -6304,8 +6309,8 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbTransactionalRead.test.ts",
-      "size": 975,
-      "sha256": "bd4c9bebc7be36b9807455cfff96ebb6635460181d984ca4f72f69c86ddb698c"
+      "size": 2062,
+      "sha256": "b4eb808529d9ca99702d9e440c5ff76ffc2d992c8d5ac2ef248109f31d679546"
     },
     {
       "path": "packages/database/src/indexeddb/openIndexedDbLedger.ts",

@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE`
+- Step: Financial evidence and transactional validation
+- Status: `FINANCIAL EVIDENCE COMPLETE — CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE.md`](reports/PASSO-9.2.7-B22-HOME013-FINANCIAL-EVIDENCE.md)
+- Added non-empty seeded in-memory and IndexedDB evidence tests; CI must validate workspace-linked execution.
 - Mandate: `PASSO-9.2.7-B21-HOME013-FINANCIAL-IMPLEMENTATION-FINALIZATION`
 - Step: Financial implementation finalization
 - Status: `FINANCIAL IMPLEMENTATION COMPLETE — CI VALIDATION PENDING`
