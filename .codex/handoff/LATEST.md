@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-VERIFIED-RECOVERY-IMPLEMENTATION`
+- Step: Verified workspace recovery and financial implementation
+- Status: `WORKSPACE RECOVERED — FINANCIAL VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-VERIFIED-RECOVERY-IMPLEMENTATION.md`](reports/PASSO-9.2.7-B21-HOME013-VERIFIED-RECOVERY-IMPLEMENTATION.md)
+- CI recovery run `47145024280` succeeded; artifact verification/application remains pending locally.
 - Mandate: `PASSO-9.2.7-B21-HOME013-RECOVERY-COMMAND-FIX`
 - Step: Workspace recovery command fix
 - Status: `WORKSPACE RECOVERY RUNNING`

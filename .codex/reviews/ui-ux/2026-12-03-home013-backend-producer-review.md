@@ -35,3 +35,4 @@ DEC-B01/B02 sono documentate; la validazione resta bloccata dall'ambiente pnpm e
 Il workflow CI di recovery è solo infrastrutturale e non modifica superfici UI.
 La correzione del trigger/checkout resta infrastrutturale e non modifica superfici UI.
 La correzione del comando di recovery è infrastrutturale e non modifica superfici UI.
+Il recupero CI verificato è documentale/infrastrutturale; nessuna superficie UI cambia.
