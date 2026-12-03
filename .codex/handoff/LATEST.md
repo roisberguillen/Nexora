@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22-HOME013-TARGETED-CI-FIX`
+- Step: Targeted CI blocker fix
+- Status: `CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B22-HOME013-TARGETED-CI-FIX.md`](reports/PASSO-9.2.7-B22-HOME013-TARGETED-CI-FIX.md)
+- Replaced the unused-expression scope test with a controlled asynchronous mutation test; producer suite and typecheck pass locally.
 - Mandate: `PASSO-9.2.7-B22-HOME013-CI-RESTORATION`
 - Step: CI restoration and producer verification
 - Status: `CI RESTORED — R01/R02 VERIFIED`

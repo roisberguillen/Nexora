@@ -59,17 +59,32 @@ describe("transactional read producer", () => {
   });
 
   it("stabilizes scope before an asynchronous reader can mutate the caller array", async () => {
-    const collections = ["accounts"] as const;
+    const collections = ["accounts"];
     let received: readonly string[] = [];
+    let release!: () => void;
+    const suspended = new Promise<void>((resolve) => {
+      release = resolve;
+    });
     const port = createTransactionalReadPort({
       readAtomically: async (scope) => {
         received = scope;
-        collections as unknown as string[];
+        await suspended;
         return { batch: { accounts: [] as never }, evidence };
       },
     });
-    await port.read({ collections, historicalDataRequired: true });
+    const pending = port.read({
+      collections: collections as ["accounts"],
+      historicalDataRequired: true,
+    });
+    collections[0] = "categories";
+    release();
+    const result = await pending;
     expect(received).toEqual(["accounts"]);
+    expect(result.status).toBe("coherent");
+    if (result.status === "coherent") {
+      expect(result.batch).toEqual({ accounts: [] });
+      expect(result.provenance.scopeEvidence).toEqual(["accounts"]);
+    }
   });
 
   it("rejects invalid provenance without batch or provenance", async () => {
