@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 19852,
-      "sha256": "a83b517946bfad19232b9bea2de0540b65edc4dccb9f01d2e1e347617b56ab6a"
+      "size": 20293,
+      "sha256": "752191d972a1d596aec947f9d2b2c8505cfbb634d9161f93a5389d1fce26d059"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1591,6 +1591,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-CI-WORKSPACE-RECOVERY.md",
       "size": 1097,
       "sha256": "5ce633d44ccbb747f5839f06259c62415183894db7f9597e77af3a8ab7fa83cb"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-EXECUTE-WORKSPACE-RECOVERY.md",
+      "size": 695,
+      "sha256": "01f56c386193deea8f385a05467f4fe05fd0aeb6222877460151db7fa7eaee85"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-B21-HOME013-FINANCIAL-CORRECTNESS.md",
@@ -3364,8 +3369,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 1882,
-      "sha256": "82d2aded80628ed98cae7c639310081b03398309fa67dd6f5420ac44cc8f2f9b"
+      "size": 1969,
+      "sha256": "f853a378fd271bd0a8446937df386d9e81f8e8bcf79e340d1ecc555e33681332"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3944,8 +3949,8 @@
     },
     {
       "path": ".github/workflows/home013-b-workspace-recovery.yml",
-      "size": 1603,
-      "sha256": "95e097e93e1914ba2a8c41bac8e41cc1308290b74a375a4d6fd0d163c5fb7ace"
+      "size": 1979,
+      "sha256": "956794b98b4b102b86d750d02afada3a1f5af8d90be395ae12cde3442545862f"
     },
     {
       "path": ".github/workflows/nexora-context-sync.yml",

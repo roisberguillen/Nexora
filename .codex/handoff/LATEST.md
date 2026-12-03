@@ -1,4 +1,10 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B21-HOME013-EXECUTE-WORKSPACE-RECOVERY`
+- Step: Execute CI workspace recovery
+- Status: `WORKSPACE RECOVERY RUNNING`
+- Workflow: `.github/workflows/home013-b-workspace-recovery.yml`
+- Report: [`reports/PASSO-9.2.7-B21-HOME013-EXECUTE-WORKSPACE-RECOVERY.md`](reports/PASSO-9.2.7-B21-HOME013-EXECUTE-WORKSPACE-RECOVERY.md)
+- The workflow now checks out source baseline `a1cae3a...` and records workflow SHA separately.
 - Mandate: `PASSO-9.2.7-B21-HOME013-CI-WORKSPACE-RECOVERY`
 - Step: CI-assisted workspace recovery
 - Status: `ARTIFACT READY — RECOVERY REQUIRED`
