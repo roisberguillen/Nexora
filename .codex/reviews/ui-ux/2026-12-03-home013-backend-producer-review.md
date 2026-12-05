@@ -46,3 +46,4 @@ La correzione delle aspettative fixture è test-only e non modifica superfici UI
 La finalizzazione R03–R07 resta backend/test-only e non modifica superfici UI.
 La valutazione R03/R04 è documentale e non modifica superfici UI.
 La verifica finale parziale R03/R04 è documentale e non modifica superfici UI.
+La slice A2 aggiunge fixture e test finanziari test-only; nessuna superficie UI cambia. R04 storico/archivio resta aperto.

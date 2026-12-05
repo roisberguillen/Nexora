@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22A2-HOME013-R03-R04-ACTUAL-TEST-IMPLEMENTATION`
+- Step: executable R03/R04 test implementation
+- Status: `R03 VERIFIED — R04 PARTIAL — SPECIFIC RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-B22A2-HOME013-R03-R04-ACTUAL-TEST-IMPLEMENTATION.md`](reports/PASSO-9.2.7-B22A2-HOME013-R03-R04-ACTUAL-TEST-IMPLEMENTATION.md)
+- Targeted tests/typecheck/lint/format pass; full gate is blocked by registry DNS and R04 historical/archive remains open. Test files are not staged.
 - Mandate: `PASSO-9.2.7-B22A1-HOME013-R03-R04-VERIFICATION`
 - Step: R03/R04 final verification
 - Status: `R03/R04 PARTIAL — SPECIFIC RESERVATIONS`

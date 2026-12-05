@@ -2529,3 +2529,4 @@ Keep only the latest relevant evidence per completed phase.
   remained unchanged during the harness run.
 - Windows Narrator remains `MANUAL REVIEW REQUIRED`; native SQLite fault injection, HOME-007,
   HOME-013, CP1/CP2/CP5 and Gate C are not closed by this evidence.
+- Passo B.2.2-A2: R03 executable tests cover all nine collections on InMemory and IndexedDB; targeted Vitest 8/8 PASS, database typecheck/lint/format PASS. R04 covers no-fee/fee transfers, split and trash on both backends; historical/archive remains OPEN. Full gate locally BLOCKED by Corepack `ENOTFOUND registry.npmjs.org`.
