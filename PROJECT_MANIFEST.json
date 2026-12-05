@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 25691,
-      "sha256": "cc3a4c9ff01a9c309779da370a7bd3edc03c6bf1b42e03de3ec575fe470638ad"
+      "size": 26088,
+      "sha256": "bd5c8ce921d246d528fbfdeeba8cb0fe6886ac005aeb0d5339f7f46d0b0aa2e5"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1666,6 +1666,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B22A2-HOME013-R03-R04-ACTUAL-TEST-IMPLEMENTATION.md",
       "size": 2307,
       "sha256": "a50b0f02a12a2ca102257eae1894f39dac57f8080594b1f6a6a09a45e5599f4e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B22A3-HOME013-R04-FINAL-CLOSURE.md",
+      "size": 1365,
+      "sha256": "efbeb05c6c5112f18a99635a00674c433fb23c82f7d9990692124775c7db06e7"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3434,8 +3439,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 3090,
-      "sha256": "fa760e20629fcb239ac7d8552b0472aea4df36ae0972a2bbe6160ed04af80e7e"
+      "size": 3212,
+      "sha256": "5da9df606da048711017d5e71fca257799db82810d1fa8f2a9396e38e3f37645"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3904,8 +3909,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 555,
-      "sha256": "766c7fadea35a322ceda874c1506f4340a6986f73b8db5a3d8a677d1b1489131"
+      "size": 498,
+      "sha256": "aa4cee5c9f8f02463c10bb11d86371c3801f755558e65a1eb677d1ab3b1db2f2"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3939,8 +3944,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 217796,
-      "sha256": "379c9e9364cf75f7f6543c6843b299a1313e3f66f49b169a6ab08a5545583e95"
+      "size": 218029,
+      "sha256": "53826b5ff597d4a4eaf2eedd6d735c85f862199931aafcc1bc3a37eb68bc04c3"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -6324,8 +6329,8 @@
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.test.ts",
-      "size": 9611,
-      "sha256": "82ad481d225247f386d1f23a9f8e5dc9fb0f312fabab5127dffdb6fe8744feb8"
+      "size": 10268,
+      "sha256": "d6b9c96d81c1790e72e2e1cd552d2f05180a06ea7f4d0b15511eb69dca3e70ea"
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.ts",
@@ -6349,8 +6354,8 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbTransactionalRead.test.ts",
-      "size": 8954,
-      "sha256": "0a953529c4dff60043c56e72636e5529afc43a8f698f64ef2a9603f2251b01f0"
+      "size": 9682,
+      "sha256": "e26a5dad941f241f98bb438b3fd2ecdbfeb6e10d8625a11463df4ab58feed094"
     },
     {
       "path": "packages/database/src/indexeddb/openIndexedDbLedger.ts",

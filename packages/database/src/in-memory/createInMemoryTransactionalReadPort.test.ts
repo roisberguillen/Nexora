@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { createInMemoryTransactionalReadPort, InMemoryLedgerRepository } from "../index";
 import { createDemoLedgerSeed } from "../seed/demoLedgerSeed";
+import {
+  Account,
+  Budget,
+  InvestmentPosition,
+  Loan,
+  LocalDate,
+  Money,
+  RecurringRule,
+  Transaction,
+  TransactionSplit,
+  Transfer,
+} from "@nexora/domain";
 
 describe("in-memory transactional backend", () => {
   it("reads authentic empty collections with per-read identities", async () => {
@@ -79,5 +91,170 @@ describe("in-memory transactional backend", () => {
     });
     if (first.status === "coherent" && second.status === "coherent")
       expect(first.provenance.readIdentity).not.toBe(second.provenance.readIdentity);
+  });
+
+  it("verifies all nine collections and accounting edge cases", async () => {
+    const repository = new InMemoryLedgerRepository();
+    const seed = createDemoLedgerSeed();
+    await repository.insertDemoIfEmpty(seed);
+    const investmentAccount = Account.create({
+      id: "r03-investment-account",
+      name: "Investimenti sintetici",
+      type: "investment",
+      currency: "EUR",
+    });
+    const loanAccount = Account.create({
+      id: "r03-loan-account",
+      name: "Prestito sintetico",
+      type: "loan",
+      currency: "EUR",
+    });
+    await repository.saveAccount(investmentAccount);
+    await repository.saveAccount(loanAccount);
+    const archivedAccount = Account.create({
+      id: "r04-archived-account",
+      name: "Archivio sintetico",
+      type: "checking",
+      currency: "EUR",
+      isArchived: true,
+    });
+    await repository.saveAccount(archivedAccount);
+    const splitTransaction = Transaction.create({
+      id: "r04-split-transaction",
+      kind: "expense",
+      status: "booked",
+      accountId: seed.accounts[0]!.id,
+      amount: Money.fromMinor(-1_000n, "EUR"),
+      bookedDate: LocalDate.parse("2026-07-20"),
+    });
+    const split = TransactionSplit.create({
+      id: "r04-split",
+      transactionId: splitTransaction.id,
+      categoryId: seed.categories.find((item) => item.kindScope === "expense")!.id,
+      amount: Money.fromMinor(-1_000n, "EUR"),
+    });
+    await repository.saveTransactionWithSplits(splitTransaction, [split]);
+    const feeDebit = Transaction.create({
+      id: "r04-fee-debit",
+      kind: "transfer",
+      status: "booked",
+      accountId: seed.accounts[0]!.id,
+      amount: Money.fromMinor(-2_000n, "EUR"),
+      bookedDate: LocalDate.parse("2026-07-21"),
+    });
+    const feeCredit = Transaction.create({
+      id: "r04-fee-credit",
+      kind: "transfer",
+      status: "booked",
+      accountId: seed.accounts[1]!.id,
+      amount: Money.fromMinor(2_000n, "EUR"),
+      bookedDate: LocalDate.parse("2026-07-21"),
+    });
+    const fee = Transaction.create({
+      id: "r04-fee",
+      kind: "expense",
+      status: "booked",
+      accountId: seed.accounts[0]!.id,
+      amount: Money.fromMinor(-25n, "EUR"),
+      bookedDate: LocalDate.parse("2026-07-21"),
+    });
+    const feeTransfer = Transfer.create({
+      id: "r04-fee-transfer",
+      debitTransaction: feeDebit,
+      creditTransaction: feeCredit,
+      feeTransaction: fee,
+    });
+    await repository.saveTransfer({
+      transfer: feeTransfer,
+      debitTransaction: feeDebit,
+      creditTransaction: feeCredit,
+      feeTransaction: fee,
+    });
+    const budget = Budget.create({
+      id: "r03-budget",
+      period: "2026-07",
+      amount: Money.fromMinor(50_000n, "EUR"),
+      firstAlertPercentage: 60,
+      secondAlertPercentage: 90,
+    });
+    const loan = Loan.create({
+      id: "r03-loan",
+      accountId: loanAccount.id,
+      lender: "Lender sintetico",
+      installment: Money.fromMinor(7_200n, "EUR"),
+      remainingPrincipal: Money.fromMinor(200_000n, "EUR"),
+    });
+    const position = InvestmentPosition.create({
+      id: "r03-position",
+      accountId: investmentAccount.id,
+      name: "ETF sintetico",
+      costBasis: Money.fromMinor(100_000n, "EUR"),
+      currentValue: Money.fromMinor(105_000n, "EUR"),
+      valuationDate: LocalDate.parse("2026-07-31"),
+      symbol: "SYN",
+      units: "10",
+    });
+    const recurring = RecurringRule.create({
+      id: "r03-recurring",
+      name: "Stipendio sintetico",
+      kind: "income",
+      accountId: seed.accounts[0]!.id,
+      amount: Money.fromMinor(200_000n, "EUR"),
+      frequencyUnit: "month",
+      nominalDay: 1,
+      nextNominalDate: LocalDate.parse("2026-08-01"),
+    });
+    await repository.saveBudget(budget);
+    await repository.saveLoan(loan);
+    await repository.saveInvestmentPosition(position);
+    await repository.saveRecurringRule(recurring);
+
+    const result = await createInMemoryTransactionalReadPort(repository, "r03-memory").read({
+      collections: [
+        "accounts",
+        "transactions",
+        "categories",
+        "transfers",
+        "transactionSplits",
+        "investmentPositions",
+        "budgets",
+        "loans",
+        "recurringRules",
+      ],
+      historicalDataRequired: true,
+    });
+    expect(result.status).toBe("coherent");
+    if (result.status !== "coherent") return;
+    expect(result.batch.accounts.map((item) => item.id)).toEqual(
+      expect.arrayContaining([investmentAccount.id, loanAccount.id, archivedAccount.id]),
+    );
+    expect(result.batch.categories.length).toBe(seed.categories.length);
+    expect(result.batch.transfers.map((item) => item.id)).toContain(seed.transfers[0]!.transfer.id);
+    expect(result.batch.transfers.map((item) => item.id)).toContain(feeTransfer.id);
+    expect(result.batch.transactionSplits.map((item) => item.id)).toEqual([split.id]);
+    expect(result.batch.investmentPositions[0]!.currentValue.amountMinor).toBe(105_000n);
+    expect(result.batch.budgets[0]!.amount.amountMinor).toBe(50_000n);
+    expect(result.batch.loans[0]!.remainingPrincipal.amountMinor).toBe(200_000n);
+    expect(result.batch.recurringRules[0]!.amount.amountMinor).toBe(200_000n);
+
+    await repository.trashTransaction(seed.transactions[0]!.id);
+    const afterTrash = await createInMemoryTransactionalReadPort(repository, "r04-trash").read({
+      collections: ["transactions"],
+      historicalDataRequired: true,
+    });
+    expect(afterTrash.status).toBe("coherent");
+    if (afterTrash.status === "coherent")
+      expect(afterTrash.batch.transactions.map((item) => item.id)).not.toContain(
+        seed.transactions[0]!.id,
+      );
+    const historical = await createInMemoryTransactionalReadPort(repository, "r04-history").read({
+      collections: ["accounts"],
+      historicalDataRequired: true,
+    });
+    expect(historical.status).toBe("coherent");
+    if (historical.status === "coherent")
+      expect(
+        historical.batch.accounts.find((item) => item.id === archivedAccount.id)?.isArchived,
+      ).toBe(true);
   });
 });

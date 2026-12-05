@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22A3-HOME013-R04-FINAL-CLOSURE`
+- Step: R04 final closure and CI validation
+- Status: `R03/R04 LOCAL VALIDATION PASS — CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B22A3-HOME013-R04-FINAL-CLOSURE.md`](reports/PASSO-9.2.7-B22A3-HOME013-R04-FINAL-CLOSURE.md)
+- Historical/archive evidence is executable on both backends; full CI must validate the candidate SHA.
 - Mandate: `PASSO-9.2.7-B22A2-HOME013-R03-R04-ACTUAL-TEST-IMPLEMENTATION`
 - Step: executable R03/R04 test implementation
 - Status: `R03 VERIFIED — R04 PARTIAL — SPECIFIC RESERVATIONS`
