@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22A1-HOME013-R03-R04-VERIFICATION`
+- Step: R03/R04 final verification
+- Status: `R03/R04 PARTIAL — SPECIFIC RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-B22A1-HOME013-R03-R04-VERIFICATION.md`](reports/PASSO-9.2.7-B22A1-HOME013-R03-R04-VERIFICATION.md)
+- Context Sync and manifest checks pass; required 18-combination/R04 matrix is incomplete, so no implementation files are staged.
 - Mandate: `PASSO-9.2.7-B22A-HOME013-R03-R04`
 - Step: R03/R04 financial correctness
 - Status: `R03/R04 PARTIAL — SPECIFIC RESERVATIONS`
