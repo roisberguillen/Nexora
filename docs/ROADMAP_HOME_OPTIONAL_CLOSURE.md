@@ -24,7 +24,7 @@ implementation or changing financial contracts.
 - Evidence: provenance and checksum of the supplied master, comparison against variant C board and
   regenerated icon set.
 - Acceptance: proportions, wordmark and symbol match the approved source in Light/Dark/PWA/Tauri surfaces.
-- Status: `BLOCKED — OFFICIAL VECTOR MASTER NOT PROVIDED`.
+- Status: `VERIFIED SOURCE PROVIDED — VECTOR ASSET ADDED`.
 
 ## Order and stop rules
 

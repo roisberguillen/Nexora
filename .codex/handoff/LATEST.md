@@ -310,6 +310,18 @@
 
 This pointer is updated only when a new report is published.
 
+## Latest handoff
+
+- Mandate: `PASSO-OPTIONAL-O3-BILRIVA-VECTOR-MASTER-2026-12-07`
+- Step: Optional closure O3 — official BILRIVA vector source
+- Status: `VERIFIED SOURCE PROVIDED — VECTOR ASSET ADDED`
+- Report: [`reports/PASSO-OPTIONAL-O3-BILRIVA-VECTOR-MASTER.md`](reports/PASSO-OPTIONAL-O3-BILRIVA-VECTOR-MASTER.md)
+- Asset: `apps/web/public/brand/BILRIVA-variante-C-tipografia-corretta.svg`
+- SHA-256: `BAC41C35A0DC3A8BCC1D2BBE768CB4FC63FAC2F2C2110E88E5A7F351B21E1FAC`
+- Main and protected application identifiers unchanged; Cargo modification preserved and excluded.
+
+This pointer is updated only when a new report is published.
+
 ## Previous handoff
 
 - Mandate: `PASSO-9.2.7-A1-HOME013-CORRECTIVE-FINALIZATION-2026-12-02`

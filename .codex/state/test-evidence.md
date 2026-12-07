@@ -2549,3 +2549,4 @@ Keep only the latest relevant evidence per completed phase.
 - Optional closure roadmap 2026-12-07: O1 OPFS/Tauri and O2 HOME-007 require dedicated runtime runs; O3 is blocked until the official BILRIVA vector master is supplied.
 - Optional O1: isolated `cargo check --locked` completed PASS; full native persistence drill remains reserved.
 - Optional O2: `dashboard.spec.ts` HOME-007 runtime contract passed in CI, including Bar/Pie equivalence, Altre, period, themes, tabular numerals and axe.
+- Optional O3: supplied BILRIVA variant C SVG added under `apps/web/public/brand/`; provenance now includes the user-provided vector asset.

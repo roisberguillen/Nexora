@@ -1,7 +1,7 @@
 # Current task
 
-- Task: Optional O3 — official BILRIVA vector master verification
+- Task: Optional closure complete — O1/O2/O3
 - Roadmap phase: BILRIVA Home V2 / HOME-013
-- Status: `O3_BLOCKED` — O1 and O2 verified; official vector master has not been supplied.
-- Evidence: `.codex/handoff/reports/PASSO-OPTIONAL-O2-HOME007-RUNTIME-CHECK.md`.
-- Next task: obtain the official BILRIVA SVG/PDF master from the brand owner.
+- Status: `OPTIONAL_CLOSURE_COMPLETE_WITH_SOURCE` — O1/O2 verified and official variant C SVG added.
+- Evidence: `apps/web/public/brand/BILRIVA-variante-C-tipografia-corretta.svg`.
+- Next task: none for the optional closure roadmap.

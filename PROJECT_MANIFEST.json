@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 32847,
-      "sha256": "f5fca811026cb6bc3d83284fc0611f9ed240de4bd2efe68ccae20dabda9a492e"
+      "size": 33486,
+      "sha256": "8e4485c6bbdc443f5b976c049b5d8de6ad29d129085eb959abcb4b6fc4abdd13"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1721,6 +1721,11 @@
       "path": ".codex/handoff/reports/PASSO-OPTIONAL-O2-HOME007-RUNTIME-CHECK.md",
       "size": 620,
       "sha256": "4fb7102353950985e59594972db53010bad00c914895b1274f5f44a7e4d4f0b6"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-OPTIONAL-O3-BILRIVA-VECTOR-MASTER.md",
+      "size": 1675,
+      "sha256": "f06aa23e631e79c9aeca5801e7442c77a3308e5b48e505eb70219f36993f47d2"
     },
     {
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R06-HOME013-ISOLATION.md",
@@ -3514,8 +3519,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 5358,
-      "sha256": "1314f8529c8ae80ae538fa8ae1704d9c7fae0f5914842428a27f35b0af50c2a9"
+      "size": 5461,
+      "sha256": "f361b7debd4ec9cc09d5ea463ba0f6c05cf2a38e34720a993bf8c68dab936eb6"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3984,8 +3989,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 380,
-      "sha256": "e4c5aadcb9cdfc7c7b2a62d3027bbeb8c75ed55ab19c101821ef62c89c7d86ad"
+      "size": 342,
+      "sha256": "e716122c0f96ec09cabcbe80e491d032bc14a03801ec40b179ae37947fd5a02a"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -4019,8 +4024,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 221031,
-      "sha256": "d53dade49aeff25d4893e0afa773b46f2a6d2b1bea3b49853ada913fb79c7492"
+      "size": 221171,
+      "sha256": "67ab0fef058254cc5d06eba63000bc6f65c340f5ad98747cbcaf443049775d7c"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -4326,6 +4331,11 @@
       "path": "apps/web/package.json",
       "size": 993,
       "sha256": "5794f3effb92edd8dee52836ff9fd56643308f9a2f7ecb66db294c591a20a1fd"
+    },
+    {
+      "path": "apps/web/public/brand/BILRIVA-variante-C-tipografia-corretta.svg",
+      "size": 1763,
+      "sha256": "bac41c35a0dc3a8bcc1d2bbe768cb4fc63fac2f2c2110e88e5a7f351b21e1fac"
     },
     {
       "path": "apps/web/public/brand/compact.png",
@@ -5785,7 +5795,7 @@
     {
       "path": "docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md",
       "size": 1859,
-      "sha256": "297e96d565239ff575e8822714ce6b601f03482fcdced3383bc5917ff10d2f8a"
+      "sha256": "7f1558a93f0db7392ff6f1186eeaeb068e5f0488528860b6c5416ab28a16151a"
     },
     {
       "path": "docs/ROADMAP_MOBILE_NAVIGATION.md",
