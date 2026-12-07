@@ -10,7 +10,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 | R08 | complete — 2026-12-07 | HOME-013 evidence reconciliation; report `PASSO-ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION.md` |
 | R09 | verified with reservations — 2026-12-07 | Existing Home/shell viewport, zoom, keyboard and axe suites passed in CI; Narrator remains manual |
 | R10 | verified with reservations — 2026-12-07 | Existing C4 IndexedDB/offline/reload flows passed in CI; OPFS/Tauri parity remains separate |
-| R11 | planned | Financial regression closure |
+| R11 | verified with reservations — 2026-12-07 | KPI/chart/period/formatter and transfer regression evidence green; HOME-007 runtime reservations remain |
 | R12 | planned | Rebranding and visual closure |
 | R13 | planned | Final Home acceptance |
 | 0–6 | complete | roadmap evidence sections |

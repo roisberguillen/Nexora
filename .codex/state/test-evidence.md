@@ -2542,3 +2542,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R08: HOME-013 evidence reconciliation completed; R03/R04/R06/R07 remain evidenced, R05 reservations remain open, and R09 is next.
 - Roadmap R09: existing Home/shell responsive, zoom, keyboard and axe suites passed in CI; native assistive technology remains a manual reservation.
 - Roadmap R10: C4 IndexedDB/offline/reload/reopen flows passed in CI with synthetic data; OPFS/Tauri parity remains reserved.
+- Roadmap R11: Dashboard KPI/chart/period/formatter and transfer regression evidence passed; HOME-007 runtime reservations remain.

@@ -1,7 +1,7 @@
 # Current task
 
-- Task: Roadmap R11 — financial regression closure
+- Task: Roadmap R12 — rebranding and visual closure
 - Roadmap phase: BILRIVA Home V2 / HOME-013
-- Status: `R11_PLANNED` — R10 offline/persistence evidence reconciled; native parity remains reserved.
-- Evidence: `.codex/handoff/reports/PASSO-ROADMAP-R10-HOME-OFFLINE-PERSISTENCE.md`.
-- Next task: route and execute R11 financial regression closure.
+- Status: `R12_PLANNED` — R11 financial regression evidence reconciled; HOME-007 runtime reservations remain.
+- Evidence: `.codex/handoff/reports/PASSO-ROADMAP-R11-HOME-FINANCIAL-REGRESSION.md`.
+- Next task: route and execute R12 rebranding/visual closure.

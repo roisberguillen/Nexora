@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R11-HOME-FINANCIAL-REGRESSION`
+- Step: Home financial regression closure
+- Status: `R11 VERIFIED WITH RESERVATIONS`
+- Report: [`reports/PASSO-ROADMAP-R11-HOME-FINANCIAL-REGRESSION.md`](reports/PASSO-ROADMAP-R11-HOME-FINANCIAL-REGRESSION.md)
+- KPI/charts/period/formatter evidence is green; HOME-007 runtime reservations remain.
 - Mandate: `ROADMAP-R10-HOME-OFFLINE-PERSISTENCE`
 - Step: Home offline and persistence closure
 - Status: `R10 VERIFIED WITH RESERVATIONS`
