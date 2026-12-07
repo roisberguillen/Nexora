@@ -2544,3 +2544,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R10: C4 IndexedDB/offline/reload/reopen flows passed in CI with synthetic data; OPFS/Tauri parity remains reserved.
 - Roadmap R11: Dashboard KPI/chart/period/formatter and transfer regression evidence passed; HOME-007 runtime reservations remain.
 - Roadmap R12: BILRIVA variant C-derived visible brand, PWA manifest and Tauri identity reconciled; official vector/native runtime reservations remain.
+- Roadmap R13: final matrix reconciled; Home acceptance remains pending five explicit reservation decisions.

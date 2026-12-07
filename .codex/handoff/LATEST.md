@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R13-HOME-FINAL-ACCEPTANCE`
+- Step: final Home acceptance reconciliation
+- Status: `R13 ACCEPTANCE PENDING — RESERVATIONS REQUIRE EXPLICIT REVIEW`
+- Report: [`reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md`](reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md)
+- No checkpoint, reservation or product phase was auto-closed.
 - Mandate: `ROADMAP-R12-BILRIVA-BRAND-VISUAL`
 - Step: Bilriva brand and visual closure
 - Status: `R12 VERIFIED WITH RESERVATIONS`

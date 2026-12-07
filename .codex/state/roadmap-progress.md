@@ -12,7 +12,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 | R10 | verified with reservations — 2026-12-07 | Existing C4 IndexedDB/offline/reload flows passed in CI; OPFS/Tauri parity remains separate |
 | R11 | verified with reservations — 2026-12-07 | KPI/chart/period/formatter and transfer regression evidence green; HOME-007 runtime reservations remain |
 | R12 | verified with reservations — 2026-12-07 | Variant C-derived visible brand and PWA/Tauri identity reconciled; vector/native runtime reservations remain |
-| R13 | planned | Final Home acceptance |
+| R13 | acceptance pending — 2026-12-07 | Final matrix reconciled; explicit decisions required for remaining reservations |
 | 0–6 | complete | roadmap evidence sections |
 | 7 | complete | roadmap Phase 7 evidence; native schema 13 verification |
 | 8 | complete | roadmap Phase 8 evidence and phase audit |
