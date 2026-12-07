@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22B1-HOME013-R05-ARCHITECTURAL-DECISION-BRIEF`
+- Step: R05 architectural decision and evidence reconciliation
+- Status: `R05 PARTIAL — SPECIFIC RESERVATIONS; DEC-R05-01..04 PROPOSED — NOT APPROVED`
+- Report: [`reports/PASSO-9.2.7-B22B1-HOME013-R05-ARCHITECTURAL-DECISION-BRIEF.md`](reports/PASSO-9.2.7-B22B1-HOME013-R05-ARCHITECTURAL-DECISION-BRIEF.md)
+- Documentation only; no implementation or advancement to R06/R07.
 - Mandate: `PASSO-9.2.7-B22B-HOME013-R05-TRANSACTIONAL-LIFECYCLE`
 - Step: R05 transactional lifecycle
 - Status: `R05 PARTIAL — SPECIFIC RESERVATIONS`

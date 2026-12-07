@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 26903,
-      "sha256": "74c7890d49bf395b7785fdc6bdcfcf38193ce595b99534b209e6501e67b55551"
+      "size": 27352,
+      "sha256": "511dd5557fca324cf4b0cd333aa89433f5c62fca67175eb9d6af96e3d8582723"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1681,6 +1681,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B22B-HOME013-R05-TRANSACTIONAL-LIFECYCLE.md",
       "size": 1788,
       "sha256": "cea95716f0659990350df4e05ad30a56b8b0e8c38dedae694b3c208a1ec0af13"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B22B1-HOME013-R05-ARCHITECTURAL-DECISION-BRIEF.md",
+      "size": 4198,
+      "sha256": "a81ed34c588714c3377a681000f372bd1a3b3d9d76a36e7d87d06f84f8f27447"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3449,8 +3454,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 3455,
-      "sha256": "63496c0955f6c790976fab452f9e3bbddfb8ad0a662d1a824fda671c2b8d2e1e"
+      "size": 3590,
+      "sha256": "c32bb0dc449d76c9bbca83195ccf62359d4519d195e1ea851df23021bfa173fd"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3919,8 +3924,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 510,
-      "sha256": "8e40b33e97c66a5156f78be412f50334a11967b68d52fc7c5aff24e046ef3bac"
+      "size": 461,
+      "sha256": "b4ea42a9d7ff1a41742ba02cdb3e9ff4fa60e44c9e9a3d42f1417d94d38cbdfa"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
