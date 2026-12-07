@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R12-BILRIVA-BRAND-VISUAL`
+- Step: Bilriva brand and visual closure
+- Status: `R12 VERIFIED WITH RESERVATIONS`
+- Report: [`reports/PASSO-ROADMAP-R12-BILRIVA-BRAND-VISUAL.md`](reports/PASSO-ROADMAP-R12-BILRIVA-BRAND-VISUAL.md)
+- Variant C-derived assets are reconciled; vector master and native runtime observations remain open.
 - Mandate: `ROADMAP-R11-HOME-FINANCIAL-REGRESSION`
 - Step: Home financial regression closure
 - Status: `R11 VERIFIED WITH RESERVATIONS`

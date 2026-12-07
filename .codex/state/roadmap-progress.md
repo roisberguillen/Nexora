@@ -11,7 +11,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 | R09 | verified with reservations — 2026-12-07 | Existing Home/shell viewport, zoom, keyboard and axe suites passed in CI; Narrator remains manual |
 | R10 | verified with reservations — 2026-12-07 | Existing C4 IndexedDB/offline/reload flows passed in CI; OPFS/Tauri parity remains separate |
 | R11 | verified with reservations — 2026-12-07 | KPI/chart/period/formatter and transfer regression evidence green; HOME-007 runtime reservations remain |
-| R12 | planned | Rebranding and visual closure |
+| R12 | verified with reservations — 2026-12-07 | Variant C-derived visible brand and PWA/Tauri identity reconciled; vector/native runtime reservations remain |
 | R13 | planned | Final Home acceptance |
 | 0–6 | complete | roadmap evidence sections |
 | 7 | complete | roadmap Phase 7 evidence; native schema 13 verification |

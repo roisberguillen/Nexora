@@ -63,3 +63,4 @@ R08 reconciles existing evidence only; R09 will address responsive/accessibility
 R09 reconciles existing responsive/axe evidence; native Narrator review remains open.
 R10 reconciles existing offline/reload evidence; no new UI surface or token change.
 R11 reconciles existing Home financial regression evidence; approved visual tokens remain unchanged.
+R12 reconciles variant C-derived brand surfaces; official vector master and native runtime review remain open.

@@ -1,7 +1,7 @@
 # Current task
 
-- Task: Roadmap R12 — rebranding and visual closure
+- Task: Roadmap R13 — final Home acceptance reconciliation
 - Roadmap phase: BILRIVA Home V2 / HOME-013
-- Status: `R12_PLANNED` — R11 financial regression evidence reconciled; HOME-007 runtime reservations remain.
-- Evidence: `.codex/handoff/reports/PASSO-ROADMAP-R11-HOME-FINANCIAL-REGRESSION.md`.
-- Next task: route and execute R12 rebranding/visual closure.
+- Status: `R13_PLANNED` — R12 brand/visual evidence reconciled; vector/native runtime reservations remain.
+- Evidence: `.codex/handoff/reports/PASSO-ROADMAP-R12-BILRIVA-BRAND-VISUAL.md`.
+- Next task: route and execute R13 final Home acceptance reconciliation.
