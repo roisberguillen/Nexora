@@ -2537,3 +2537,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R06: mutable batch-container isolation tests pass on InMemory and IndexedDB; targeted suite 13/13 PASS with typecheck/lint/format/diff PASS.
 - Roadmap R07: BLOCKED. The producer has no approved browser/application integration; no misleading Playwright test was added.
 - Roadmap R07 implementation: test-only `?e2e=1` browser boundary invokes the real IndexedDB producer. Web build/typecheck and 27 backend tests PASS; Playwright local execution BLOCKED by Corepack registry DNS.
+- Roadmap R07 CI validation: GitHub Actions run `47905249087`, verify job `146928222741`, completed SUCCESS. The full Playwright step and global CI gates passed on SHA `11c246472c9c69e369328c379318d64ca8086bcc`.

@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 28855,
-      "sha256": "04b8f73dafbb91104d843d438bff1603318bcfcc60eac2aba2f671919f1c66da"
+      "size": 29259,
+      "sha256": "1996c61799d1aca38e9a0c1fc6366894507fd2948de0476d5acf4c667b054762"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1724,8 +1724,8 @@
     },
     {
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R07-HOME013-BROWSER-IMPLEMENTATION.md",
-      "size": 1216,
-      "sha256": "dcc1649a47a14c7da8303fa43c2ad65ec02b65d9b127a177168c4365a81eae72"
+      "size": 1209,
+      "sha256": "d8a6b47294b6b0aeddea29ec257341306bc08f848849a41bfc1e516fe3431148"
     },
     {
       "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.json",
@@ -3474,8 +3474,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 3967,
-      "sha256": "744e222080c827902b60a89138ee736d2afcc754ef6eda93646f0565cdf09eed"
+      "size": 4073,
+      "sha256": "092a0bbe8f2f947df37ea2fd6641754100a5f99a4bcfb5b63fc3d553fc5a0768"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3944,8 +3944,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 478,
-      "sha256": "cddc8817a6a44ee984d5d3f81095b2487faebbdbd476d4ecf10f7cf135d1c0ea"
+      "size": 528,
+      "sha256": "fcb6a3bcb3af35686e431a81977a4b3508a9a19fa6651fb1c6bb6e9b4dad65f9"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3979,8 +3979,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 219203,
-      "sha256": "933815396b33656e53bbbfe82a37ebeb640ca662e2ccd4d6f69102404baaba7f"
+      "size": 219415,
+      "sha256": "aed11b3f57c052a17df46c8bd939c7bd481c89e16dfbd54e662928a9b87edb68"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",

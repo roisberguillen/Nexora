@@ -25,11 +25,12 @@ Files:
 - Targeted ESLint/Prettier: PASS.
 - Web production build: PASS.
 - Producer/database tests: PASS — 3 files, 27 tests.
-- Playwright execution: BLOCKED locally because the configured webServer invokes Corepack pnpm and
-  registry DNS fails with `ENOTFOUND registry.npmjs.org`. CI validation is required.
+- Playwright execution: PASS in CI run `47905249087`, verify job `146928222741`.
+  The complete Playwright step and all global CI gates completed successfully.
 
 ## Outcome
 
-`R07 IMPLEMENTED — PLAYWRIGHT VALIDATION PENDING`.
+`R07 VERIFIED — CI PASS`.
 
-No merge or progression beyond R07 is performed until the browser test runs successfully in CI.
+The browser-effective producer flow is validated on the published SHA
+`11c246472c9c69e369328c379318d64ca8086bcc`. No merge was performed.
