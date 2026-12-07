@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 32028,
-      "sha256": "166a692367a1c637e168797a41b8484da9935eb212ce640003c423148ef18c29"
+      "size": 32338,
+      "sha256": "aad7139dbd575386edfeee38704da6620ea537540e43c2da31af75a0346f9d39"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -3504,8 +3504,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 5085,
-      "sha256": "96e5aaab5eaed9054bf6884798ce4fd4e3465ae209143e3c7d26ba5d07cf9670"
+      "size": 5188,
+      "sha256": "3e868cbcd715bfced6cf829c68d8af15bf635fa529666133d14bb1142bacf640"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3974,8 +3974,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 405,
-      "sha256": "63a27493096cd6fe6e8c3bcffca7c8e8d34f3ae0c91adf6e2d680bef4f1899b8"
+      "size": 374,
+      "sha256": "0b79d4be2c4a3076cf8ccaef0b8b05c1d318f3f5d425fae67749b1b314bbb408"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -4009,8 +4009,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 220596,
-      "sha256": "77b19da4c8e487c8c0c979d7c1b1f8168c45022778a8b26ab7641e1c5539d498"
+      "size": 220765,
+      "sha256": "e2d9eef25142f704655cfe505ed7a9a105ec0c4d49dfb73241858229ecb11922"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -5771,6 +5771,11 @@
       "path": "docs/ROADMAP_FINANCIAL_MONTH_START.md",
       "size": 3180,
       "sha256": "d48d5b50a5ee9e56c47434995f311c72e79f4828645637afceba916cc500b11b"
+    },
+    {
+      "path": "docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md",
+      "size": 1761,
+      "sha256": "cd87bb96d2bc86d398e4c12494cae105308757580d46abaf9d956b9f908a3e16"
     },
     {
       "path": "docs/ROADMAP_MOBILE_NAVIGATION.md",

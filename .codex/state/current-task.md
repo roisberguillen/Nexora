@@ -1,7 +1,7 @@
 # Current task
 
-- Task: Roadmap complete — Bilriva Home V2 accepted with reservations
+- Task: Optional closure roadmap — OPFS/Tauri, HOME-007 runtime and BILRIVA vector master
 - Roadmap phase: BILRIVA Home V2 / HOME-013
-- Status: `ROADMAP_COMPLETE_WITH_RESERVATIONS` — user accepted the documented final reservations.
-- Evidence: `.codex/handoff/reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md`.
-- Next task: none for the Home roadmap; future work requires a separately authorized scope.
+- Status: `OPTIONAL_CLOSURE_ROADMAP_PUBLISHED` — O1/O2 pending runtime execution; O3 blocked on official source.
+- Evidence: `docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md`.
+- Next task: execute O1 native OPFS/Tauri validation.

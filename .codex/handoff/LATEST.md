@@ -1,4 +1,8 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-HOME-OPTIONAL-CLOSURE-2026-12-07`
+- Step: optional OPFS/Tauri, HOME-007 runtime and vector-master closure roadmap
+- Status: `ROADMAP PUBLISHED — O1/O2 PENDING, O3 BLOCKED ON OFFICIAL MASTER`
+- Report: [`../docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md`](../docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md)
 - Mandate: `ROADMAP-R13-HOME-FINAL-ACCEPTANCE`
 - Step: final Home acceptance
 - Status: `ROADMAP COMPLETE WITH RESERVATIONS`
