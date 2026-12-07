@@ -306,4 +306,23 @@ describe("in-memory transactional backend", () => {
         "replaced-ledger",
       );
   });
+
+  it("isolates mutable batch containers from the repository", async () => {
+    const repository = new InMemoryLedgerRepository();
+    const seed = createDemoLedgerSeed();
+    await repository.insertDemoIfEmpty(seed);
+    const result = await createInMemoryTransactionalReadPort(repository, "r06-memory").read({
+      collections: ["accounts", "transactions"],
+      historicalDataRequired: true,
+    });
+    expect(result.status).toBe("coherent");
+    if (result.status !== "coherent") return;
+    const accounts = result.batch.accounts as Array<(typeof result.batch.accounts)[number]>;
+    accounts.pop();
+    expect(repository.listAccountsSync()).toHaveLength(seed.accounts.length);
+    expect(result.batch.accounts).toHaveLength(seed.accounts.length - 1);
+    expect(repository.listTransactionsSync()).toHaveLength(
+      seed.transactions.length + seed.transfers.length * 2,
+    );
+  });
 });

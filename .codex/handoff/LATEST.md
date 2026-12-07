@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R06-HOME013-ISOLATION`
+- Step: R06 read isolation
+- Status: `R06 VERIFIED WITH RESERVATIONS`
+- Report: [`reports/PASSO-ROADMAP-R06-HOME013-ISOLATION.md`](reports/PASSO-ROADMAP-R06-HOME013-ISOLATION.md)
+- Batch container isolation verified on InMemory and IndexedDB; R07 remains pending.
 - Mandate: `PASSO-9.2.7-B22B2-HOME013-R05-LIFECYCLE-IMPLEMENTATION`
 - Step: R05 lifecycle implementation
 - Status: `R05 PARTIAL — SPECIFIC RESERVATIONS; CI VALIDATION PENDING`

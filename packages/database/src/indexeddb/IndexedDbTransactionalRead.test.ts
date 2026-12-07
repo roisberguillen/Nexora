@@ -293,4 +293,24 @@ describe("IndexedDB transactional producer", () => {
     const result = await port.read({ collections: ["accounts"], historicalDataRequired: true });
     expect(result.status).not.toBe("coherent");
   });
+
+  it("isolates mutable batch containers from the repository", async () => {
+    const ledger = await openIndexedDbLedger({ databaseName: `home013-r06-${Date.now()}` });
+    try {
+      const seed = createDemoLedgerSeed();
+      await seedDemoLedger(ledger.repository);
+      const result = await ledger.repository.createTransactionalReadPort("r06-idb").read({
+        collections: ["accounts", "transactions"],
+        historicalDataRequired: true,
+      });
+      expect(result.status).toBe("coherent");
+      if (result.status !== "coherent") return;
+      const accounts = result.batch.accounts as Array<(typeof result.batch.accounts)[number]>;
+      accounts.pop();
+      expect(await ledger.repository.listAccounts()).toHaveLength(seed.accounts.length);
+      expect(result.batch.accounts).toHaveLength(seed.accounts.length - 1);
+    } finally {
+      await ledger.close();
+    }
+  });
 });
