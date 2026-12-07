@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-HOME-V2-COMPLETION-2026-12-07`
+- Step: Bilriva Home V2 completion roadmap
+- Status: `R08 PLANNED — ROADMAP PUBLISHED`
+- Report: [`../docs/ROADMAP_BILRIVA_HOME_V2_COMPLETION.md`](../docs/ROADMAP_BILRIVA_HOME_V2_COMPLETION.md)
+- R07 is complete; R08–R13 are dependency-ordered and remain pending their own gates.
 - Mandate: `ROADMAP-R07-HOME013-BROWSER-CI-VALIDATION`
 - Step: R07 browser-effective producer flow
 - Status: `R07 COMPLETE — CI PASS`

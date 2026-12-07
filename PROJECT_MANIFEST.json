@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 29259,
-      "sha256": "007e8a45cab10a434eaf740c78cb70fe982ec84234e960f4719095d3b41c058b"
+      "size": 29594,
+      "sha256": "2bf293539f56018419479fd15381c650d7f4dd98cc74291e9baa0fc925d5610e"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -3474,8 +3474,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 4176,
-      "sha256": "798af1208b9fa88716b68c5db8cbb22e852ae84cb9766ead394e4ac0613dd76f"
+      "size": 4354,
+      "sha256": "1ae19a01f4618b65dc9bb9abcb20ba4db3f10915d07ae8c1c02032ca68c4cc8b"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3944,8 +3944,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 510,
-      "sha256": "6767d2285fa047e662aa7522baa6d1f311d83f617890dc4f29e06ef3fd2c8386"
+      "size": 462,
+      "sha256": "2ae049f22064bee90772de83917d93fc28a4d66397a8950f1418c330e20cd197"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3974,13 +3974,13 @@
     },
     {
       "path": ".codex/state/roadmap-progress.md",
-      "size": 25234,
-      "sha256": "697bb4aa832d1228fd206f5c3f80c141b649b5cb5cb0540496db60e084f8bd16"
+      "size": 25695,
+      "sha256": "e86a8985365db2cdd5036f980fb14d09c70239313aa1f6384e473781d2dba28b"
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 219415,
-      "sha256": "aed11b3f57c052a17df46c8bd939c7bd481c89e16dfbd54e662928a9b87edb68"
+      "size": 219603,
+      "sha256": "2a405bd7f4b13b1f658ac810f143e92f899633ced6f2cc9c6690f62bc0ce8df7"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -5731,6 +5731,11 @@
       "path": "docs/ROADMAP.md",
       "size": 1976,
       "sha256": "55f1e7e1ffc1490c0f25dc8d6f0e2b9804be09f36dba17aaa0e3b7d6a94c045f"
+    },
+    {
+      "path": "docs/ROADMAP_BILRIVA_HOME_V2_COMPLETION.md",
+      "size": 2754,
+      "sha256": "2e6187283a3e0308c6bc40cbbaefb2c10109dcc84b8b54f2bc635bff22e7a9a7"
     },
     {
       "path": "docs/ROADMAP_FINANCIAL_MONTH_START.md",

@@ -58,3 +58,4 @@ R07 aggiunge solo un harness browser test-only attivato da `?e2e=1`; nessuna UI 
 R07 è stato validato in CI (`47905249087`): il flusso Playwright passa; nessuna UI di produzione cambia.
 R07 è chiuso con CI verde sul commit `11c2464`; la roadmap può essere instradata al task successivo.
 R07 evidence reference reconciled in current-task; no production UI change.
+The completion roadmap registers R08–R13; no new UI surface or design-token decision is introduced.

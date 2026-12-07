@@ -6,6 +6,13 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 | Phase | Verified state | Evidence location |
 |---|---|---|
 | 9.2.7-B | implementation slice complete — validation pending | `.codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md` |
+| R07 | complete — 2026-12-07 | Browser-effective HOME-013 producer flow; CI `47905249087` / verify `146928221785` green |
+| R08 | planned | HOME-013 evidence reconciliation and Home completion roadmap |
+| R09 | planned | Responsive and accessibility Home closure |
+| R10 | planned | Offline and persistence closure |
+| R11 | planned | Financial regression closure |
+| R12 | planned | Rebranding and visual closure |
+| R13 | planned | Final Home acceptance |
 | 0–6 | complete | roadmap evidence sections |
 | 7 | complete | roadmap Phase 7 evidence; native schema 13 verification |
 | 8 | complete | roadmap Phase 8 evidence and phase audit |
