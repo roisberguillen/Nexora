@@ -1,5 +1,10 @@
 # Latest operational handoff
 - Mandate: `ROADMAP-R13-HOME-FINAL-ACCEPTANCE`
+- Step: final Home acceptance
+- Status: `ROADMAP COMPLETE WITH RESERVATIONS`
+- Report: [`reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md`](reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md)
+- User accepted the documented reservations; no native/manual verification was fabricated.
+- Mandate: `ROADMAP-R13-HOME-FINAL-ACCEPTANCE`
 - Step: final Home acceptance reconciliation
 - Status: `R13 ACCEPTANCE PENDING — RESERVATIONS REQUIRE EXPLICIT REVIEW`
 - Report: [`reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md`](reports/PASSO-ROADMAP-R13-HOME-FINAL-ACCEPTANCE.md)

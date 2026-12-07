@@ -64,4 +64,5 @@ R09 reconciles existing responsive/axe evidence; native Narrator review remains 
 R10 reconciles existing offline/reload evidence; no new UI surface or token change.
 R11 reconciles existing Home financial regression evidence; approved visual tokens remain unchanged.
 R12 reconciles variant C-derived brand surfaces; official vector master and native runtime review remain open.
-R13 final acceptance remains pending explicit review of documented reservations; no global completion claim is made.
+R13 final acceptance is recorded with the documented reservations retained; no global rebranding claim is made.
+User accepted the documented R13 reservations on 2026-12-07; native/manual limitations remain explicitly open.

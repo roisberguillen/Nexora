@@ -2545,3 +2545,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R11: Dashboard KPI/chart/period/formatter and transfer regression evidence passed; HOME-007 runtime reservations remain.
 - Roadmap R12: BILRIVA variant C-derived visible brand, PWA manifest and Tauri identity reconciled; official vector/native runtime reservations remain.
 - Roadmap R13: final matrix reconciled; Home acceptance remains pending five explicit reservation decisions.
+- Roadmap R13 closure: user explicitly accepted the five documented reservations; Home roadmap is complete with reservations, while HOME-013/CP1/CP4/T033/CP8 remain separately governed.

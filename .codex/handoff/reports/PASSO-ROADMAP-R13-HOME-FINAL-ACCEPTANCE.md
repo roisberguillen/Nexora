@@ -15,16 +15,19 @@
 
 ## Decision
 
-`R13 ACCEPTANCE PENDING — RESERVATIONS REQUIRE EXPLICIT REVIEW`.
+`R13 ACCEPTED WITH RESERVATIONS`.
+
+On 2026-12-07 the user explicitly authorized closure with the five reservations below retained.
+This is an acceptance of documented limitations, not evidence that native/manual checks were run.
 
 The implementation and available CI evidence are reconciled, but the Home cannot be declared
 fully complete while the listed reservations remain unresolved or explicitly accepted. This report
 does not close HOME-013, CP1, CP4, T033 or CP8 and does not authorize a merge or release.
 
-## Required decisions
+## Accepted reservations
 
-1. Accept or resolve the R05 lifecycle limitations.
-2. Complete native Narrator review.
-3. Decide whether OPFS/Tauri parity is in Home scope.
-4. Resolve or accept HOME-007 runtime evidence.
-5. Confirm the supplied raster-derived brand assets are sufficient pending an official vector master.
+1. R05 lifecycle limitations remain accepted as contract reservations.
+2. Windows Narrator remains `MANUAL REVIEW REQUIRED`.
+3. OPFS/Tauri parity remains outside this Home closure.
+4. HOME-007 runtime evidence remains a documented limitation.
+5. Supplied raster-derived variant C assets are accepted pending an official vector master.
