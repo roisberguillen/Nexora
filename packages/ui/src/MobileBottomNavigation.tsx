@@ -9,7 +9,7 @@ const mobileItems: readonly {
   { icon: "overview", label: "Home", route: "overview" },
   { icon: "transactions", label: "Movimenti", route: "transactions" },
   { icon: "overview", label: "Analisi", route: "analytics" },
-  { icon: "profile", label: "Menu", route: "menu" },
+  { icon: "overview", label: "Diario", route: "journal" },
 ];
 
 export function MobileBottomNavigation({

@@ -2550,3 +2550,4 @@ Keep only the latest relevant evidence per completed phase.
 - Optional O1: isolated `cargo check --locked` completed PASS; full native persistence drill remains reserved.
 - Optional O2: `dashboard.spec.ts` HOME-007 runtime contract passed in CI, including Bar/Pie equivalence, Altre, period, themes, tabular numerals and axe.
 - Optional O3: supplied BILRIVA variant C SVG added under `apps/web/public/brand/`; provenance now includes the user-provided vector asset.
+- Mobile navigation: bottom “Diario” item now targets the existing journal route; UI package typecheck and diff check passed.

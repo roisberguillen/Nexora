@@ -1724,8 +1724,8 @@
     },
     {
       "path": ".codex/handoff/reports/PASSO-OPTIONAL-O3-BILRIVA-VECTOR-MASTER.md",
-      "size": 1675,
-      "sha256": "f06aa23e631e79c9aeca5801e7442c77a3308e5b48e505eb70219f36993f47d2"
+      "size": 1673,
+      "sha256": "a710634b40278ef2f7bb548ba77f309f42fb903b3dbc213cac210167bf10b8bd"
     },
     {
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R06-HOME013-ISOLATION.md",
@@ -3519,8 +3519,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 5461,
-      "sha256": "f361b7debd4ec9cc09d5ea463ba0f6c05cf2a38e34720a993bf8c68dab936eb6"
+      "size": 5624,
+      "sha256": "b068eeb4d310173f690c7ee84b787ff2c9c86077b8b8ed87a2e8703c0eafedc7"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3989,8 +3989,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 342,
-      "sha256": "e716122c0f96ec09cabcbe80e491d032bc14a03801ec40b179ae37947fd5a02a"
+      "size": 616,
+      "sha256": "c7ab42a7523cfd0695d1b11a1c45a7697987402487a128113983bdf2c73d8a40"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -4024,8 +4024,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 221171,
-      "sha256": "67ab0fef058254cc5d06eba63000bc6f65c340f5ad98747cbcaf443049775d7c"
+      "size": 221301,
+      "sha256": "512e56930783fe67835016faa978932ff32542e2c13864ecfd22b5d2b5ced581"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -7209,8 +7209,8 @@
     },
     {
       "path": "packages/ui/src/MobileBottomNavigation.tsx",
-      "size": 1803,
-      "sha256": "8ac222b125f053b13477db16970e9a05bf1660fff903b60dc87a88803f4e30c3"
+      "size": 1809,
+      "sha256": "ff70c3eceebd457bd9de6384d0f7187ed2bfa65fb92cdc87054f1a887216ce9d"
     },
     {
       "path": "packages/ui/src/MobileHeader.tsx",

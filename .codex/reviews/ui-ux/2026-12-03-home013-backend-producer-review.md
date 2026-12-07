@@ -70,3 +70,4 @@ Optional closure roadmap O1/O2/O3 is documented; no UI or token changes are intr
 O1 native compilation check passed in isolation; no UI surface changed.
 O2 HOME-007 runtime contract is covered by the existing Dashboard Playwright suite; no UI change.
 O3 user-provided variant C SVG is now preserved as the vector brand source; no token or layout change.
+Mobile bottom navigation now exposes the existing Financial Journal route as “Diario”; the full menu remains available through the mobile header menu control.
