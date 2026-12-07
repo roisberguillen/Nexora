@@ -257,4 +257,32 @@ describe("IndexedDB transactional producer", () => {
       await ledger.close();
     }
   });
+
+  it("keeps a concurrent write outside the completed transactional snapshot", async () => {
+    const ledger = await openIndexedDbLedger({ databaseName: `home013-r05-${Date.now()}` });
+    try {
+      const seed = createDemoLedgerSeed();
+      await seedDemoLedger(ledger.repository);
+      const first = await ledger.repository.createTransactionalReadPort("r05-idb").read({
+        collections: ["accounts", "transactions"],
+        historicalDataRequired: true,
+      });
+      expect(first.status).toBe("coherent");
+      if (first.status !== "coherent") return;
+      const account = seed.accounts[0]!;
+      await ledger.repository.updateAccount(account.update({ name: "replaced-ledger" }));
+      expect(first.batch.accounts.find((item) => item.id === account.id)?.name).toBe(account.name);
+      const second = await ledger.repository.createTransactionalReadPort("r05-idb").read({
+        collections: ["accounts"],
+        historicalDataRequired: true,
+      });
+      expect(second.status).toBe("coherent");
+      if (second.status === "coherent")
+        expect(second.batch.accounts.find((item) => item.id === account.id)?.name).toBe(
+          "replaced-ledger",
+        );
+    } finally {
+      await ledger.close();
+    }
+  });
 });

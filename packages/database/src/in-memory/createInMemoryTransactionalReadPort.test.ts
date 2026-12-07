@@ -282,4 +282,28 @@ describe("in-memory transactional backend", () => {
         historical.batch.accounts.find((item) => item.id === archivedAccount.id)?.isArchived,
       ).toBe(true);
   });
+
+  it("keeps a concurrent write outside the completed transactional snapshot", async () => {
+    const repository = new InMemoryLedgerRepository();
+    const seed = createDemoLedgerSeed();
+    await repository.insertDemoIfEmpty(seed);
+    const first = await createInMemoryTransactionalReadPort(repository, "r05-memory").read({
+      collections: ["accounts", "transactions"],
+      historicalDataRequired: true,
+    });
+    expect(first.status).toBe("coherent");
+    if (first.status !== "coherent") return;
+    const account = seed.accounts[0]!;
+    await repository.updateAccount(account.update({ name: "replaced-ledger" }));
+    expect(first.batch.accounts.find((item) => item.id === account.id)?.name).toBe(account.name);
+    const second = await createInMemoryTransactionalReadPort(repository, "r05-memory").read({
+      collections: ["accounts"],
+      historicalDataRequired: true,
+    });
+    expect(second.status).toBe("coherent");
+    if (second.status === "coherent")
+      expect(second.batch.accounts.find((item) => item.id === account.id)?.name).toBe(
+        "replaced-ledger",
+      );
+  });
 });

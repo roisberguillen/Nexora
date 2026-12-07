@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22B-HOME013-R05-TRANSACTIONAL-LIFECYCLE`
+- Step: R05 transactional lifecycle
+- Status: `R05 PARTIAL — SPECIFIC RESERVATIONS`
+- Report: [`reports/PASSO-9.2.7-B22B-HOME013-R05-TRANSACTIONAL-LIFECYCLE.md`](reports/PASSO-9.2.7-B22B-HOME013-R05-TRANSACTIONAL-LIFECYCLE.md)
+- Concurrent-write snapshots are verified; abort/close/swap capabilities remain explicitly limited by the current contract.
 - Mandate: `PASSO-9.2.7-B22A4-HOME013-R03-R04-TECHNICAL-ACCEPTANCE`
 - Step: technical acceptance R03/R04
 - Status: `R03/R04 PASS — TECHNICAL ACCEPTANCE`
