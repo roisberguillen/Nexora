@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R07-HOME013-BROWSER-IMPLEMENTATION`
+- Step: R07 browser-effective producer implementation
+- Status: `R07 IMPLEMENTED — PLAYWRIGHT VALIDATION PENDING`
+- Report: [`reports/PASSO-ROADMAP-R07-HOME013-BROWSER-IMPLEMENTATION.md`](reports/PASSO-ROADMAP-R07-HOME013-BROWSER-IMPLEMENTATION.md)
+- Test-only browser boundary added; local Playwright blocked by Corepack registry DNS.
 - Mandate: `ROADMAP-R07-HOME013-BROWSER-EVIDENCE-BLOCKED`
 - Step: R07 browser-effective producer flow
 - Status: `R07 BLOCKED — NEW APPLICATION INTEGRATION REQUIRED`

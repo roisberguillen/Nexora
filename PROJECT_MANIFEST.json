@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 28461,
-      "sha256": "8a770d0326fd96281ea82ad06fe4ef24836348995f1bd998d5e228429bbdf9a1"
+      "size": 28855,
+      "sha256": "04b8f73dafbb91104d843d438bff1603318bcfcc60eac2aba2f671919f1c66da"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1721,6 +1721,11 @@
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R07-HOME013-BROWSER-EVIDENCE-BLOCKED.md",
       "size": 1078,
       "sha256": "51b94af008bdaed417ed085dd422f3ce619f17d3c452e412a7d8717743ae48e1"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-ROADMAP-R07-HOME013-BROWSER-IMPLEMENTATION.md",
+      "size": 1216,
+      "sha256": "dcc1649a47a14c7da8303fa43c2ad65ec02b65d9b127a177168c4365a81eae72"
     },
     {
       "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.json",
@@ -3469,8 +3474,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 3865,
-      "sha256": "4864f4c292e706d64d1a93c04daafa26a2cac6d1ae3922ffe5b9b2b738c86136"
+      "size": 3967,
+      "sha256": "744e222080c827902b60a89138ee736d2afcc754ef6eda93646f0565cdf09eed"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3940,7 +3945,7 @@
     {
       "path": ".codex/state/current-task.md",
       "size": 478,
-      "sha256": "b94a6c5b02bfff3de354dcbe6da341fef74336cd09f9df816470cff523e81278"
+      "sha256": "cddc8817a6a44ee984d5d3f81095b2487faebbdbd476d4ecf10f7cf135d1c0ea"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3974,8 +3979,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 218992,
-      "sha256": "9e8b2d91f0a4a8628a56bbe6032de84e955cd6a9c824e1850a1c13e1ef9198bf"
+      "size": 219203,
+      "sha256": "933815396b33656e53bbbfe82a37ebeb640ca662e2ccd4d6f69102404baaba7f"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -5074,8 +5079,8 @@
     },
     {
       "path": "apps/web/src/main.tsx",
-      "size": 6482,
-      "sha256": "435776dfe03cf7a5ef93a380fb89f334f74afc3dfca554e4002a4f33643c4f35"
+      "size": 8208,
+      "sha256": "7e2e224ab4fe66e6a3febee03ae53d0e870a2cb824510f992d8ec92490d7f947"
     },
     {
       "path": "apps/web/src/notifications/NotificationsPage.test.tsx",
@@ -7536,6 +7541,11 @@
       "path": "test/e2e/google-drive-onboarding.spec.ts",
       "size": 2924,
       "sha256": "71e201278eb6429d31187c948d93bee7f9c82893cc38b782e6716406cf8599d7"
+    },
+    {
+      "path": "test/e2e/home013-producer.spec.ts",
+      "size": 939,
+      "sha256": "ab76475d52f395ddfbe47ab778b69876cadc43042403e0552703135073519178"
     },
     {
       "path": "test/e2e/imports.spec.ts",

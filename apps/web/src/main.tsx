@@ -147,6 +147,52 @@ const ledgerPromise = startupBootstrap.ledgerPromise.then(async (ledger) => {
   return ledger;
 });
 
+if (new URLSearchParams(window.location.search).has("e2e")) {
+  type BrowserTransactionalRead = () => Promise<{
+    readonly status: string;
+    readonly backend?: string;
+    readonly collections?: Record<string, number>;
+    readonly reason?: string;
+  }>;
+  const testWindow = window as Window & {
+    __NEXORA_E2E_TRANSACTIONAL_READ__?: BrowserTransactionalRead;
+  };
+  testWindow.__NEXORA_E2E_TRANSACTIONAL_READ__ = async () => {
+    const ledger = await ledgerPromise;
+    const repository = ledger.repository as typeof ledger.repository & {
+      createTransactionalReadPort?: (identity: string) => {
+        read: (request: {
+          collections: readonly ["accounts", "transactions"];
+          historicalDataRequired: true;
+        }) => Promise<{
+          status: string;
+          provenance?: { backend: string };
+          batch?: Record<string, readonly unknown[]>;
+          reason?: string;
+        }>;
+      };
+    };
+    if (repository.createTransactionalReadPort === undefined)
+      return { status: "unsupported", reason: "browser-producer-capability-missing" };
+    const result = await repository.createTransactionalReadPort("browser-e2e").read({
+      collections: ["accounts", "transactions"],
+      historicalDataRequired: true,
+    });
+    if (result.status !== "coherent")
+      return {
+        status: result.status,
+        ...(result.reason === undefined ? {} : { reason: result.reason }),
+      };
+    return {
+      status: result.status,
+      ...(result.provenance?.backend === undefined ? {} : { backend: result.provenance.backend }),
+      collections: Object.fromEntries(
+        Object.entries(result.batch ?? {}).map(([key, value]) => [key, value.length]),
+      ),
+    };
+  };
+}
+
 const getStartupDiagnostics = (): StartupDiagnosticsContext => {
   const failure = startupBootstrap.getFailure();
   return {

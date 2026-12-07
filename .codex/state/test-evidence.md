@@ -2536,3 +2536,4 @@ Keep only the latest relevant evidence per completed phase.
 - Passo B.2.2-B2: approved lifecycle decisions implemented without public API changes. Targeted producer/database suite 25/25 PASS, typecheck/lint/format/diff PASS; full CI pending.
 - Roadmap R06: mutable batch-container isolation tests pass on InMemory and IndexedDB; targeted suite 13/13 PASS with typecheck/lint/format/diff PASS.
 - Roadmap R07: BLOCKED. The producer has no approved browser/application integration; no misleading Playwright test was added.
+- Roadmap R07 implementation: test-only `?e2e=1` browser boundary invokes the real IndexedDB producer. Web build/typecheck and 27 backend tests PASS; Playwright local execution BLOCKED by Corepack registry DNS.
