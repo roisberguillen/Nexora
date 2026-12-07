@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION`
+- Step: HOME-013 evidence reconciliation
+- Status: `R08 COMPLETE — SPECIFIC R05 RESERVATIONS PRESERVED`
+- Report: [`reports/PASSO-ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION.md`](reports/PASSO-ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION.md)
+- R09 is next; no checkpoint or reservation was auto-closed.
 - Mandate: `ROADMAP-HOME-V2-COMPLETION-2026-12-07`
 - Step: Bilriva Home V2 completion roadmap
 - Status: `R08 PLANNED — ROADMAP PUBLISHED`

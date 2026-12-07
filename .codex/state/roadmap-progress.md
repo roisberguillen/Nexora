@@ -7,7 +7,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 |---|---|---|
 | 9.2.7-B | implementation slice complete — validation pending | `.codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md` |
 | R07 | complete — 2026-12-07 | Browser-effective HOME-013 producer flow; CI `47905249087` / verify `146928221785` green |
-| R08 | planned | HOME-013 evidence reconciliation and Home completion roadmap |
+| R08 | complete — 2026-12-07 | HOME-013 evidence reconciliation; report `PASSO-ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION.md` |
 | R09 | planned | Responsive and accessibility Home closure |
 | R10 | planned | Offline and persistence closure |
 | R11 | planned | Financial regression closure |

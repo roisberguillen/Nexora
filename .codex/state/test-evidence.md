@@ -2539,3 +2539,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R07 implementation: test-only `?e2e=1` browser boundary invokes the real IndexedDB producer. Web build/typecheck and 27 backend tests PASS; Playwright local execution BLOCKED by Corepack registry DNS.
 - Roadmap R07 CI validation: GitHub Actions run `47905249087`, verify job `146928222741`, completed SUCCESS. The full Playwright step and global CI gates passed on SHA `11c246472c9c69e369328c379318d64ca8086bcc`.
 - Home completion roadmap 2026-12-07: R08–R13 registered in `docs/ROADMAP_BILRIVA_HOME_V2_COMPLETION.md`; no implementation or checkpoint is implicitly approved by the roadmap document.
+- Roadmap R08: HOME-013 evidence reconciliation completed; R03/R04/R06/R07 remain evidenced, R05 reservations remain open, and R09 is next.
