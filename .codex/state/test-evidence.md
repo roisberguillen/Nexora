@@ -2540,3 +2540,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R07 CI validation: GitHub Actions run `47905249087`, verify job `146928222741`, completed SUCCESS. The full Playwright step and global CI gates passed on SHA `11c246472c9c69e369328c379318d64ca8086bcc`.
 - Home completion roadmap 2026-12-07: R08–R13 registered in `docs/ROADMAP_BILRIVA_HOME_V2_COMPLETION.md`; no implementation or checkpoint is implicitly approved by the roadmap document.
 - Roadmap R08: HOME-013 evidence reconciliation completed; R03/R04/R06/R07 remain evidenced, R05 reservations remain open, and R09 is next.
+- Roadmap R09: existing Home/shell responsive, zoom, keyboard and axe suites passed in CI; native assistive technology remains a manual reservation.

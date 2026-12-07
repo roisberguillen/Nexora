@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R09-HOME-RESPONSIVE-ACCESSIBILITY`
+- Step: responsive and accessibility Home closure
+- Status: `R09 VERIFIED WITH RESERVATIONS`
+- Report: [`reports/PASSO-ROADMAP-R09-HOME-RESPONSIVE-ACCESSIBILITY.md`](reports/PASSO-ROADMAP-R09-HOME-RESPONSIVE-ACCESSIBILITY.md)
+- Browser viewport/axe evidence is green; Narrator remains manual review.
 - Mandate: `ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION`
 - Step: HOME-013 evidence reconciliation
 - Status: `R08 COMPLETE — SPECIFIC R05 RESERVATIONS PRESERVED`

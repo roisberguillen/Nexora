@@ -60,3 +60,4 @@ R07 è chiuso con CI verde sul commit `11c2464`; la roadmap può essere instrada
 R07 evidence reference reconciled in current-task; no production UI change.
 The completion roadmap registers R08–R13; no new UI surface or design-token decision is introduced.
 R08 reconciles existing evidence only; R09 will address responsive/accessibility validation without changing approved tokens.
+R09 reconciles existing responsive/axe evidence; native Narrator review remains open.

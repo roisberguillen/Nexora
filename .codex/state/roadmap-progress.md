@@ -8,7 +8,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 | 9.2.7-B | implementation slice complete — validation pending | `.codex/handoff/reports/PASSO-9.2.7-B-HOME013-BACKEND-IMPLEMENTATION-2026-12-03.md` |
 | R07 | complete — 2026-12-07 | Browser-effective HOME-013 producer flow; CI `47905249087` / verify `146928221785` green |
 | R08 | complete — 2026-12-07 | HOME-013 evidence reconciliation; report `PASSO-ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION.md` |
-| R09 | planned | Responsive and accessibility Home closure |
+| R09 | verified with reservations — 2026-12-07 | Existing Home/shell viewport, zoom, keyboard and axe suites passed in CI; Narrator remains manual |
 | R10 | planned | Offline and persistence closure |
 | R11 | planned | Financial regression closure |
 | R12 | planned | Rebranding and visual closure |
