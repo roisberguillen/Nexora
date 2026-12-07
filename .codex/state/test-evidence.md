@@ -2535,3 +2535,4 @@ Keep only the latest relevant evidence per completed phase.
 - Passo B.2.2-B: deterministic concurrent-write snapshot tests pass on InMemory and IndexedDB (10/10 total tests). Abort/close-during-read are not supported by the current contract; ledger replacement remains partial.
 - Passo B.2.2-B2: approved lifecycle decisions implemented without public API changes. Targeted producer/database suite 25/25 PASS, typecheck/lint/format/diff PASS; full CI pending.
 - Roadmap R06: mutable batch-container isolation tests pass on InMemory and IndexedDB; targeted suite 13/13 PASS with typecheck/lint/format/diff PASS.
+- Roadmap R07: BLOCKED. The producer has no approved browser/application integration; no misleading Playwright test was added.

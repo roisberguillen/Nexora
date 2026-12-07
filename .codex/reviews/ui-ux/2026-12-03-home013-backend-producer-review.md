@@ -53,3 +53,4 @@ La slice R05 aggiunge test di lifecycle backend-only; nessuna superficie UI camb
 La Decision Brief R05 è documentazione backend-only e non modifica superfici UI; le quattro decisioni restano proposte non approvate.
 Il B2 implementa lifecycle guards e test backend-only; nessuna superficie UI cambia.
 R06 aggiunge solo test di isolamento backend; nessuna superficie UI cambia.
+R07 è bloccato: il producer non è esposto alla UI/browser e non è stata introdotta alcuna superficie UI nuova.

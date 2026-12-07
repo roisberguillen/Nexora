@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 28070,
-      "sha256": "0afa0358c2a1ba26c151524dec62906e46c9e299b006cfd661c85a52d017a926"
+      "size": 28461,
+      "sha256": "8a770d0326fd96281ea82ad06fe4ef24836348995f1bd998d5e228429bbdf9a1"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1716,6 +1716,11 @@
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R06-HOME013-ISOLATION.md",
       "size": 905,
       "sha256": "ff405c2dd1937ecfd84536d08ad9914ab2478a261f0f54d27698711c191ccb1f"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-ROADMAP-R07-HOME013-BROWSER-EVIDENCE-BLOCKED.md",
+      "size": 1078,
+      "sha256": "51b94af008bdaed417ed085dd422f3ce619f17d3c452e412a7d8717743ae48e1"
     },
     {
       "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.json",
@@ -3464,8 +3469,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 3751,
-      "sha256": "dd7c396b862c61dffcff122d3ca26681345bbab8cdcad5329235b8aaf706ba73"
+      "size": 3865,
+      "sha256": "4864f4c292e706d64d1a93c04daafa26a2cac6d1ae3922ffe5b9b2b738c86136"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3934,8 +3939,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 442,
-      "sha256": "3fdc7a7dea439025aee534ac7706a62dea5f81f28be46e69ec3f13ceb1a443a9"
+      "size": 478,
+      "sha256": "b94a6c5b02bfff3de354dcbe6da341fef74336cd09f9df816470cff523e81278"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3969,8 +3974,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 218865,
-      "sha256": "0226ba56962df45fd35086ac868c06a6b8698f433fade2a621cb4cb3c4f2d5f5"
+      "size": 218992,
+      "sha256": "9e8b2d91f0a4a8628a56bbe6032de84e955cd6a9c824e1850a1c13e1ef9198bf"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",

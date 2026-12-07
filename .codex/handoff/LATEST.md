@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R07-HOME013-BROWSER-EVIDENCE-BLOCKED`
+- Step: R07 browser-effective producer flow
+- Status: `R07 BLOCKED — NEW APPLICATION INTEGRATION REQUIRED`
+- Report: [`reports/PASSO-ROADMAP-R07-HOME013-BROWSER-EVIDENCE-BLOCKED.md`](reports/PASSO-ROADMAP-R07-HOME013-BROWSER-EVIDENCE-BLOCKED.md)
+- Producer is not exposed to the browser; no tautological Playwright test was added.
 - Mandate: `ROADMAP-R06-HOME013-ISOLATION`
 - Step: R06 read isolation
 - Status: `R06 VERIFIED WITH RESERVATIONS`
