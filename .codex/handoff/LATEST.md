@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22A4-HOME013-R03-R04-TECHNICAL-ACCEPTANCE`
+- Step: technical acceptance R03/R04
+- Status: `R03/R04 PASS — TECHNICAL ACCEPTANCE`
+- Report: [`reports/PASSO-9.2.7-B22A4-HOME013-R03-R04-TECHNICAL-ACCEPTANCE.md`](reports/PASSO-9.2.7-B22A4-HOME013-R03-R04-TECHNICAL-ACCEPTANCE.md)
+- Assertions and targeted gates pass; scope remains limited to R03/R04 and main is unchanged.
 - Mandate: `PASSO-9.2.7-B22A3-HOME013-R04-FINAL-CLOSURE`
 - Step: R04 final closure and CI validation
 - Status: `R03/R04 LOCAL VALIDATION PASS — CI VALIDATION PENDING`

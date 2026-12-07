@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 26088,
-      "sha256": "bd5c8ce921d246d528fbfdeeba8cb0fe6886ac005aeb0d5339f7f46d0b0aa2e5"
+      "size": 26484,
+      "sha256": "8dd84be691b520811a5fa88f2c2afa54f6098b65c3ece728295dfd8644cebe4a"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1671,6 +1671,11 @@
       "path": ".codex/handoff/reports/PASSO-9.2.7-B22A3-HOME013-R04-FINAL-CLOSURE.md",
       "size": 1365,
       "sha256": "efbeb05c6c5112f18a99635a00674c433fb23c82f7d9990692124775c7db06e7"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-9.2.7-B22A4-HOME013-R03-R04-TECHNICAL-ACCEPTANCE.md",
+      "size": 1726,
+      "sha256": "7f851d8dc483ca4cc3c4f75ec60f54c594b86967442603e4dc64704ee274682d"
     },
     {
       "path": ".codex/handoff/reports/PASSO-9.2.7-HOME013-SQLITE-OPFS-BLOCKED-2026-12-01.md",
@@ -3909,8 +3914,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 498,
-      "sha256": "aa4cee5c9f8f02463c10bb11d86371c3801f755558e65a1eb677d1ab3b1db2f2"
+      "size": 488,
+      "sha256": "ecbd5803854c9165e2d16ed8af954a6cfac6ee5ffd6f3e80594a72b1e13a564d"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3944,8 +3949,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 218029,
-      "sha256": "53826b5ff597d4a4eaf2eedd6d735c85f862199931aafcc1bc3a37eb68bc04c3"
+      "size": 218314,
+      "sha256": "60903a8079c24a76917992e65bbc9e16051c2d3a74ce9a45febd58a0f6f4a3a3"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -6329,8 +6334,8 @@
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.test.ts",
-      "size": 10268,
-      "sha256": "d6b9c96d81c1790e72e2e1cd552d2f05180a06ea7f4d0b15511eb69dca3e70ea"
+      "size": 11467,
+      "sha256": "2ec72b781e79db918ca18da3392074d097457b1f6241c3b9b32dc0024a000a83"
     },
     {
       "path": "packages/database/src/in-memory/createInMemoryTransactionalReadPort.ts",
@@ -6354,8 +6359,8 @@
     },
     {
       "path": "packages/database/src/indexeddb/IndexedDbTransactionalRead.test.ts",
-      "size": 9682,
-      "sha256": "e26a5dad941f241f98bb438b3fd2ecdbfeb6e10d8625a11463df4ab58feed094"
+      "size": 10551,
+      "sha256": "45ff849243962f6b0823e117d4258521575c92509a25b27de353b04e8012182d"
     },
     {
       "path": "packages/database/src/indexeddb/openIndexedDbLedger.ts",

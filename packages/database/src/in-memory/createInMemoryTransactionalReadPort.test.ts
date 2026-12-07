@@ -225,13 +225,38 @@ describe("in-memory transactional backend", () => {
     });
     expect(result.status).toBe("coherent");
     if (result.status !== "coherent") return;
+    expect(result.batch.accounts.map((item) => item.id).sort()).toEqual(
+      repository
+        .listAccountsSync()
+        .map((item) => item.id)
+        .sort(),
+    );
+    expect(result.batch.transactions.map((item) => item.id).sort()).toEqual(
+      repository
+        .listTransactionsSync()
+        .map((item) => item.id)
+        .sort(),
+    );
     expect(result.batch.accounts.map((item) => item.id)).toEqual(
       expect.arrayContaining([investmentAccount.id, loanAccount.id, archivedAccount.id]),
     );
     expect(result.batch.categories.length).toBe(seed.categories.length);
+    expect(result.batch.categories.map((item) => item.id).sort()).toEqual(
+      seed.categories.map((item) => item.id).sort(),
+    );
     expect(result.batch.transfers.map((item) => item.id)).toContain(seed.transfers[0]!.transfer.id);
     expect(result.batch.transfers.map((item) => item.id)).toContain(feeTransfer.id);
     expect(result.batch.transactionSplits.map((item) => item.id)).toEqual([split.id]);
+    expect(result.batch.transactionSplits[0]!.transactionId).toBe(splitTransaction.id);
+    expect(result.batch.transactionSplits[0]!.amount.amountMinor).toBe(split.amount.amountMinor);
+    expect(result.batch.investmentPositions.map((item) => item.id)).toEqual([position.id]);
+    expect(result.batch.budgets.map((item) => item.id)).toEqual([budget.id]);
+    expect(result.batch.loans.map((item) => item.id)).toEqual([loan.id]);
+    expect(result.batch.recurringRules.map((item) => item.id)).toEqual([recurring.id]);
+    expect(feeDebit.amount.add(feeCredit.amount).amountMinor).toBe(0n);
+    expect(result.batch.transactions.find((item) => item.id === fee.id)?.amount.amountMinor).toBe(
+      -25n,
+    );
     expect(result.batch.investmentPositions[0]!.currentValue.amountMinor).toBe(105_000n);
     expect(result.batch.budgets[0]!.amount.amountMinor).toBe(50_000n);
     expect(result.batch.loans[0]!.remainingPrincipal.amountMinor).toBe(200_000n);

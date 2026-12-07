@@ -2531,3 +2531,4 @@ Keep only the latest relevant evidence per completed phase.
   HOME-013, CP1/CP2/CP5 and Gate C are not closed by this evidence.
 - Passo B.2.2-A2: R03 executable tests cover all nine collections on InMemory and IndexedDB; targeted Vitest 8/8 PASS, database typecheck/lint/format PASS. R04 covers no-fee/fee transfers, split and trash on both backends; historical/archive remains OPEN. Full gate locally BLOCKED by Corepack `ENOTFOUND registry.npmjs.org`.
 - Passo B.2.2-A3: historical/archive assertions added for both transactional backends. Targeted Vitest 8/8, package typecheck, ESLint, Prettier and diff check PASS; R03 18/18 and R04 10/10 represented. CI validation remains pending.
+- Passo B.2.2-A4: producer/repository equivalence assertions added for IDs/cardinality, Money minor units/currency, transfer neutrality/fees, split relations, trash and archived-account history. Targeted Vitest 8/8 and all applicable local gates PASS; supplied CI 47507658604 SUCCESS.

@@ -48,3 +48,4 @@ La valutazione R03/R04 è documentale e non modifica superfici UI.
 La verifica finale parziale R03/R04 è documentale e non modifica superfici UI.
 La slice A2 aggiunge fixture e test finanziari test-only; nessuna superficie UI cambia. R04 storico/archivio resta aperto.
 La slice A3 completa gli scenari R04 storico/archivio in test-only; nessuna superficie UI cambia. CI resta da verificare.
+La slice A4 aggiunge sole asserzioni di equivalenza finanziaria nei test backend; nessuna superficie UI cambia.
