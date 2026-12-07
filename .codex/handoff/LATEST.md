@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `ROADMAP-R10-HOME-OFFLINE-PERSISTENCE`
+- Step: Home offline and persistence closure
+- Status: `R10 VERIFIED WITH RESERVATIONS`
+- Report: [`reports/PASSO-ROADMAP-R10-HOME-OFFLINE-PERSISTENCE.md`](reports/PASSO-ROADMAP-R10-HOME-OFFLINE-PERSISTENCE.md)
+- IndexedDB/offline/reload evidence is green; OPFS/Tauri parity remains separate.
 - Mandate: `ROADMAP-R09-HOME-RESPONSIVE-ACCESSIBILITY`
 - Step: responsive and accessibility Home closure
 - Status: `R09 VERIFIED WITH RESERVATIONS`

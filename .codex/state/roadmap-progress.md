@@ -9,7 +9,7 @@ Authoritative roadmaps: `docs/ROADMAP_UI_ARCHITECTURE.md` for the completed prod
 | R07 | complete — 2026-12-07 | Browser-effective HOME-013 producer flow; CI `47905249087` / verify `146928221785` green |
 | R08 | complete — 2026-12-07 | HOME-013 evidence reconciliation; report `PASSO-ROADMAP-R08-HOME013-EVIDENCE-RECONCILIATION.md` |
 | R09 | verified with reservations — 2026-12-07 | Existing Home/shell viewport, zoom, keyboard and axe suites passed in CI; Narrator remains manual |
-| R10 | planned | Offline and persistence closure |
+| R10 | verified with reservations — 2026-12-07 | Existing C4 IndexedDB/offline/reload flows passed in CI; OPFS/Tauri parity remains separate |
 | R11 | planned | Financial regression closure |
 | R12 | planned | Rebranding and visual closure |
 | R13 | planned | Final Home acceptance |

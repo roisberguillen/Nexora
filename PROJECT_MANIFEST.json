@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 30310,
-      "sha256": "9e41b7eeb160d3d123d66f25976171aa061a4db84382e764c62e8b739ea0ecfa"
+      "size": 30653,
+      "sha256": "85bb736eaa0ec13c7601808c5189f95402c541902f26166b67a0bcba100d2faa"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1736,6 +1736,11 @@
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R09-HOME-RESPONSIVE-ACCESSIBILITY.md",
       "size": 955,
       "sha256": "874e8d3c05da4ca8579612aa3486ff573b8f269dcdf58025afac77d898a93b2e"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-ROADMAP-R10-HOME-OFFLINE-PERSISTENCE.md",
+      "size": 794,
+      "sha256": "9154d84dff1949aee98051bc5ce84763879768f8cf8f1eeb7d2f82fdd02ebb6f"
     },
     {
       "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.json",
@@ -3484,8 +3489,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 4566,
-      "sha256": "a7cb033822424eb8da40a8c6cb61a0cab7838b1b94335c0a70b326e497744f22"
+      "size": 4650,
+      "sha256": "2c0a79628d83f00cbc06f4ac98ce7c71377627da52967a3fa3d07858305fc73c"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3954,8 +3959,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 385,
-      "sha256": "c32c5caafbf0f62f57a5315535fbf1e83fc68e8fa5b23d63f0a3de068cbf30b1"
+      "size": 367,
+      "sha256": "bf0bd869d92e112e0da3f9507a2caa5b184b93777356308f1bef6f61d03fca8e"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -3984,13 +3989,13 @@
     },
     {
       "path": ".codex/state/roadmap-progress.md",
-      "size": 25836,
-      "sha256": "096a27a0f198a7076f3d0cb007113edb7e525501b768fdaccf213b3af5a997f8"
+      "size": 25930,
+      "sha256": "ac33d25798f6fa80a9c330d3f2b9c6f40df26625992aa477a01b06699757b3fa"
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 219892,
-      "sha256": "2f00f3141144dca44c7da32096809d838a8927bc0bb3ddea288b8666ef1de8c8"
+      "size": 220018,
+      "sha256": "cabf9419bbf2d33709a1ccd780a34c6e96ec6ef77575a0f37137896e8018c6d9"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
