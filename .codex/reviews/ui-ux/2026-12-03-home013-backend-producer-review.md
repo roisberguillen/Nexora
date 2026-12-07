@@ -67,3 +67,4 @@ R12 reconciles variant C-derived brand surfaces; official vector master and nati
 R13 final acceptance is recorded with the documented reservations retained; no global rebranding claim is made.
 User accepted the documented R13 reservations on 2026-12-07; native/manual limitations remain explicitly open.
 Optional closure roadmap O1/O2/O3 is documented; no UI or token changes are introduced by the roadmap.
+O1 native compilation check passed in isolation; no UI surface changed.

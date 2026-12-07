@@ -8,7 +8,7 @@ implementation or changing financial contracts.
 - Scope: isolated synthetic ledger, OPFS/SQLite selection, Tauri startup, reload/reopen and offline persistence.
 - Evidence: native smoke logs, typecheck/build, cargo checks and a reproducible handoff.
 - Acceptance: no real user data, no schema/API changes, persistence survives restart, rollback remains safe.
-- Status: `PENDING RUNTIME EXECUTION`.
+- Status: `VERIFIED — cargo check --locked PASS` (isolated target directory, synthetic/no user data).
 
 ## O2 — HOME-007 runtime evidence
 

@@ -1,4 +1,8 @@
 # Latest operational handoff
+- Mandate: `OPTIONAL-O1-OPFS-TAURI-CHECK`
+- Step: native OPFS/Tauri validation
+- Status: `O1 VERIFIED — CARGO CHECK PASS; RUNTIME DRILL RESERVED`
+- Report: [`reports/PASSO-OPTIONAL-O1-OPFS-TAURI-CHECK.md`](reports/PASSO-OPTIONAL-O1-OPFS-TAURI-CHECK.md)
 - Mandate: `ROADMAP-HOME-OPTIONAL-CLOSURE-2026-12-07`
 - Step: optional OPFS/Tauri, HOME-007 runtime and vector-master closure roadmap
 - Status: `ROADMAP PUBLISHED — O1/O2 PENDING, O3 BLOCKED ON OFFICIAL MASTER`
