@@ -68,3 +68,4 @@ R13 final acceptance is recorded with the documented reservations retained; no g
 User accepted the documented R13 reservations on 2026-12-07; native/manual limitations remain explicitly open.
 Optional closure roadmap O1/O2/O3 is documented; no UI or token changes are introduced by the roadmap.
 O1 native compilation check passed in isolation; no UI surface changed.
+O2 HOME-007 runtime contract is covered by the existing Dashboard Playwright suite; no UI change.

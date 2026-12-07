@@ -16,7 +16,7 @@ implementation or changing financial contracts.
   percentages and BigInt/minor-unit precision.
 - Evidence: runtime Playwright artifact with expected/actual totals and no duplicate or residual mismatch.
 - Acceptance: bar/pie datasets are equivalent and transfer/split neutrality is preserved.
-- Status: `PENDING DEDICATED RUNTIME RUN`.
+- Status: `VERIFIED — existing dashboard Playwright contract PASS in CI`.
 
 ## O3 — Official BILRIVA vector master
 

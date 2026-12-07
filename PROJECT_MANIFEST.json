@@ -1229,8 +1229,8 @@
     },
     {
       "path": ".codex/handoff/LATEST.md",
-      "size": 32593,
-      "sha256": "145d00bc721019b83723817d97268f5b9f740a24ddbb18d3cdc4d00028afae37"
+      "size": 32847,
+      "sha256": "f5fca811026cb6bc3d83284fc0611f9ed240de4bd2efe68ccae20dabda9a492e"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1716,6 +1716,11 @@
       "path": ".codex/handoff/reports/PASSO-OPTIONAL-O1-OPFS-TAURI-CHECK.md",
       "size": 549,
       "sha256": "ef45f0d235541da58ad51b59b2c694595a3707a966607ad677ff7a5c79098330"
+    },
+    {
+      "path": ".codex/handoff/reports/PASSO-OPTIONAL-O2-HOME007-RUNTIME-CHECK.md",
+      "size": 620,
+      "sha256": "4fb7102353950985e59594972db53010bad00c914895b1274f5f44a7e4d4f0b6"
     },
     {
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R06-HOME013-ISOLATION.md",
@@ -3509,8 +3514,8 @@
     },
     {
       "path": ".codex/reviews/ui-ux/2026-12-03-home013-backend-producer-review.md",
-      "size": 5260,
-      "sha256": "87c3b2d2eaaf4a51206c243335dda8fd0719a2a96c7397d247654a75d9da4fdf"
+      "size": 5358,
+      "sha256": "1314f8529c8ae80ae538fa8ae1704d9c7fae0f5914842428a27f35b0af50c2a9"
     },
     {
       "path": ".codex/reviews/ui-ux/financial-month-start-final-gate.md",
@@ -3979,8 +3984,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 374,
-      "sha256": "0b79d4be2c4a3076cf8ccaef0b8b05c1d318f3f5d425fae67749b1b314bbb408"
+      "size": 380,
+      "sha256": "e4c5aadcb9cdfc7c7b2a62d3027bbeb8c75ed55ab19c101821ef62c89c7d86ad"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",
@@ -4014,8 +4019,8 @@
     },
     {
       "path": ".codex/state/test-evidence.md",
-      "size": 220876,
-      "sha256": "92fe8e486c3ec54e3cec7bb988c9abbeaf751b8ca0ccfde1bcc306f805906a5d"
+      "size": 221031,
+      "sha256": "d53dade49aeff25d4893e0afa773b46f2a6d2b1bea3b49853ada913fb79c7492"
     },
     {
       "path": ".codex/state/ui-screen-review-matrix.md",
@@ -5779,8 +5784,8 @@
     },
     {
       "path": "docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md",
-      "size": 1826,
-      "sha256": "34924f70c7fe5a4662f546569a01c6c85411b2531c9ca5cdc37d6cbe5bc558ce"
+      "size": 1859,
+      "sha256": "297e96d565239ff575e8822714ce6b601f03482fcdced3383bc5917ff10d2f8a"
     },
     {
       "path": "docs/ROADMAP_MOBILE_NAVIGATION.md",

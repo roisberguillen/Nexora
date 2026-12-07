@@ -1,4 +1,8 @@
 # Latest operational handoff
+- Mandate: `OPTIONAL-O2-HOME007-RUNTIME-CHECK`
+- Step: HOME-007 runtime check
+- Status: `O2 VERIFIED — HOME-007 RUNTIME CONTRACT PASS`
+- Report: [`reports/PASSO-OPTIONAL-O2-HOME007-RUNTIME-CHECK.md`](reports/PASSO-OPTIONAL-O2-HOME007-RUNTIME-CHECK.md)
 - Mandate: `OPTIONAL-O1-OPFS-TAURI-CHECK`
 - Step: native OPFS/Tauri validation
 - Status: `O1 VERIFIED — CARGO CHECK PASS; RUNTIME DRILL RESERVED`

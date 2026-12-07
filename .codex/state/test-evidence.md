@@ -2548,3 +2548,4 @@ Keep only the latest relevant evidence per completed phase.
 - Roadmap R13 closure: user explicitly accepted the five documented reservations; Home roadmap is complete with reservations, while HOME-013/CP1/CP4/T033/CP8 remain separately governed.
 - Optional closure roadmap 2026-12-07: O1 OPFS/Tauri and O2 HOME-007 require dedicated runtime runs; O3 is blocked until the official BILRIVA vector master is supplied.
 - Optional O1: isolated `cargo check --locked` completed PASS; full native persistence drill remains reserved.
+- Optional O2: `dashboard.spec.ts` HOME-007 runtime contract passed in CI, including Bar/Pie equivalence, Altre, period, themes, tabular numerals and axe.

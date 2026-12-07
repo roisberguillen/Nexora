@@ -1,7 +1,7 @@
 # Current task
 
-- Task: Optional closure roadmap — OPFS/Tauri, HOME-007 runtime and BILRIVA vector master
+- Task: Optional O3 — official BILRIVA vector master verification
 - Roadmap phase: BILRIVA Home V2 / HOME-013
-- Status: `OPTIONAL_CLOSURE_ROADMAP_PUBLISHED` — O1/O2 pending runtime execution; O3 blocked on official source.
-- Evidence: `docs/ROADMAP_HOME_OPTIONAL_CLOSURE.md`.
-- Next task: execute O1 native OPFS/Tauri validation.
+- Status: `O3_BLOCKED` — O1 and O2 verified; official vector master has not been supplied.
+- Evidence: `.codex/handoff/reports/PASSO-OPTIONAL-O2-HOME007-RUNTIME-CHECK.md`.
+- Next task: obtain the official BILRIVA SVG/PDF master from the brand owner.
