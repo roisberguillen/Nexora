@@ -285,4 +285,12 @@ describe("IndexedDB transactional producer", () => {
       await ledger.close();
     }
   });
+
+  it("does not return a coherent batch after the connection is closed", async () => {
+    const ledger = await openIndexedDbLedger({ databaseName: `home013-close-${Date.now()}` });
+    const port = ledger.repository.createTransactionalReadPort("r05-close");
+    ledger.close();
+    const result = await port.read({ collections: ["accounts"], historicalDataRequired: true });
+    expect(result.status).not.toBe("coherent");
+  });
 });

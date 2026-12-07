@@ -1,4 +1,9 @@
 # Latest operational handoff
+- Mandate: `PASSO-9.2.7-B22B2-HOME013-R05-LIFECYCLE-IMPLEMENTATION`
+- Step: R05 lifecycle implementation
+- Status: `R05 PARTIAL — SPECIFIC RESERVATIONS; CI VALIDATION PENDING`
+- Report: [`reports/PASSO-9.2.7-B22B2-HOME013-R05-LIFECYCLE-IMPLEMENTATION.md`](reports/PASSO-9.2.7-B22B2-HOME013-R05-LIFECYCLE-IMPLEMENTATION.md)
+- DEC-R05-01–04 approved explicitly; public API unchanged; full CI remains pending.
 - Mandate: `PASSO-9.2.7-B22B1-HOME013-R05-ARCHITECTURAL-DECISION-BRIEF`
 - Step: R05 architectural decision and evidence reconciliation
 - Status: `R05 PARTIAL — SPECIFIC RESERVATIONS; DEC-R05-01..04 PROPOSED — NOT APPROVED`

@@ -61,6 +61,7 @@ import { PersistenceError } from "../sqlite/PersistenceError";
 import type { ValidatedPortableLedgerSnapshot } from "../backup/PortableLedgerSnapshot";
 import {
   createTransactionalReadPort,
+  TransactionalReadFailure,
   type LedgerCollection,
   type NeutralTransactionalReadPort,
 } from "@nexora/ledger-contracts";
@@ -113,10 +114,12 @@ const ledgerReadSequences = new Map<string, number>();
 export class IndexedDbLedgerRepository implements LedgerRepository {
   private operationTail: Promise<void> = Promise.resolve();
   private isClosed = false;
+  private ledgerGeneration = 0;
 
   public createTransactionalReadPort(ledgerIdentity: string): NeutralTransactionalReadPort {
     return createTransactionalReadPort({
       readAtomically: async (collections: readonly LedgerCollection[]) => {
+        const generationAtStart = this.ledgerGeneration;
         const stores = collections.flatMap((collection) =>
           collection === "transactions" || collection === "transfers"
             ? ["transactions", "transfers", "transaction_trash"]
@@ -131,7 +134,7 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
                 ],
         ) as EntityStore[];
         const uniqueStores = [...new Set(stores)];
-        return this.withTransaction(uniqueStores, "readonly", async (transaction) => {
+        const result = await this.withTransaction(uniqueStores, "readonly", async (transaction) => {
           const batch: Record<string, readonly unknown[]> = {};
           for (const collection of collections) {
             const store =
@@ -204,6 +207,10 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
             },
           };
         });
+        if (this.isClosed) throw new TransactionalReadFailure("connection-closed");
+        if (this.ledgerGeneration !== generationAtStart)
+          throw new TransactionalReadFailure("ledger-changed");
+        return result;
       },
     });
   }
@@ -2143,6 +2150,7 @@ export class IndexedDbLedgerRepository implements LedgerRepository {
       return;
     }
     this.isClosed = true;
+    this.ledgerGeneration += 1;
     this.database.close();
   }
 

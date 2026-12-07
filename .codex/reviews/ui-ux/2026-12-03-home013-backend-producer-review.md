@@ -51,3 +51,4 @@ La slice A3 completa gli scenari R04 storico/archivio in test-only; nessuna supe
 La slice A4 aggiunge sole asserzioni di equivalenza finanziaria nei test backend; nessuna superficie UI cambia.
 La slice R05 aggiunge test di lifecycle backend-only; nessuna superficie UI cambia. Abort/close/swap restano riserve contrattuali.
 La Decision Brief R05 è documentazione backend-only e non modifica superfici UI; le quattro decisioni restano proposte non approvate.
+Il B2 implementa lifecycle guards e test backend-only; nessuna superficie UI cambia.
