@@ -1230,7 +1230,7 @@
     {
       "path": ".codex/handoff/LATEST.md",
       "size": 29259,
-      "sha256": "1996c61799d1aca38e9a0c1fc6366894507fd2948de0476d5acf4c667b054762"
+      "sha256": "007e8a45cab10a434eaf740c78cb70fe982ec84234e960f4719095d3b41c058b"
     },
     {
       "path": ".codex/handoff/README.md",
@@ -1725,7 +1725,7 @@
     {
       "path": ".codex/handoff/reports/PASSO-ROADMAP-R07-HOME013-BROWSER-IMPLEMENTATION.md",
       "size": 1209,
-      "sha256": "d8a6b47294b6b0aeddea29ec257341306bc08f848849a41bfc1e516fe3431148"
+      "sha256": "003c5858d0f79e895149c11220d7a819574cb18274db85c3bca33ac025d6ef38"
     },
     {
       "path": ".codex/handoff/screenshots/pass5.4/dark-chromium-1440.json",
@@ -3944,8 +3944,8 @@
     },
     {
       "path": ".codex/state/current-task.md",
-      "size": 528,
-      "sha256": "fcb6a3bcb3af35686e431a81977a4b3508a9a19fa6651fb1c6bb6e9b4dad65f9"
+      "size": 520,
+      "sha256": "0579faa44cb30f1c9af7f41a3366a5e4645ec680ec4db6fd915b7aec00e09bc5"
     },
     {
       "path": ".codex/state/d-phase-evidence-matrix.md",

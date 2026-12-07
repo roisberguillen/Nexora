@@ -30,7 +30,7 @@ Files:
 
 ## Outcome
 
-`R07 VERIFIED — CI PASS`.
+`R07 COMPLETE — CI PASS`.
 
 The browser-effective producer flow is validated on the published SHA
 `11c246472c9c69e369328c379318d64ca8086bcc`. No merge was performed.

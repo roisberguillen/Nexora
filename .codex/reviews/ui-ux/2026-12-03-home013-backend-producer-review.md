@@ -56,3 +56,4 @@ R06 aggiunge solo test di isolamento backend; nessuna superficie UI cambia.
 R07 è bloccato: il producer non è esposto alla UI/browser e non è stata introdotta alcuna superficie UI nuova.
 R07 aggiunge solo un harness browser test-only attivato da `?e2e=1`; nessuna UI di produzione cambia.
 R07 è stato validato in CI (`47905249087`): il flusso Playwright passa; nessuna UI di produzione cambia.
+R07 è chiuso con CI verde sul commit `11c2464`; la roadmap può essere instradata al task successivo.
